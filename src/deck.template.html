@@ -441,7 +441,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
     </div>
   </div>
   <div class="tnote b" data-b="1" style="--d:.9s">Number under each name: variance ratio over 20 days, 2018 to 2026. <b>Above 1 means the move keeps going.</b></div>
-  <aside class="notes">First, we checked whether crypto even trends. Our test asks a simple question: **when a price moves, does the move keep going** over the next weeks, or does it bounce back? [the crypto dots light up] In crypto the answer is yes for **10 of 11 markets**. [click] In classic markets like stocks, gold and bonds, it's the opposite: **5 of 6 bounce back**. So crypto is a natural home for trend following.||If asked: the test is the Lo–MacKinlay variance ratio at 20 days. Oil is the one classic market that trends; Privacy coins are the one crypto basket that does not.</aside>
+  <aside class="notes">First, we checked whether crypto even trends. Our test asks a simple question: **when a price moves, does the move keep going** over the next weeks, or does it bounce back? [the crypto dots light up] In crypto the answer is yes for **10 of 11 markets**. [click] In classic markets like stocks, gold and bonds, it's the opposite: **5 of 6 bounce back**. So crypto is a natural home for trend following.||If asked: the test is the Lo–MacKinlay variance ratio at 20 days. Oil is the one classic market that trends; Privacy coins are the one crypto basket that does not. One market alone is rarely significant (Gaming is, z = 2.1); the evidence is the pattern across 17 markets, plus breakout tests.</aside>
 </section>
 
 <!-- 4 NARRATIVES · Charis -->
@@ -481,7 +481,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
     <div class="rl r3" data-r="3"><small>RULE 2</small><b>Slip below → sell</b><span>The price falls through it: the trend is over.</span></div>
   </div>
   <div class="illu">Illustration with made-up prices</div>
-  <div class="ens b" data-b="3" style="--d:1.2s"><span class="k">In reality</span><span class="pill">3 lookbacks: <b>20, 55, 100 days</b></span><span class="pill">position = <b>0, ⅓, ⅔ or full</b></span></div>
+  <div class="ens b" data-b="3" style="--d:1.2s"><span class="k">In reality</span><span class="pill">3 lookbacks: <b>20, 55, 100 days</b></span><span class="pill">signal: <b>0, ⅓, ⅔ or full</b></span></div>
   <aside class="notes">This is the heart of our strategy, and it has only **two rules**. [point at the blue dashed line] The blue line is the **highest price of the last weeks**. [click] Rule one: when the price breaks **above** that line, a trend has started, so we **buy**. [click] As the price climbs, a **safety line** follows it from below. It only moves up, never down. [click] Rule two: when the price falls **through** the safety line, the trend is over, so we **sell**. We kept most of the rise, and we were out **before the big fall**. (pause) In reality we use three lookbacks at once, 20, 55 and 100 days, so a position can be a third, two thirds or fully on.||If asked: entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry. Signals at day t's close trade at day t+1.</aside>
 </section>
 
@@ -572,7 +572,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
   <div class="bars" id="bars">
     <div class="zero"></div>
   </div>
-  <aside class="notes">A backtest can lie if you keep tuning it until it looks good. So we ran a **fair test**. [point at the timeline] We fixed all rules using **2018 to 2022 only**, then ran them **blind** on 2023 to 2026. We measure with the **Sharpe ratio**: the return you get for each unit of risk. [the grey bars] These are the years where we chose the rules. [click] And this is the blind test. Ours drops to **0.88**, which is normal. But the real trend funds, DBMF and KMLM, fall to **0.24** and **below zero**. Bitcoin matched us, but with a **53% fall** on the way.||If asked: 360 configurations tested; deflated Sharpe 0.93; probability of backtest overfitting 0.56, which is why we froze the rules in advance. Bootstrap 95% interval for the blind Sharpe: −0.23 to 1.96.</aside>
+  <aside class="notes">A backtest can lie if you keep tuning it until it looks good. So we ran a **fair test**. [point at the timeline] We fixed all rules using **2018 to 2022 only**, then ran them **blind** on 2023 to 2026. We measure with the **Sharpe ratio**: the return you get for each unit of risk. [the grey bars] These are the years where we chose the rules. [click] And this is the blind test. Ours drops to **0.88**, which is normal. But the real trend funds, DBMF and KMLM, fall to **0.24** and **below zero**. Bitcoin matched us, but with a **53% fall** on the way.||If asked: 360 configurations tested; deflated Sharpe 0.93; probability of backtest overfitting 0.56, which is why we froze the rules in advance. Bootstrap 95% interval for the blind Sharpe: −0.23 to 1.96. DBMF data start in May 2019 and KMLM in December 2020, so their rule-setting period is shorter.</aside>
 </section>
 
 <!-- 10 ANSWERS · Max -->
@@ -744,7 +744,7 @@ const H={};
 H.s1={ enter(){ later(()=>{ const k=$('#keys'); if(k) k.classList.add('gone'); },5000); } };
 
 /* the machine: breakout + safety line */
-H.s5=(function(){ let built=false, cw=0, X, entry, exit, n;
+H.s5=(function(){ let built=false, cw=0, X, entry, exit, n, gen=0;
   function series(){ let s=7; const r=()=>{ s=(s*16807)%2147483647; return s/2147483647-.5; }; const P=[100];
     const drift=i=>i<70?0:i<150?1.15:i<162?-.2:-1.6; for(let i=1;i<200;i++){ const m=i<70?(100-P[i-1])*.12:0; P.push(P[i-1]+drift(i)+m+r()*5.2); } return P; }
   function build(){ const P=series(); n=P.length; const LB=30, K=3;
@@ -767,8 +767,8 @@ H.s5=(function(){ let built=false, cw=0, X, entry, exit, n;
     svgText($('#pSell'),X(n-1)-4,Y(P[n-1])-18,'the fall we avoided',{class:'note','text-anchor':'end',fill:'#5A647C'});
     const sm=stops[Math.floor(stops.length*.55)]; svgText($('#pStopT'),X(sm[0])+14,Y(sm[1])+30,'safety line',{class:'note',fill:'#C76A0E'});
     built=true; }
-  function to(x,ms){ const from=cw, r=$('#c5r'); tween(ms||1000,e=>{ cw=from+(x-from)*e; r.setAttribute('width',cw); }); }
-  return { enter(){ if(!built) build(); cw=0; $('#c5r').setAttribute('width',0); },
+  function to(x,ms){ const from=cw, r=$('#c5r'), g=++gen; tween(ms||1000,e=>{ if(g!==gen) return; cw=from+(x-from)*e; r.setAttribute('width',cw); }); }
+  return { enter(){ if(!built) build(); gen++; cw=0; $('#c5r').setAttribute('width',0); },
     step(s,sl){ $$('.rl',sl).forEach(r=>r.classList.toggle('lit',+r.dataset.r===s)); const tg=[X(entry-1),X(entry)+6,X(exit-1),1110][s]; to(tg,s===0?1600:1100); } };
 })();
 
@@ -781,22 +781,22 @@ H.s6=(function(){ const ST=[
   {n:['n5'],e:['e4'],t:'Pay the fee, the spread and the price impact'},
   {n:['n6'],e:['e5'],t:'Trade tomorrow: never with information we didn\'t have'},
   {n:['n1'],e:['e6'],t:'Then the loop starts again, every day'} ];
-  let svg, dot, last=-1;
+  let svg, dot, last=-1, gen=0;
   function paint(k){ $$('.node',svg).forEach(x=>x.classList.remove('on','done')); $$('.edge',svg).forEach(x=>x.classList.remove('on','done'));
     for(let i=0;i<=k;i++){ const st=ST[i], L=i===k; st.n.forEach(id=>{ const x=$('[data-n="'+id+'"]',svg); x.classList.remove('done'); x.classList.add(L?'on':'done'); }); st.e.forEach(id=>{ const x=$('[data-e="'+id+'"]',svg); x.classList.remove('done'); x.classList.add(L?'on':'done'); }); }
     if(k===6) $$('.node',svg).forEach(x=>{ if(x.dataset.n!=='n1') x.classList.add('done'); });
     $('#lcapn').textContent='STEP '+Math.min(k+1,6)+' / 6'+(k===6?' · LOOP':''); $('#lcapt').textContent=ST[k].t; }
-  function travel(edges,done){ if(!edges.length||PRINT||reduce){ done(); return; } const p=$('[data-e="'+edges[0]+'"]',svg), L=p.getTotalLength(), dur=Math.min(1300,Math.max(500,L*2.2)); dot.style.opacity=1;
-    tween(dur,e=>{ const pt=p.getPointAtLength(e*L); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y); },()=>{ dot.style.opacity=0; done(); }); }
-  return { enter(){ svg=$('#loop'); dot=$('#ldot'); dot.style.opacity=0; last=-1; },
-    step(s){ if(s===last+1 && s>0){ const prevK=s-1; paint(prevK); $$('[data-e="'+ST[s].e[0]+'"]',svg).forEach(x=>x.classList.add('on')); travel(ST[s].e,()=>paint(s)); } else paint(s); last=s; } };
+  function travel(edges,g,done){ if(!edges.length||PRINT||reduce){ done(); return; } const p=$('[data-e="'+edges[0]+'"]',svg), L=p.getTotalLength(), dur=Math.min(1300,Math.max(500,L*2.2)); dot.style.opacity=1;
+    tween(dur,e=>{ if(g!==gen) return; const pt=p.getPointAtLength(e*L); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y); },()=>{ if(g!==gen) return; dot.style.opacity=0; done(); }); }
+  return { enter(){ svg=$('#loop'); dot=$('#ldot'); dot.style.opacity=0; last=-1; gen++; },
+    step(s){ const g=++gen; dot.style.opacity=0; if(s===last+1 && s>0){ paint(s-1); $$('[data-e="'+ST[s].e[0]+'"]',svg).forEach(x=>x.classList.add('on')); travel(ST[s].e,g,()=>paint(s)); } else paint(s); last=s; } };
 })();
 
 /* AI dial */
-H.s7=(function(){ const POS=[[60,'×1','#2E7D4F'],[0,'×½','#8A5D00'],[-60,'×0','#B42318']]; let k=0, running=false, ang=0;
-  function set(i){ const p=POS[i], from=ang, to=p[0]; const nd=$('#needle'); tween(800,e=>{ ang=from+(to-from)*e; nd.setAttribute('transform','rotate('+ang.toFixed(2)+')'); }); const m=$('#mult'); m.textContent=p[1]; m.setAttribute('fill',p[2]); }
+H.s7=(function(){ const POS=[[60,'×1','#2E7D4F'],[0,'×½','#8A5D00'],[-60,'×0','#B42318']]; let k=0, running=false, ang=0, gen=0;
+  function set(i){ const p=POS[i], from=ang, to=p[0]; const nd=$('#needle'), g=++gen; tween(800,e=>{ if(g!==gen) return; ang=from+(to-from)*e; nd.setAttribute('transform','rotate('+ang.toFixed(2)+')'); }); const m=$('#mult'); m.textContent=p[1]; m.setAttribute('fill',p[2]); }
   function cycle(){ set(k); k=(k+1)%3; later(cycle,1700); }
-  return { enter(){ running=false; k=0; ang=0; $('#needle').setAttribute('transform','rotate(0)'); set(1); }, leave(){ running=false; },
+  return { enter(){ running=false; k=0; ang=0; gen++; $('#needle').setAttribute('transform','rotate(0)'); set(1); }, leave(){ running=false; },
     step(s){ if(s>=1 && !running){ running=true; if(PRINT){ set(1); return; } later(cycle,500); } } };
 })();
 

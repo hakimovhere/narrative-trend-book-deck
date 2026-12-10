@@ -20,7 +20,7 @@ Here is what you told us. You see crypto rising, but you don't know what a coin 
 
 First, we checked whether crypto even trends. Our test asks a simple question: **when a price moves, does the move keep going** over the next weeks, or does it bounce back? [the crypto dots light up] In crypto the answer is yes for **10 of 11 markets**. **[click]** In classic markets like stocks, gold and bonds, it's the opposite: **5 of 6 bounce back**. So crypto is a natural home for trend following.
 
-> *If asked:* the test is the Lo–MacKinlay variance ratio at 20 days. Oil is the one classic market that trends; Privacy coins are the one crypto basket that does not.
+> *If asked:* the test is the Lo–MacKinlay variance ratio at 20 days. Oil is the one classic market that trends; Privacy coins are the one crypto basket that does not. One market alone is rarely significant (Gaming is, z = 2.1); the evidence is the pattern across 17 markets, plus breakout tests.
 
 ### Slide 4 · We trade the story, not the single coin (50s)
 
@@ -64,7 +64,7 @@ Here is the answer. [point at the chart] One dollar in our strategy in 2018 beca
 
 A backtest can lie if you keep tuning it until it looks good. So we ran a **fair test**. [point at the timeline] We fixed all rules using **2018 to 2022 only**, then ran them **blind** on 2023 to 2026. We measure with the **Sharpe ratio**: the return you get for each unit of risk. [the grey bars] These are the years where we chose the rules. **[click]** And this is the blind test. Ours drops to **0.88**, which is normal. But the real trend funds, DBMF and KMLM, fall to **0.24** and **below zero**. Bitcoin matched us, but with a **53% fall** on the way.
 
-> *If asked:* 360 configurations tested; deflated Sharpe 0.93; probability of backtest overfitting 0.56, which is why we froze the rules in advance. Bootstrap 95% interval for the blind Sharpe: −0.23 to 1.96.
+> *If asked:* 360 configurations tested; deflated Sharpe 0.93; probability of backtest overfitting 0.56, which is why we froze the rules in advance. Bootstrap 95% interval for the blind Sharpe: −0.23 to 1.96. DBMF data start in May 2019 and KMLM in December 2020, so their rule-setting period is shorter.
 
 ### Slide 10 · Trade daily. Hold three baskets. (30s)
 
