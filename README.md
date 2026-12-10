@@ -4,9 +4,11 @@ DTF1 Advanced Data Analysis (University of Luxembourg, December 2026): crypto tr
 
 | File | What it is |
 |---|---|
-| `index.html` | 15-slide animated deck. → next, ← back, F full screen, P presenter window (notes, per-speaker clock, handoff cues), N notes |
+| `index.html` | 16-slide animated deck. → next, ← back, F full screen, P presenter window (notes, per-speaker clock, handoff cues), N notes |
 | `Narrative-Trend-Book-Presentation.pdf` | Backup: every slide fully built |
-| `SPEAKER_SCRIPT.md` | Each speaker's lines with click cues |
+| `docs/study_guide.pdf` | Beginner study guide: every concept, number and likely question explained from zero |
+| `docs/speaker_notes.pdf` | Speaker notes: each person's slides with pictures, script, click cues, timing and the Q&A they own |
+| `SPEAKER_SCRIPT.md` | Each speaker's lines with click cues (generated from the deck by `src/gen_notes.py`) |
 | `HOW_TO_PRESENT.md` | Keys and how to rebuild |
 | `src/` | Template, chart data and build script |
 

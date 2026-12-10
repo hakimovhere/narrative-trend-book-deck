@@ -1,0 +1,729 @@
+% Narrative Trend Book: beginner study guide. Compile with: tectonic study_guide.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold]
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{navy}{HTML}{14203A}
+\definecolor{amber}{HTML}{C76A0E}
+\definecolor{ambsoft}{HTML}{FCEBD7}
+\definecolor{cream}{HTML}{F6EFDF}
+\definecolor{blue}{HTML}{2B5DA8}
+\definecolor{bluesoft}{HTML}{E3ECF8}
+\definecolor{good}{HTML}{2E7D4F}
+\definecolor{goodsoft}{HTML}{E2F2E8}
+\definecolor{bad}{HTML}{B42318}
+\definecolor{badsoft}{HTML}{FBE1DE}
+\definecolor{muted}{HTML}{5A647C}
+\definecolor{c1}{HTML}{2B5DA8}\definecolor{c2}{HTML}{C76A0E}\definecolor{c3}{HTML}{2E7D4F}\definecolor{c4}{HTML}{7B3F98}
+
+\color{navy}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\color{amber}\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\color{amber}\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Narrative Trend Book · Study guide}
+\fancyhead[R]{\small\color{muted}DTF1 Advanced Data Analysis · December 2026}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\newtcolorbox{plain}[1][In plain words]{enhanced,colback=goodsoft,colframe=good,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,coltitle=good,colbacktitle=goodsoft,title={#1},
+  attach title to upper={\ \ },before skip=8pt,after skip=8pt}
+\newtcolorbox{example}[1][Worked example]{enhanced,colback=bluesoft,colframe=blue,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,coltitle=blue,colbacktitle=bluesoft,title={#1},
+  attach title to upper={\ \ },before skip=8pt,after skip=8pt}
+\newtcolorbox{numbers}[1][Numbers to remember]{enhanced,colback=ambsoft,colframe=amber,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,coltitle=amber,colbacktitle=ambsoft,title={#1},
+  attach title to upper={\ \ },before skip=8pt,after skip=8pt}
+\newtcolorbox{asked}[1][If the jury asks]{enhanced,colback=badsoft,colframe=bad,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries,coltitle=bad,colbacktitle=badsoft,title={#1},
+  attach title to upper={\ \ },before skip=8pt,after skip=8pt}
+\newcommand{\who}[2]{{\color{#1}\bfseries #2}}
+\newcommand{\slide}[2]{\begin{center}\fcolorbox{muted!40}{white}{\includegraphics[width=#2\linewidth]{img/slide-#1.png}}\end{center}}
+
+\begin{document}
+
+% ---------------- cover ----------------
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0pt,left=18pt,right=18pt,top=20pt,bottom=20pt]
+\color{white}
+{\small\color{amber!70!white}\bfseries STUDY GUIDE · FROM ZERO\par}
+\vspace{6pt}
+{\fontsize{30}{34}\selectfont\bfseries Narrative Trend Book\par}
+\vspace{6pt}
+{\Large Everything you need to understand our project, present it and answer questions, in plain words.\par}
+\vspace{12pt}
+{\small Team: \who{c1!60!white}{Charis} (the question) · \who{c2!70!white}{Shohjahon} (the method) · \who{c3!60!white}{Max} (the results) · \who{c4!50!white}{Hamid} (the advice)\par}
+{\small University of Luxembourg · Lecturers M.\ Fraschini and M.\ Halling · Pitch: Friday 11 December 2026\par}
+\end{tcolorbox}
+
+\textbf{How to use this guide.} Read it once from start to end (about 45 minutes). You do not need any finance or crypto background: every word is explained the first time it appears. The coloured boxes help you:
+\begin{itemize}
+\item \colorbox{goodsoft}{\textbf{\color{good}In plain words}}: the idea in one or two sentences you can say out loud.
+\item \colorbox{bluesoft}{\textbf{\color{blue}Worked example}}: the idea with real numbers.
+\item \colorbox{ambsoft}{\textbf{\color{amber}Numbers to remember}}: figures that may come up.
+\item \colorbox{badsoft}{\textbf{\color{bad}If the jury asks}}: a short, honest answer to a likely question.
+\end{itemize}
+At the end you will find a one-page \textbf{cheat sheet} of all numbers (Section~\ref{sec:cheat}), a \textbf{question bank} (Section~\ref{sec:qa}), a \textbf{glossary} (Section~\ref{sec:gloss}) and a \textbf{quiz} (Section~\ref{sec:quiz}).
+
+\setcounter{tocdepth}{1}\tableofcontents
+\newpage
+
+% ---------------- 1 ----------------
+\section{The project in one page}
+
+\subsection{What the course asked}
+The jury plays a \textbf{hedge fund} (a private investment fund for professional investors). The fund sees cryptocurrencies rising and wonders if they are an opportunity. It has \textbf{no expertise in what coins are really worth}, so it leans toward \textbf{trend following}: a style that only looks at prices. We are hired as advisors to \textbf{build, test and advise}: does it make sense? If yes, in what format? If no, what works better?
+
+The fund left two questions open: \textbf{how many assets} should the portfolio hold, and \textbf{how often} should it trade?
+
+The analysis had to include six parts: data collection, time-series analysis, portfolio construction, performance against a benchmark, co-movements with other markets, and one way an \textbf{LLM} (a large language model, an AI like ChatGPT) feeds into the strategy. The project is graded on three equal parts: the presentation (10 minutes, everyone speaks equally, then questions), the report (8--10 pages) and the code.
+
+\subsection{Our answer in five lines}
+\begin{plain}[Our answer]
+\textbf{Yes, invest}, in this format: a book that trades \textbf{daily}, holds only cash positions (\textbf{no borrowing, no short selling}), and owns Bitcoin, Ether, the \textbf{3 strongest crypto ``story'' baskets} and \textbf{6 classic markets}. Keep it \textbf{below \$100 million}, or add only its crypto part as a \textbf{20\% slice} next to a trend fund you already own. Test the \textbf{AI helper on paper} before it touches money.
+\end{plain}
+
+\begin{numbers}
+\$1 invested in 2018 became \textbf{\$9.43} (Bitcoin: \$4.30). \textbf{28.6\% a year}. Worst fall \textbf{$-$31\%} (Bitcoin: $-$81\%). Sharpe ratio \textbf{1.13} over 2018--2026 and \textbf{0.88} in the blind test (2023--2026), against 0.24 and $-$0.26 for the two real trend funds.
+\end{numbers}
+
+\slide{01}{0.62}
+
+% ---------------- 2 ----------------
+\section{Finance words you need first}
+
+\subsection{Return, CAGR and growth of \$1}
+A \textbf{return} is how much an investment gained or lost, in percent. If \$100 becomes \$110, the return is $+10\%$.
+
+\textbf{CAGR} (compound annual growth rate) is the \emph{average yearly} growth, taking compounding into account.
+\begin{example}
+Our strategy turned \$1 into \$9.43 over about 8.9 years. The CAGR is $9.43^{1/8.9}-1 \approx 28.6\%$ a year. So ``28.6\% a year'' and ``\$1 became \$9.43'' are the same fact said two ways.
+\end{example}
+
+\subsection{Volatility and risk}
+\textbf{Volatility} (``vol'') measures how much a price jumps around, as the standard deviation of returns, usually expressed per year. High volatility means big swings up \emph{and} down. Bitcoin's volatility was about 64\% a year; our strategy's about 22\%; the S\&P 500 (US stocks) is usually around 15--20\%.
+
+\subsection{Drawdown}
+A \textbf{drawdown} is the fall from the highest point reached so far to a later low. The \textbf{maximum drawdown} is the worst such fall: the most painful moment for an investor.
+\begin{example}
+\$100 grows to \$150, then falls to \$90. The drawdown is $90/150-1=-40\%$, even though the investor is only down 10\% from the start. Bitcoin's maximum drawdown in our sample was $-$81\%: \$100 at the top became \$19.
+\end{example}
+
+\subsection{The Sharpe ratio}
+The \textbf{Sharpe ratio} is the most important number in our talk. It is the \textbf{return you get for each unit of risk}:
+\[ \text{Sharpe} = \frac{\text{return per year} - \text{cash interest rate}}{\text{volatility per year}} \]
+Higher is better. Roughly: below 0.5 is weak, around 1 is good, above 1.5 is excellent (and rare after costs).
+\begin{example}
+Fund A earns 12\% a year with 10\% volatility; cash pays 2\%. Sharpe $=(12-2)/10=1.0$. Fund B earns 30\% with 60\% volatility: Sharpe $=(30-2)/60\approx0.47$. Fund B earns more, but A is the better deal per unit of risk, and you can borrow or hold more of A to reach the same return with less pain. That is why we compare with Sharpe, not just returns.
+\end{example}
+Related ratios in the report: \textbf{Sortino} (like Sharpe but only counts downside swings) and \textbf{Calmar} (return divided by maximum drawdown).
+
+\subsection{Correlation and beta}
+\textbf{Correlation} measures whether two things move together: $+1$ = always together, $0$ = no link, $-1$ = always opposite. \textbf{Beta} says how much our strategy moves, on average, when another market moves by 1\%. A low correlation with what the fund already owns is valuable: it means \textbf{diversification} (risks that do not all hit at once).
+
+\subsection{Long, short, flat, leverage}
+\begin{itemize}
+\item \textbf{Long}: you own the asset; you gain when it rises.
+\item \textbf{Short}: you bet on a fall (borrow and sell). \textbf{We never do this.}
+\item \textbf{Flat}: you hold nothing in that asset (your money sits in cash).
+\item \textbf{Leverage}: borrowing to invest more than you have. \textbf{We never do this}: total exposure is at most 100\% of capital.
+\end{itemize}
+
+\subsection{Benchmark}
+A \textbf{benchmark} is the reference you compare against. Ours: (1) \textbf{Bitcoin buy-and-hold} (the obvious alternative for a crypto-curious fund), (2) \textbf{Bitcoin scaled to our volatility} (a same-risk comparison), (3) \textbf{DBMF} and (4) \textbf{KMLM}, two real, investable trend-following funds (ETFs). They answer the question: ``why not just buy an existing trend fund?''
+
+\subsection{ETF}
+An \textbf{ETF} (exchange-traded fund) is a fund you can buy like a stock. One ETF can hold a whole market: SPY holds the S\&P 500, GLD holds gold. We use six ETFs as our ``classic markets''.
+
+\subsection{Transaction costs}
+Every trade costs money, in three ways:
+\begin{enumerate}
+\item \textbf{Fee}: what the exchange or broker charges (we use 0.10\% for crypto, 0.005\% for ETFs).
+\item \textbf{Spread}: the gap between the price to buy (ask) and the price to sell (bid). Every trade pays about half of it.
+\item \textbf{Market impact}: a big order pushes the price against you while you buy or sell. It grows with order size relative to how much the market trades per day.
+\end{enumerate}
+\textbf{bp} means basis point: one hundredth of a percent (1 bp = 0.01\%).
+
+\subsection{Rebalancing}
+\textbf{Rebalancing} means adjusting positions back to their target sizes. We rebalance \textbf{daily}: every day after the close, the rules compute new targets and we trade to them the next day.
+
+% ---------------- 3 ----------------
+\section{Crypto words you need}
+\begin{itemize}
+\item \textbf{Cryptocurrency (coin, token)}: a digital asset traded on internet exchanges, 24 hours a day, 7 days a week.
+\item \textbf{Bitcoin (BTC)} and \textbf{Ether (ETH)}: the two largest. We hold them on their own.
+\item \textbf{Altcoins}: all the other coins. There are thousands; most are small and many die.
+\item \textbf{Stablecoins} (like USDT): coins pegged to the dollar. They do not trend, so we \textbf{exclude} them. Also excluded: \textbf{wrapped tokens} (copies of another coin).
+\item \textbf{Spot}: buying the coin itself with cash (what we do). The opposite is derivatives such as futures, which allow leverage and shorting (we do not use them).
+\item \textbf{Binance}: the largest crypto exchange; our price source. \textbf{CoinGecko}: a website that sorts coins into categories; our source for narratives.
+\end{itemize}
+
+\subsection{Narratives: our ``story baskets''}
+Crypto money moves in \textbf{waves of stories}: DeFi in 2020, gaming and NFTs in 2021, AI tokens in 2023--24, memecoins in 2024. We group coins by story into \textbf{9 baskets}:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Basket & What the story is & Examples \\
+\midrule
+Meme & Joke coins driven by internet culture & DOGE, PEPE \\
+AI & Coins linked to artificial intelligence projects & NEAR, FET, TAO \\
+Gaming & Coins used in blockchain games and virtual worlds & SAND, GALA \\
+RWA & ``Real-world assets'': tokens linked to bonds, property and other real things & LINK, ONDO \\
+Privacy & Coins that hide who pays whom & ZEC, XMR \\
+Exchange & Coins issued by trading platforms & BNB, UNI \\
+DeFi & ``Decentralised finance'': lending and trading without a bank & AAVE, ENA \\
+L2 & ``Layer 2'': networks built on top of another blockchain to make it faster & ARB, OP \\
+L1 & ``Layer 1'': main blockchains, competitors of Ethereum & SOL, XRP, ADA \\
+\bottomrule
+\end{tabularx}\end{center}
+
+\textbf{How a basket is built.} At the start of each month, a basket holds the \textbf{10 most-traded coins} of its story, in equal amounts. A coin qualifies only if it has traded at least \$1 million a day (median over 30 days) and has been listed for at least 30 days, using \textbf{only information known the day before}. A basket counts only when it has at least 3 coins. If a coin fits two stories, it goes to the most specific one (Meme before AI before Gaming before RWA before Privacy before Exchange before DeFi before L2 before L1).
+
+\begin{plain}
+Instead of betting on single coins, which often die, we bet on the whole story. When a story gets hot, the basket rises, and we ride it.
+\end{plain}
+
+\slide{04}{0.62}
+
+% ---------------- 4 ----------------
+\section{Trend following: the idea}
+\textbf{Trend following} buys what is rising and sells when it stops rising. It makes \textbf{no forecast} and needs \textbf{no view} on what something is worth. It only reacts to prices.
+
+\textbf{Why could it work?} News and money spread slowly. People pile into a story over weeks or months (herding, attention), so moves tend to continue for a while. Crypto is driven by waves of attention, which is exactly the kind of slow, rotating demand that produces trends. Crypto also crashes deeply (Bitcoin fell over 70\% in 2018 and in 2022), and a trend rule can step aside before most of a crash.
+
+\textbf{Evidence from research.} Moskowitz, Ooi and Pedersen (2012) found ``time-series momentum'' in 58 futures markets; Hurst, Ooi and Pedersen (2017) traced it back to 1880. In crypto, Liu and Tsyvinski (2021) found that coins are predicted by their own momentum; Zarattini, Pagani and Barbon (2025) ran a very similar breakout design on 20 coins and reported a Sharpe above 1.5. Professional trend funds are called \textbf{CTAs} or \textbf{managed-futures} funds; DBMF and KMLM are two of them.
+
+\begin{plain}[The typical pattern]
+A trend follower \textbf{loses small and often, and wins big and rarely}. Our strategy won only 39\% of its 913 trades, but the average win was 2.9 times the average loss. With wins 2.9 times bigger, you only need to win about 25\% of the time to break even.
+\end{plain}
+
+% ---------------- 5 ----------------
+\section{Our data}
+Everything is \textbf{free, public and downloaded by our code}.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+What & Detail & Source \\
+\midrule
+Crypto prices & Daily open, high, low, close and dollar volume for 364 coins, Aug 2017 to Dec 2026 & Binance \\
+Narratives & Category of each coin & CoinGecko \\
+Classic markets & 6 ETFs: S\&P 500 (SPY), Nasdaq (QQQ), gold (GLD), 7--10y US Treasuries (IEF), oil (USO), euro vs dollar (FXE), adjusted for dividends and splits & Yahoo Finance \\
+Benchmarks & DBMF (since May 2019), KMLM (since Dec 2020) & Yahoo Finance \\
+Macro data & 13 series: interest rates, inflation (CPI), unemployment, industrial production, money supply (M2), GDP, VIX (fear index), dollar index, credit spread, T-bill & FRED \\
+Fed statements & 85 FOMC statements (the US central bank's decisions) & federalreserve.gov \\
+\bottomrule
+\end{tabularx}\end{center}
+
+\textbf{Cleaning rules.}
+\begin{itemize}
+\item Drop a coin's first 7 days after listing (prices are chaotic).
+\item Treat daily moves above $\pm$300\% as bad data.
+\item Use macro data only \textbf{after it was published}: January inflation is only used from 1 March.
+\end{itemize}
+
+\textbf{Sample split (fixed in advance).} 2018--2022 = \textbf{in-sample} (where we chose the rules). 2023 to 2 December 2026 = \textbf{out-of-sample} (the blind test). 2024 onward = the \textbf{LLM-clean} period (after the AI's knowledge cutoff).
+
+\begin{plain}[Why ``only information known that day'' matters]
+If a backtest uses any information that was not available at the time (for example, today's list of successful coins, or inflation data before it was published), the results look better than reality. This mistake is called \textbf{look-ahead bias}. We built every step to avoid it, and we are honest where we could not fully (see Limitations).
+\end{plain}
+
+\begin{asked}[Why did you not use the usual spread estimators?]
+The standard formulas that estimate spreads from daily high and low prices (Corwin--Schultz, Abdi--Ranaldo) give nonsense on 24/7 crypto: Corwin--Schultz says Bitcoin's spread is 43 bp when it is closer to 1 bp. So we modelled the spread from trading volume: spread $= 2\text{ bp} \times (\text{volume}/\$1\text{B})^{-1/2}$, capped at 50 bp. Bitcoin gets about 1.6 bp; a small AI coin like FET about 16 bp.
+\end{asked}
+
+% ---------------- 6 ----------------
+\section{Step 1: is there a trend? (\who{c1}{Charis})}
+Before building anything we checked whether prices actually trend. Two tests:
+
+\textbf{Test 1: variance ratio} (Lo and MacKinlay, 1988). Compare how much the price moves over 20 days with 20 times how much it moves in one day. If daily moves tend to \emph{continue}, the 20-day move is bigger than ``20 independent days'' would give: ratio above 1 = \textbf{trending}. If moves tend to \emph{reverse}, ratio below 1 = \textbf{mean reverting} (``bounces back'').
+
+\textbf{Test 2: breakout test.} Compare the return over the next 20 days after a 55-day breakout signal with the return in other periods.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc|lcc@{}}
+\toprule
+Crypto market & VR(20) & Trend? & Classic market & VR(20) & Trend? \\
+\midrule
+Bitcoin & 1.06 & yes & US stocks (S\&P 500) & 0.77 & no \\
+Ether & 1.08 & yes & Tech (Nasdaq) & 0.74 & no \\
+Meme & 1.25 & yes & Gold & 0.84 & no \\
+AI & 1.13 & yes & US bonds & 0.92 & no \\
+Gaming & 1.29 & yes & Oil & 1.17 & yes \\
+RWA & 1.04 & yes & Euro & 0.88 & no \\
+Exchange & 1.02 & yes & & & \\
+DeFi & 1.08 & yes & & & \\
+L2 & 1.11 & yes & & & \\
+L1 & 1.01 & yes & & & \\
+Privacy & 0.83 & no & & & \\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{numbers}
+\textbf{10 of 11} crypto markets trend; \textbf{5 of 6} classic markets bounce back (2018--2026). After a breakout, Gaming, RWA, Exchange, L2 and L1 baskets earned much more over the next 20 days than otherwise, with t-statistics of 2.4 to 2.8 (above 2 counts as significant).
+\end{numbers}
+
+\begin{asked}[Is each of these results significant?]
+Not one by one: for most markets alone, the variance ratio is not statistically significant (Gaming is, z = 2.1). The evidence is the \textbf{pattern across all 17 markets} together with the breakout test, where several crypto baskets are clearly significant. Privacy coins are the one crypto exception (few coins, frequent delistings).
+\end{asked}
+
+\begin{center}\includegraphics[width=0.85\linewidth]{img/00_trend_evidence.png}\\[-2pt]{\small\color{muted}Breakout test: t-statistic by market. Bars beyond the dashed lines ($\pm2$) are significant.}\end{center}
+
+% ---------------- 7 ----------------
+\section{The strategy, step by step (\who{c2}{Shohjahon})}
+
+\subsection{Rule 1: buy the breakout (Donchian channel)}
+Look at the \textbf{highest closing price of the last $N$ days}. If today's close is above it, a new trend has started: \textbf{buy}. This is called a \textbf{Donchian breakout}, made famous by the ``Turtle traders'' in the 1980s.
+\begin{example}
+Over the last 55 days, a basket's highest close was \$100. Today it closes at \$101. That is a 55-day breakout: the 55-day signal turns on.
+\end{example}
+
+\subsection{Rule 2: sell on the slip (ATR trailing stop)}
+\textbf{ATR} (average true range) is the size of a typical daily move. After we buy, we keep a \textbf{safety line} 3 ATR below the \textbf{best close since we bought}. The line only moves \emph{up}. When the price falls below it, the trend is over: \textbf{sell}. After a sale, we wait for a fresh breakout.
+\begin{example}
+We buy at \$101. A typical daily move (ATR) is \$4, so the safety line is at $101-3\times4=\$89$. The price climbs to \$130: the line rises to $130-12=\$118$. The price then drops to \$117: below the line, so we sell. We kept the move from \$101 to \$117 and step aside before any further fall.
+\end{example}
+(For the baskets there is no intraday high/low, so ATR is estimated as price $\times$ 20-day volatility.)
+
+\slide{05}{0.62}
+
+\subsection{Three lookbacks at once}
+We run the breakout with $N=20$, $55$ and $100$ days at the same time and average the three on/off signals. So the \textbf{signal} is 0, $\tfrac13$, $\tfrac23$ or 1. This ``ensemble'' avoids betting everything on one parameter.
+
+\subsection{Pick the 3 strongest stories}
+Among the crypto baskets with a positive signal, we keep the \textbf{3 with the strongest 55-day momentum per unit of risk} (return over 55 days divided by volatility). BTC and ETH are always eligible on their own.
+
+\subsection{Size every position for equal risk}
+A wild market gets less money, a calm market more, so that each position brings roughly the same risk:
+\[ \text{weight} = \text{signal} \times \frac{\text{risk budget}}{\text{60-day volatility}} \]
+The risk budget is \textbf{10\% a year for crypto} and \textbf{5\% for the ETFs} (crypto is the mandate; the ETFs are the diversifier).
+\begin{example}
+A crypto basket with 80\% volatility and a full signal gets $1\times10\%/80\%=12.5\%$ of capital. With only 2 of 3 lookbacks on, it gets $\tfrac23\times12.5\%\approx8.3\%$. The S\&P 500 ETF with 16\% volatility gets $5\%/16\%\approx31\%$ of capital.
+\end{example}
+Because crypto is 4--5 times as volatile as the ETFs, the ETFs hold most of the \emph{money} (55\% on average, crypto 20\%), while crypto carries most of the \emph{risk}.
+
+\subsection{Guardrails}
+\begin{itemize}
+\item \textbf{No borrowing}: total exposure at most 100\% of capital.
+\item \textbf{No short selling}: every position is long or flat. (Shorting crypto usually loses money, and spot coins and ETFs are bought with cash.)
+\item \textbf{Crypto first}: crypto positions may use all the capital; the ETFs use what crypto leaves free.
+\item Idle cash earns the 3-month T-bill rate.
+\end{itemize}
+
+\subsection{Daily timing and costs}
+A position decided at the \textbf{close of day $t$} earns the return of \textbf{day $t+1$}: we never trade on information we did not have. Every trade pays:
+\begin{itemize}
+\item a fee: 10 bp crypto, 0.5 bp ETFs;
+\item half the spread: our liquidity model for crypto, 1 bp spread for ETFs;
+\item market impact: $0.5\times\text{daily volatility}\times\sqrt{\text{trade size}/\text{daily volume}}$ (the ``square-root law'').
+\end{itemize}
+Re-forming the baskets each month is also charged. Costs are modelled for a \textbf{\$10 million} fund.
+\begin{example}[Why small coins are expensive]
+Buying \$1M of a coin that trades \$20M a day, with 5\% daily volatility: impact $\approx0.5\times5\%\times\sqrt{1/20}\approx0.56\%$, plus fee and spread. Buying \$1M of Bitcoin (\$1.5B a day): impact $\approx0.03\%$. This is why the strategy has a size limit (Section~\ref{sec:results}).
+\end{example}
+
+\slide{06}{0.62}
+
+% ---------------- 8 ----------------
+\section{The AI helper (LLM)}
+An \textbf{LLM} (large language model) is an AI trained on huge amounts of text; ChatGPT is one. We used \textbf{Llama 3.2 3B} (by Meta, 3 billion parameters), which is small enough to run free on a laptop (through a program called Ollama).
+
+\textbf{What it does, once a month.} It reads two things:
+\begin{enumerate}
+\item a \textbf{macro snapshot} (interest rates, inflation, unemployment, growth, money supply, VIX, credit spread, dollar), using only data published by then, \textbf{with dates removed};
+\item the latest \textbf{Fed (FOMC) statement}, with dates removed.
+\end{enumerate}
+It answers one word: \textbf{risk-on}, \textbf{neutral} or \textbf{risk-off}. That multiplies our crypto and stock positions by \textbf{1}, \textbf{0.5} or \textbf{0}. Settings: temperature 0 and a fixed seed, so the answers are repeatable. The answers are saved in \texttt{llm\_stance.csv}.
+
+\begin{plain}[Why only 2024--2026 is a fair test]
+The model learned from text written up to \textbf{December 2023}. On earlier months it might ``remember'' what markets did next, which would be cheating (look-ahead bias). So we judge it \textbf{only on 2024 onward}. Removing dates from the inputs adds a second layer of protection.
+\end{plain}
+
+We compared it with \textbf{no overlay} and with a simple \textbf{rule baseline} (risk-off when the Fed raised rates by more than 0.5 percentage points in six months while inflation was rising).
+
+\slide{07}{0.62}
+
+% ---------------- 9 ----------------
+\section{Testing honestly}
+
+\subsection{Backtest}
+A \textbf{backtest} runs the rules on past data as if we had traded them. It is a simulation, not real trading. The danger: if you try many versions and keep the best, it looks great by luck. This is called \textbf{overfitting}.
+
+\subsection{In-sample, out-of-sample and pre-registration}
+\begin{itemize}
+\item \textbf{In-sample} (2018--2022): the data where we chose the rules.
+\item \textbf{Out-of-sample} (2023--2026): data the rules never saw, the \textbf{blind test}.
+\item \textbf{Pre-registration}: before seeing any result we wrote into \texttt{config.yaml} the sample split, the headline setup (20/55/100 lookbacks, 3-ATR stop, top-3 narratives, ETFs on, no AI overlay) and one fallback rule: keep daily trading unless monthly is better in-sample or costs eat more than 30\% of gross returns. Daily won (Sharpe 1.37 vs 0.77; costs 12\%), so daily stayed.
+\end{itemize}
+
+\subsection{Overfitting checks}
+\begin{itemize}
+\item \textbf{The grid}: we also ran \textbf{360 variants} (4 lookback sets $\times$ 3 stops $\times$ 3 frequencies $\times$ 5 basket counts $\times$ ETFs on/off). \textbf{All 360} had a positive out-of-sample Sharpe.
+\item \textbf{Deflated Sharpe ratio} (Bailey and López de Prado, 2014): corrects our Sharpe for how many versions we tried. With 360 tries (about 93 really different), the best Sharpe expected by pure luck is 0.69; ours, 1.37 in-sample, clears it. Deflated Sharpe = \textbf{0.93}: a 93\% probability that the true Sharpe is positive (just under the usual 95\%).
+\item \textbf{Probability of backtest overfitting (PBO)} = \textbf{0.56}: picking the version with the best in-sample Sharpe does \emph{not} reliably pick a better-than-average out-of-sample one. The in-sample winner (100-day channel, 9 baskets, weekly, no ETFs) earned 1.57 in-sample but only 0.58 out-of-sample. Lesson: \textbf{do not optimise}; a simple, pre-fixed rule does as well.
+\item \textbf{Bootstrap}: re-sample blocks of history thousands of times to see how uncertain a number is. Full-period Sharpe 1.13, 95\% range \textbf{[0.44, 1.83]}. Blind-test Sharpe 0.88, 95\% range \textbf{[$-$0.23, 1.96]}: four years are too short to be sure.
+\end{itemize}
+
+\begin{plain}[p-value]
+A \textbf{p-value} is the chance of seeing a result at least this good \emph{by luck alone}, if there were no real effect. Below 0.05 (5\%) is the usual bar for ``significant''. p = 0.13 means a 13\% chance it is luck: promising, not proven.
+\end{plain}
+
+\begin{center}\includegraphics[width=0.8\linewidth]{img/08_robustness_heatmap.png}\\[-2pt]{\small\color{muted}Sharpe across lookbacks and stop widths: a broad plateau, not a lucky peak.}\end{center}
+
+% ---------------- 10 ----------------
+\section{Results (\who{c3}{Max})}\label{sec:results}
+
+\subsection{Headline}
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Strategy & Period & CAGR & Vol & Sharpe & Max fall \\
+\midrule
+\textbf{Our strategy} & 2018--2026 & \textbf{28.6\%} & 22.0\% & \textbf{1.13} & \textbf{$-$30.9\%} \\
+Our strategy & In-sample 2018--22 & 31.0\% & 20.2\% & 1.37 & $-$30.9\% \\
+Our strategy & Blind test 2023--26 & 25.6\% & 24.2\% & 0.88 & $-$21.4\% \\
+Bitcoin buy \& hold & 2018--2026 & 18.1\% & 63.9\% & 0.54 & $-$81.2\% \\
+Bitcoin buy \& hold & Blind test & 38.2\% & 46.1\% & 0.83 & $-$53.0\% \\
+Bitcoin at our volatility & 2018--2026 & 13.0\% & 22.0\% & 0.54 & $-$38.8\% \\
+DBMF (trend fund) & May 2019-- & 9.4\% & 12.3\% & 0.56 & $-$20.4\% \\
+DBMF & Blind test & 6.8\% & 11.2\% & 0.24 & $-$15.6\% \\
+KMLM (trend fund) & Blind test & 0.7\% & 11.8\% & $-$0.26 & $-$22.3\% \\
+\bottomrule
+\end{tabular}\\[2pt]{\footnotesize\color{muted}All figures after every cost. Max fall = maximum drawdown.}\end{center}
+
+\begin{plain}[What it means]
+The value comes from \textbf{avoiding crashes}: in 2018 we lost 5\% while Bitcoin lost 72\%; in 2022 we lost 22\% while Bitcoin lost 64\%. In the 2023--2025 bull market Bitcoin earned more in money (38\% vs 26\% a year), because a trend follower buys after the breakout and sells on every pullback; but its Sharpe was about the same as ours, with more than twice the fall.
+\end{plain}
+
+Against Bitcoin, our strategy has a \textbf{beta of 0.25} and an \textbf{alpha} (extra return not explained by Bitcoin) of \textbf{16.2\% a year} (t = 2.72). Against DBMF the alpha is 27.8\% a year (t = 2.43).
+
+\begin{center}\includegraphics[width=0.9\linewidth]{img/01_equity_vs_benchmarks.png}\\[-2pt]{\small\color{muted}Growth of \$1 (log scale). Shaded: the blind test.}\end{center}
+
+\subsection{The client's questions}
+\textbf{How often to trade?}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rebalancing & Sharpe 2018--26 & Sharpe in-sample & Sharpe blind test & Cost drag a year (blind) \\
+\midrule
+\textbf{Daily} & \textbf{1.13} & 1.37 & 0.88 & 7.1\% \\
+Weekly & 1.01 & 1.29 & 0.70 & 4.4\% \\
+Monthly & 0.66 & 0.77 & 0.51 & 1.7\% \\
+\bottomrule
+\end{tabular}\end{center}
+Daily wins even though it costs four times more: a safety line only protects you if you act when it is hit. A monthly book holds losers for weeks (worst fall $-$39\% vs $-$31\%). Across all 360 variants, daily also has the best median blind-test Sharpe (0.77 vs 0.60 vs 0.50).
+
+\textbf{How many assets?}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+What we hold & Return a year & Sharpe in-sample & Sharpe blind test & Worst fall \\
+\midrule
+\textbf{Full book} (crypto + ETFs, 3 baskets) & \textbf{28.6\%} & 1.37 & 0.88 & $-$30.9\% \\
+Crypto part only & 25.9\% & 1.46 & 0.71 & $-$25.4\% \\
+BTC + ETH + ETFs (no baskets) & 17.3\% & 1.19 & 1.13 & $-$15.8\% \\
+ETFs only (classic trend fund) & 5.8\% & 0.21 & 0.79 & $-$11.7\% \\
+\bottomrule
+\end{tabular}\end{center}
+Number of baskets, blind-test Sharpe: 1 basket 0.86 · \textbf{3 baskets 0.88} (our pre-registered choice) · 5 baskets 1.05. Riding several stories beats betting on the single hottest one. With no baskets at all the book earns only 17\% a year (worst fall $-$16\%) instead of 29\% ($-$31\%).
+\begin{asked}[Why 3 baskets if 5 did better and 0 has a better blind-test Sharpe?]
+Five baskets did better in the blind test (1.05 vs 0.88), but we fixed 3 \textbf{before} seeing any result, and changing it after the fact would be the overfitting we warn against. The report says 3 to 5 is a sensible range. Holding no baskets gives the best risk-adjusted blind result (1.13) but earns only 17\% a year instead of 29\%: the baskets add return, not risk-adjusted return. The ETFs are the diversifier: they raised the blind-test Sharpe of the crypto part from 0.71 to 0.88.
+\end{asked}
+
+\subsection{Size: how much money can it take?}
+Bigger orders move prices more. Full-period Sharpe by fund size: \$1M 1.22 · \$10M 1.13 · \$50M 0.97 · \textbf{\$100M 0.86} · \$250M 0.63 · \$500M 0.38 · \$1B 0.02. Blind-test Sharpe: 0.98 at \$1M, 0.56 at \$100M, about zero near \$500M. Costs take 17\% of gross returns at \$10M (25\% in the blind test), mostly from trading the small basket coins. Doubling every cost assumption: full-period Sharpe 1.13 $\to$ 0.89 (blind test 0.88 $\to$ 0.58). \textbf{This is a boutique-sized strategy.}
+
+\textbf{The 20\% slice.} A fund that already owns DBMF can move 20\% of it into our crypto part: Sharpe \textbf{0.56 $\to$ 0.96}, worst fall \textbf{$-$20\% $\to$ $-$14\%}. The same 20\% in plain Bitcoin gives Sharpe 0.90 with a $-$19\% fall.
+
+\subsection{Co-movements: does it move with other markets?}
+Monthly correlation with our strategy, 2018--2026: US stocks \textbf{0.36}, tech stocks 0.36, euro 0.15, US bonds 0.10, oil 0.07, gold 0.05; Bitcoin 0.65. Only the stock links are significant. Bitcoin's own correlation with stocks is similar (0.39), and part of ours comes from holding the stock ETFs when they trend. Quarterly GDP growth: 0.21, not significant (p = 0.23).
+
+\textbf{Event study}: on Fed decision days and inflation (CPI) release days our volatility is within 4\% of normal (Bitcoin's is 11\% and 21\% higher), and returns are not significantly different. \textbf{Granger causality} (``does a macro change today predict our returns later?''): none of 21 tests is significant. So no macro variable reliably drives the strategy.
+
+\subsection{Did the AI help?}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Overlay & Sharpe 2024+ & Return 2024+ & Worst fall 2024+ & Sharpe 2018--26 \\
+\midrule
+No overlay & 0.58 & 15.5\% & $-$21.4\% & 1.13 \\
+Simple rule (no AI) & 0.42 & 11.1\% & $-$21.4\% & 0.96 \\
+\textbf{AI narrator} & \textbf{1.09} & \textbf{19.2\%} & \textbf{$-$11.8\%} & 0.88 \\
+\bottomrule
+\end{tabular}\end{center}
+The AI said risk-off in 64\% of the clean months, mostly citing high inflation or tight policy. It avoided the sharp crypto falls of mid-2024 and late 2025 and was back to risk-on for the 2026 rallies. \textbf{But is it luck?} Two tests: a bootstrap of the Sharpe gain (+0.57, 95\% range [$-$0.69, 1.80]) and a \textbf{timing placebo} (shuffle the AI's own 36 monthly calls 300 times: same average exposure, random timing). The AI beat 87\% of shuffles, so \textbf{p = 0.13}. Over the full period, where hindsight could only help it, it actually lowered the Sharpe (1.13 $\to$ 0.88) by staying risk-off in the 2020--21 bull market.
+\begin{plain}
+The AI looks useful after its cutoff, but 3 years is too short to prove it. Run it on paper next to the plain strategy before giving it money.
+\end{plain}
+
+% ---------------- 11 ----------------
+\section{Limits and advice (\who{c4}{Hamid})}
+\subsection{Honest limitations}
+\begin{enumerate}
+\item \textbf{Survivorship bias}: basket membership uses \emph{today's} CoinGecko list, so coins that died before 2026 are missing. Dead coins would have lowered basket returns, so our results are somewhat flattered.
+\item \textbf{Short blind test}: four years cannot distinguish a Sharpe of 0.9 from zero with confidence (95\% range $-$0.23 to 1.96).
+\item \textbf{Cost model}: spreads and impact are calibrated, not measured from real order books, and costs drive the result. (Even at double costs the strategy still beats DBMF over the full period.)
+\item \textbf{Data details}: ETF weekends are counted as zero-return days; CPI release dates are approximated (13th of the month) without a FRED API key; macro data are the latest versions, not the first published ones.
+\item \textbf{The AI}: a small 3B model on a laptop, tested on only 36 clean months.
+\end{enumerate}
+
+\subsection{The recommendation}
+\begin{enumerate}
+\item Trade \textbf{daily}, long or flat, \textbf{cash only} (no borrowing, no shorting).
+\item Hold \textbf{BTC, ETH, the 3 strongest narrative baskets} (3--5 is reasonable) and the \textbf{6 ETFs}.
+\item Keep it \textbf{below about \$100M}; or add the crypto part as a \textbf{20\% slice} next to an existing trend fund.
+\item Run the \textbf{AI overlay on paper} next to the plain strategy and adopt it only if the gain persists.
+\item \textbf{Do not optimise} the parameters: the pre-fixed ensemble is as good as a tuned one.
+\end{enumerate}
+
+\subsection{Live check: paper trading}
+\textbf{Paper trading} means running the strategy live on real, current prices without real money, with a timestamped log, so nobody can say we chose the results afterwards. Command: \texttt{python main.py paper}.
+\begin{numbers}[Live numbers (as of 10 December 2026)]
+Our rules sold the last crypto on \textbf{16 October 2026}. Bitcoin then fell \textbf{47\%} to 5 December (including $-$27\% between 2 and 5 December): we held none. Paper trading from 6 to 9 December: fully in cash, \textbf{+0.05\%} (the cash interest), \$10{,}000{,}000 $\to$ \$10{,}004{,}522. On 9 December the first position appeared: \textbf{6.4\% in gold}. Bitcoin bounced 17\% from its low, but it is still 40\% below its 55-day high, so no new breakout yet.
+\end{numbers}
+
+\slide{14}{0.62}
+
+% ---------------- 12 ----------------
+\section{The code}
+The code is in the folder \texttt{narrative\_trend/} (Python). Everything is \textbf{runnable and documented}, as the brief requires.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+File & What it does \\
+\midrule
+\texttt{config.yaml} & \textbf{Every parameter} (sample split, universe, strategy, costs, LLM, grid). Nothing is hard-coded. \\
+\texttt{main.py} & The entry point: \texttt{download}, \texttt{build}, \texttt{llm}, \texttt{analyze}, \texttt{paper}, \texttt{all}. \\
+\texttt{app.py} & Interactive dashboard (Streamlit). \\
+\texttt{src/data\_crypto.py} & CoinGecko categories and Binance daily prices. \\
+\texttt{src/data\_trad.py} & The 6 ETFs and the DBMF/KMLM benchmarks (Yahoo). \\
+\texttt{src/data\_macro.py} & FRED macro data (with publication lags), FOMC statements, CPI dates. \\
+\texttt{src/narratives.py} & Builds the monthly narrative baskets. \\
+\texttt{src/universe.py} & The tradable universe with cost inputs. \\
+\texttt{src/signals.py} & Donchian breakouts, ATR trailing stops, narrative ranking. \\
+\texttt{src/costs.py} & Spread estimators and cost helpers. \\
+\texttt{src/backtest.py} & Portfolio construction and the daily backtest with costs. \\
+\texttt{src/ts\_analysis.py} & Variance ratios and the breakout test. \\
+\texttt{src/metrics.py} & Sharpe, drawdown and the other statistics; regressions. \\
+\texttt{src/llm\_macro.py} & The AI narrator and the rule baseline. \\
+\texttt{src/validation.py} & Deflated Sharpe, PBO, bootstrap. \\
+\texttt{src/comovement.py} & Correlations, event study, Granger tests. \\
+\texttt{src/analysis.py} & Runs the full study and writes tables and figures. \\
+\texttt{src/paper.py} & Live paper trading. \\
+\bottomrule
+\end{tabularx}\end{center}
+
+\textbf{How to run it.}
+\begin{verbatim}
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python main.py analyze      # about 2 minutes, uses the shipped data
+streamlit run app.py        # dashboard
+python main.py all          # everything from scratch (LLM step ~1 hour)
+\end{verbatim}
+The cleaned data ship in \texttt{data/processed/}, so \texttt{analyze} runs without internet. The AI answers are cached in \texttt{llm\_stance.csv}, so the model is not needed to repeat the results. All results use a fixed data cut-off of \textbf{2 December 2026}, so new downloads do not change them.
+
+% ---------------- 13 ----------------
+\section{The brief's checklist, answered}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}X@{}}
+\toprule
+Question from the guidelines & Our answer \\
+\midrule
+At least one trend-following strategy? & Yes: Donchian breakouts (20/55/100 days) with ATR trailing stops and equal-risk sizing. \\
+Do we rebalance? & Yes, daily. \\
+Is the rebalancing frequency fundamental? & Yes: daily Sharpe 1.37 vs weekly 1.29 vs monthly 0.77 in-sample; 0.88 / 0.70 / 0.51 in the blind test. \\
+Transaction fees before analysing performance? & Yes: fee + half-spread + square-root impact on a \$10M fund; every number is after costs. \\
+Is the asset composition fundamental? & Yes: full book vs crypto only vs no baskets vs ETFs only (Section~\ref{sec:results}). \\
+Is the time interval fundamental? & Yes: lookbacks 20/55/100 and stops tested in a 360-variant grid; results split by period (in-sample, blind test, AI-clean). \\
+Out-of-sample performance? & Sharpe 0.88, 25.6\% a year, worst fall $-$21\% (2023--2026). \\
+What is a good benchmark? & Bitcoin buy-and-hold, Bitcoin at our volatility, and two real trend funds (DBMF, KMLM). \\
+Benchmark vs our portfolio? & We beat all of them on Sharpe over the full period and both trend funds in the blind test; Bitcoin earned more in the 2023--25 bull market with a $-$53\% fall. \\
+Co-movement with macro, commodities, stocks? & Moderate with stocks (0.36), none with gold, oil, bonds, euro, GDP; no Fed or CPI day effect; no Granger predictor. \\
+One way an LLM gives input? Does it help? & Monthly risk-on/neutral/risk-off from macro data and Fed text. After its cutoff: Sharpe 0.58 $\to$ 1.09, fall $-$21\% $\to$ $-$12\%; not significant (p = 0.13). \\
+\bottomrule
+\end{tabularx}\end{center}
+
+% ---------------- 14 ----------------
+\section{Question bank}\label{sec:qa}
+Each question has an owner, the person who answers first. Anyone can add one sentence after.
+
+\newcommand{\qa}[3]{\item[\who{#1}{#2}] \textbf{#3}\\}
+\begin{description}[leftmargin=0pt,labelsep=0.5em,itemsep=6pt]
+\qa{c1}{Charis}{Why crypto and not just stocks?} Crypto trends (10 of 11 markets); stocks mostly bounced back in 2018--2026 (S\&P variance ratio 0.77). Crypto is also where the fund is curious.
+\qa{c1}{Charis}{Where does the data come from? Is it reproducible?} Binance, CoinGecko, Yahoo, FRED and the Fed website, all free; the code downloads it again with one command, and the cleaned data are shipped.
+\qa{c1}{Charis}{Why baskets instead of single coins?} Single coins often die or are illiquid; a basket of the 10 most-traded coins of a story gives cleaner trends and spreads the risk (like industry momentum in stocks).
+\qa{c1}{Charis}{How do you avoid look-ahead bias in the baskets?} Membership uses only volume and listing information up to the day before; the remaining bias is survivorship (today's category list), which we list as a limitation.
+\qa{c2}{Shohjahon}{Why 20, 55 and 100 days?} Classic short, medium and long Donchian channels; we average them instead of picking one. The heatmap shows all lookback/stop combinations work (blind-test Sharpe 0.49--1.17), so the result does not hinge on one number.
+\qa{c2}{Shohjahon}{Why 3 ATR for the stop?} A standard width: wide enough not to be hit by normal noise, tight enough to exit when a trend breaks. 2 and 4 ATR were tested in the grid.
+\qa{c2}{Shohjahon}{Why no shorting?} The fund buys spot coins and ETFs with cash; research (Han, Kang and Ryu, 2024) finds crypto shorts usually lose; and it keeps the risk simple.
+\qa{c2}{Shohjahon}{Why do ETFs hold most of the money if crypto is the mandate?} Equal-risk sizing: crypto is 4--5 times as volatile, so a small amount of crypto carries as much risk as a large ETF position. Crypto carries most of the risk.
+\qa{c2}{Shohjahon}{How realistic are the costs?} Fee, half-spread and square-root impact, calibrated on volume; the standard spread estimators fail on crypto. Doubling all costs still leaves a full-period Sharpe of 0.89.
+\qa{c2}{Shohjahon}{How does the LLM avoid cheating?} Knowledge cutoff December 2023, dates removed from inputs, only data published by then, temperature 0, and we judge it only on 2024 onward.
+\qa{c2}{Shohjahon}{Can we run the code?} Yes: \texttt{python main.py analyze} in about 2 minutes with the shipped data; every parameter is in \texttt{config.yaml}.
+\qa{c3}{Max}{Bitcoin earned more in 2023--2025. Why not just buy Bitcoin?} Its Sharpe (0.83) was about ours (0.88) but its fall was $-$53\% vs $-$21\%; over 2018--2026 Bitcoin fell $-$81\%. A fund cannot survive an 81\% fall.
+\qa{c3}{Max}{Isn't the Sharpe drop from 1.37 to 0.88 a sign of overfitting?} Some decay is normal (the grid median fell from 1.16 to 0.61); our rules were fixed in advance, and the trend funds dropped much more.
+\qa{c3}{Max}{Is the result statistically significant?} Full period yes (95\% range 0.44--1.83; 0.05\% chance of zero or worse). The blind test alone is too short (range $-$0.23 to 1.96).
+\qa{c3}{Max}{What does PBO = 0.56 mean?} Picking the best in-sample variant does not reliably pick the best blind performer, so you should \emph{not} tune; our pre-fixed ensemble is the honest choice.
+\qa{c3}{Max}{Why is the win rate only 39\%?} Normal for trend following: small, frequent losses and rare, large wins (2.9 times bigger). Break-even is a 25\% win rate.
+\qa{c3}{Max}{Does it just copy the stock market?} No: correlation 0.36, beta to Bitcoin 0.25, nothing with gold, oil, bonds or the macro data.
+\qa{c4}{Hamid}{Why \$100M?} At \$100M the full-period Sharpe is 0.86; beyond, market impact eats the edge (0.38 at \$500M, near zero at \$1B). The basket coins trade only \$5--50M a day.
+\qa{c4}{Hamid}{How big is the survivorship problem?} We cannot measure it exactly; it flatters basket returns, which is why we suggest starting small and checking live.
+\qa{c4}{Hamid}{What would you do next?} Keep paper trading, run the AI overlay side by side, rebuild baskets with historical category lists, and measure real costs from order books.
+\qa{c4}{Hamid}{What happened in the live period?} The rules left crypto on 16 October; Bitcoin fell 47\% by 5 December; paper trading since 6 December is in cash (+0.05\%), with 6\% in gold since 9 December.
+\qa{c4}{Hamid}{Why not just buy a trend fund like DBMF?} DBMF earned a 0.24 Sharpe in the blind test (KMLM $-$0.26) vs our 0.88; and adding our crypto part as a 20\% slice lifts DBMF from 0.56 to 0.96.
+\end{description}
+
+% ---------------- 15 ----------------
+\newpage
+\section{Cheat sheet: every number on one page}\label{sec:cheat}
+\begin{multicols}{2}\small
+\textbf{\color{amber}Headline (2018--2 Dec 2026, after costs)}\\
+\$1 $\to$ \$9.43 (Bitcoin \$4.30)\\
+28.6\% a year · volatility 22\% · Sharpe 1.13\\
+Worst fall $-$31\% (Bitcoin $-$81\%)\\
+913 trades · 39\% win · win = 2.9$\times$ loss\\
+Beta to Bitcoin 0.25 · alpha 16.2\%/yr
+
+\textbf{\color{amber}In-sample vs blind test (Sharpe)}\\
+Ours 1.37 $\to$ 0.88\\
+DBMF 0.86 $\to$ 0.24 · KMLM 0.90 $\to$ $-$0.26\\
+Bitcoin 0.42 $\to$ 0.83 (fall $-$53\%)\\
+Blind test: 25.6\%/yr, fall $-$21.4\%
+
+\textbf{\color{amber}How often (Sharpe 2018--26)}\\
+Daily 1.13 · weekly 1.01 · monthly 0.66\\
+Rule check in-sample: 1.37 vs 0.77, costs 12\%
+
+\textbf{\color{amber}How many baskets}\\
+Blind Sharpe: 1 basket 0.86 · \textbf{3: 0.88} · 5: 1.05\\
+No baskets: 17\%/yr, fall $-$16\% (blind Sharpe 1.13)
+
+\textbf{\color{amber}Trend test (variance ratio 20d)}\\
+10 of 11 crypto trend · 5 of 6 classic don't\\
+Gaming 1.29 · Meme 1.25 · S\&P 0.77 · Nasdaq 0.74
+
+\textbf{\color{amber}Universe}\\
+17 markets: 9 baskets + BTC + ETH + 6 ETFs\\
+10 coins per basket · \$1M/day · 30 days listed\\
+Lookbacks 20/55/100 · stop 3 ATR · top 3 baskets\\
+Risk budget 10\% crypto · 5\% ETFs · max 100\%
+
+\columnbreak
+\textbf{\color{amber}Costs and size}\\
+Fee 10 bp crypto · 0.5 bp ETF\\
+Spread 2 bp$\times$(vol/\$1B)$^{-1/2}$, cap 50 bp\\
+Costs = 17\% of gross (25\% blind) at \$10M\\
+Sharpe by size: \$1M 1.22 · \$10M 1.13 · \$100M 0.86 · \$500M 0.38 · \$1B 0.02\\
+Double costs: 1.13 $\to$ 0.89\\
+20\% slice: DBMF 0.56 $\to$ 0.96, fall $-$20\% $\to$ $-$14\%
+
+\textbf{\color{amber}Overfitting}\\
+360 variants, all positive blind Sharpe\\
+Deflated Sharpe 0.93 · PBO 0.56\\
+Bootstrap 95\%: full [0.44, 1.83] · blind [$-$0.23, 1.96]
+
+\textbf{\color{amber}Co-movement (monthly correlation)}\\
+Stocks 0.36 · tech 0.36 · euro 0.15\\
+bonds 0.10 · oil 0.07 · gold 0.05 · GDP 0.21 (n.s.)\\
+No Fed/CPI-day effect · 0 of 21 Granger tests
+
+\textbf{\color{amber}AI (2024--2026 only)}\\
+Llama 3.2 3B · cutoff Dec 2023 · monthly\\
+Sharpe 0.58 $\to$ 1.09 · fall $-$21\% $\to$ $-$12\%\\
+Risk-off 64\% of months · p = 0.13\\
+Gain 95\% range [$-$0.69, 1.80]
+
+\textbf{\color{amber}Live}\\
+Out of crypto since 16 Oct · Bitcoin $-$47\% to 5 Dec\\
+Paper 6--9 Dec: +0.05\% in cash · 6.4\% gold on 9 Dec
+
+\textbf{\color{amber}Dates}\\
+In-sample 2018--22 · blind 2023--2 Dec 2026\\
+Pitch 11 Dec · submission 18 Dec 23:59
+\end{multicols}
+
+% ---------------- 16 ----------------
+\section{Glossary}\label{sec:gloss}
+\small
+\begin{description}[leftmargin=0pt,itemsep=1pt]
+\item[Alpha] Return not explained by a benchmark's moves.
+\item[ATR] Average true range: the size of a typical daily price move.
+\item[Backtest] A simulation of the rules on past data.
+\item[Basis point (bp)] 0.01\%.
+\item[Benchmark] The reference we compare against.
+\item[Beta] How much the strategy moves when a benchmark moves 1\%.
+\item[Block bootstrap] Re-sampling chunks of history many times to measure uncertainty.
+\item[CAGR] Average yearly growth with compounding.
+\item[Correlation] Whether two series move together ($-1$ to $+1$).
+\item[CTA / managed futures] Professional trend-following funds (e.g.\ DBMF, KMLM).
+\item[Deflated Sharpe ratio] Sharpe corrected for the number of versions tried.
+\item[Donchian breakout] Buy when the price beats its highest close of the last $N$ days.
+\item[Drawdown] Fall from a peak to a later low; ``worst fall''.
+\item[Equal-risk (volatility) sizing] Smaller positions in wilder markets.
+\item[ETF] A fund traded like a stock.
+\item[Event study] Compare returns on special days (Fed, CPI) with normal days.
+\item[FOMC] The US central bank's rate-setting committee; its statements feed the AI.
+\item[FRED] The St.\ Louis Fed's free macro database.
+\item[Granger causality] A test of whether one series helps predict another later.
+\item[In-sample / out-of-sample] Data used to choose the rules / data kept for the blind test.
+\item[Leverage] Borrowing to invest more than you have (we do not).
+\item[LLM] Large language model, a text AI.
+\item[Long / flat / short] Own it / hold none / bet on a fall (we never short).
+\item[Look-ahead bias] Using information that was not available at the time.
+\item[Market impact] The price moving against a large order.
+\item[Narrative] A crypto story or theme (AI, Meme, DeFi\dots); our baskets.
+\item[Overfitting] Tuning rules to past noise so they fail in the future.
+\item[Paper trading] Running the strategy live without real money, with a timestamped log.
+\item[PBO] Probability of backtest overfitting.
+\item[p-value] Chance of a result this good by luck alone.
+\item[Pre-registration] Fixing the key choices before looking at results.
+\item[Rebalancing] Trading positions back to their targets.
+\item[Sharpe ratio] Return above cash per unit of volatility.
+\item[Spot] Buying the asset itself with cash.
+\item[Spread] Gap between the buy and the sell price.
+\item[Survivorship bias] Studying only the survivors, which flatters results.
+\item[Trailing stop] A sell line that follows the price up and never down.
+\item[Variance ratio] Above 1 = moves continue (trend); below 1 = moves reverse.
+\item[Volatility] How much a price swings, per year.
+\end{description}
+\normalsize
+
+% ---------------- 17 ----------------
+\section{Quiz}\label{sec:quiz}
+Cover the answers and test yourself.
+\begin{enumerate}
+\item In one sentence, what is trend following?
+\item What does a Sharpe ratio of 1.13 mean, roughly?
+\item What are the two rules of our strategy?
+\item Why do we use three lookbacks instead of one?
+\item Why do the ETFs hold more money than crypto?
+\item What is the blind test, and what was our Sharpe in it?
+\item Why is the AI judged only from 2024?
+\item Why should the fund stay below about \$100M?
+\item Name three limitations.
+\item What has the strategy done live since October?
+\end{enumerate}
+\textbf{Answers.} (1) Buy what is rising and sell when it stops, without forecasting. (2) About 1.13 units of return above cash for each unit of risk: good. (3) Buy when the price breaks above its recent high; sell when it falls through a safety line 3 ATR below its best close. (4) Not to depend on one parameter; the signal becomes 0, $\tfrac13$, $\tfrac23$ or 1. (5) Equal-risk sizing: crypto is 4--5 times as volatile. (6) 2023--2026, data the rules never saw: 0.88. (7) Its knowledge ends in December 2023, so before that it could ``remember'' outcomes. (8) Market impact grows with size; Sharpe falls to 0.86 at \$100M and near zero at \$1B. (9) Survivorship (dead coins missing), short blind test, estimated costs (also: small AI, data approximations). (10) It left crypto on 16 October, avoided Bitcoin's 47\% fall, sat in cash in paper trading (+0.05\%), and bought 6.4\% gold on 9 December.
+
+\end{document}

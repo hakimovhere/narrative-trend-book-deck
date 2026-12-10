@@ -1,107 +1,116 @@
-# Speaker script · Narrative Trend Book
+# Speaker script: Narrative Trend Book
+Generated from the deck's notes (`src/gen_notes.py`). 16 slides, about 10 min 00 s of speaking. **[click]** = press the arrow key. *(pause)* = stop and look at the jury. The PDF version with slide pictures is `docs/speaker_notes.pdf`; the full study guide is `docs/study_guide.pdf`.
 
-Friday 11 December 2026 · 10 minutes · about 2:30 each.
+## Charis: the question
 
-How to read it: **[click]** = press → once. **(pause)** = breathe for one second. Bold words are the ones to stress. *If asked* lines are only for Q&A.
+Why trend following, why crypto, and our idea of story baskets.
 
----
+### Slide 1 · Narrative Trend Book (15 s)
 
-## Charis · 2:30
+Good morning. We are Charis, Shohjahon, Max and Hamid. *(pause)* Today **you are the hedge fund**, and we are your advisors. In ten minutes we answer one question: **should you follow trends in crypto, and if yes, how?**
 
-### Slide 1 · Title (15s)
-
-Good morning. We are Charis, Shohjahon, Max and Hamid. (pause) Today **you are the hedge fund**, and we are your advisors. In ten minutes we answer one question: **should you follow trends in crypto, and if yes, how?**
-
-### Slide 2 · Should a fund follow crypto trends? (40s)
+### Slide 2 · Should a fund follow crypto trends? (35 s)
 
 Here is what you told us. You see crypto rising, but you don't know what a coin is really worth. **That's fine**, because trend following doesn't need it. [point to the card] The idea is simple: **buy what is rising, and sell when it stops rising.** We don't predict anything. We just follow the price. **[click]** You also gave us two open questions: **how many assets** should the fund hold, and **how often** should it trade? We answer both today.
 
-### Slide 3 · Crypto keeps going. Classic markets bounce back. (45s)
+### Slide 3 · Crypto keeps going. Classic markets bounce back. (40 s)
 
 First, we checked whether crypto even trends. Our test asks a simple question: **when a price moves, does the move keep going** over the next weeks, or does it bounce back? [the crypto dots light up] In crypto the answer is yes for **10 of 11 markets**. **[click]** In classic markets like stocks, gold and bonds, it's the opposite: **5 of 6 bounce back**. So crypto is a natural home for trend following.
 
-> *If asked:* the test is the Lo–MacKinlay variance ratio at 20 days. Oil is the one classic market that trends; Privacy coins are the one crypto basket that does not. One market alone is rarely significant (Gaming is, z = 2.1); the evidence is the pattern across 17 markets, plus breakout tests.
+*If asked:* The test is the Lo–MacKinlay variance ratio at 20 days. Oil is the one classic market that trends; Privacy coins are the one crypto basket that does not. One market alone is rarely significant (Gaming is, z = 2.1); the evidence is the pattern across 17 markets, plus breakout tests.
 
-### Slide 4 · We trade the story, not the single coin (50s)
+### Slide 4 · We trade the story, not the single coin (50 s)
 
-Here is our twist. Instead of betting on single coins, we group them by **story**, what the market calls narratives: AI coins, meme coins, gaming coins, and so on. **Nine baskets.** Each basket holds the **10 most-traded coins** of its story, rebuilt every month. When a story gets hot, the whole basket moves, and we ride it. **[click]** Next to the baskets we hold **Bitcoin and Ether**, and **six classic markets**: US stocks, tech stocks, gold, bonds, oil and the euro. Seventeen markets, all bought with cash. (pause) **Shohjahon will now show you how the machine decides when to buy and when to sell.**
+Here is our twist. Instead of betting on single coins, we group them by **story**, what the market calls narratives: AI coins, meme coins, gaming coins, and so on. **Nine baskets.** Each basket holds the **10 most-traded coins** of its story, rebuilt every month. When a story gets hot, the whole basket moves, and we ride it. **[click]** Next to the baskets we hold **Bitcoin and Ether**, and **six classic markets**: US stocks, tech stocks, gold, bonds, oil and the euro. Seventeen markets, all bought with cash. *(pause)* **Shohjahon will now show you how the machine decides when to buy and when to sell.**
 
-> *If asked:* coins come from Binance daily prices and CoinGecko categories, 2017 to 2026. A coin needs $1M daily volume and 30 days of history. Stablecoins and wrapped tokens are removed.
+> Handoff: "Shohjahon will now show you how the machine decides when to buy and when to sell."
 
----
+*If asked:* Coins come from Binance daily prices and CoinGecko categories, 2017 to 2026. A coin needs $1M daily volume and 30 days of history. Stablecoins and wrapped tokens are removed.
 
-## Shohjahon · 2:30
+## Shohjahon: the method
 
-### Slide 5 · Buy the breakout. Sell on the slip. (60s)
+The two rules, the daily routine, and the AI helper.
 
-This is the heart of our strategy, and it has only **two rules**. [point at the blue dashed line] The blue line is the **highest price of the last weeks**. **[click]** Rule one: when the price breaks **above** that line, a trend has started, so we **buy**. **[click]** As the price climbs, a **safety line** follows it from below. It only moves up, never down. **[click]** Rule two: when the price falls **through** the safety line, the trend is over, so we **sell**. We kept most of the rise, and we were out **before the big fall**. (pause) In reality we use three lookbacks at once, 20, 55 and 100 days, so a position can be a third, two thirds or fully on.
+### Slide 5 · Buy the breakout. Sell on the slip. (60 s)
 
-> *If asked:* entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry. Signals at day t's close trade at day t+1.
+This is the heart of our strategy, and it has only **two rules**. [point at the blue dashed line] The blue line is the **highest price of the last weeks**. **[click]** Rule one: when the price breaks **above** that line, a trend has started, so we **buy**. **[click]** As the price climbs, a **safety line** follows it from below. It only moves up, never down. **[click]** Rule two: when the price falls **through** the safety line, the trend is over, so we **sell**. We kept most of the rise, and we were out **before the big fall**. *(pause)* In reality we use three lookbacks at once, 20, 55 and 100 days, so a position can be a third, two thirds or fully on.
 
-### Slide 6 · The same five steps, every day (50s)
+*If asked:* Entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry. Signals at day t's close trade at day t+1.
+
+### Slide 6 · The same five steps, every day (50 s)
 
 Every day, the machine runs the same five steps. It reads the **closing prices** of all 17 markets. **[click]** It checks each one: is there a **new high**? Is it still above its **safety line**? **[click]** Among the crypto baskets, it keeps only the **3 strongest stories**. **[click]** It gives every position the **same risk**: calm markets get more money, wild markets get less. **[click]** Then it **pays the costs**: the fee, the spread, and the price moving against our order. **[click]** We trade the next day, so we **never use information we didn't have**. **[click]** And three safety rules: **no borrowing, no short selling**, and crypto comes first; the classic markets use the cash that's left.
 
-> *If asked:* weight = signal × risk budget ÷ 60-day volatility; budgets 10% a year for crypto, 5% for ETFs. Narratives ranked by 55-day risk-adjusted momentum. Costs modelled for a $10M fund.
+*If asked:* Weight = signal × risk budget ÷ 60-day volatility; budgets 10% a year for crypto, 5% for ETFs. Narratives ranked by 55-day risk-adjusted momentum. Costs modelled for a $10M fund.
 
-### Slide 7 · Once a month, an AI checks the mood (40s)
+### Slide 7 · Once a month, an AI checks the mood (40 s)
 
-We also tested one way an AI can help. Once a month, a small AI model reads the latest **economic data** and the **US central bank's statement**. It answers one question: **is it a good time to take risk?** **[click]** Risk-on keeps our crypto and stock positions **as they are**. Neutral **cuts them in half**. Risk-off **steps out**. **[click]** The AI only knows the world up to the end of 2023, so we judged it **only on 2024 to 2026**, where it can't cheat. (pause) **Does all of this make money? Max will show you.**
+We also tested one way an AI can help. Once a month, a small AI model reads the latest **economic data** and the **US central bank's statement**. It answers one question: **is it a good time to take risk?** **[click]** Risk-on keeps our crypto and stock positions **as they are**. Neutral **cuts them in half**. Risk-off **steps out**. **[click]** The AI only knows the world up to the end of 2023, so we judged it **only on 2024 to 2026**, where it can't cheat. *(pause)* **Does all of this make money? Max will show you.**
 
-> *If asked:* Llama 3.2 3B via Ollama, run locally. Dates are removed from the macro snapshot. It is compared with a simple rule-based baseline. Answers are cached in llm_stance.csv.
+> Handoff: "Does all of this make money? Max will show you."
 
----
+*If asked:* Llama 3.2 3B via Ollama, run locally. Dates are removed from the macro snapshot. It is compared with a simple rule-based baseline. Answers are cached in llm_stance.csv.
 
-## Max · 2:30
+## Max: the results
 
-### Slide 8 · $1 became $9.43. In Bitcoin: $4.30. (45s)
+What the strategy earned, the blind test, the client's two questions, co-movement and the AI result.
+
+### Slide 8 · $1 became $9.43. In Bitcoin: $4.30. (40 s)
 
 Here is the answer. [point at the chart] One dollar in our strategy in 2018 became **nine dollars forty-three**. One dollar in Bitcoin became **four dollars thirty**, and look at the path: Bitcoin fell **81%** on the way. **[click]** Our strategy grew **28.6% a year**, and its worst fall was **31%**. One fun fact: only **39% of our trades** make money, but a winning trade is almost **three times bigger** than a losing one. Small losses, big wins: that is trend following.
 
-> *If asked:* Sharpe ratio 1.13 over 2018–2026, after all costs. Bitcoin's Sharpe is 0.54. 913 trades in total.
+*If asked:* Sharpe ratio 1.13 over 2018–2026, after all costs. Bitcoin's Sharpe is 0.54. 913 trades in total.
 
-### Slide 9 · Tested blind, it still beats real trend funds (40s)
+### Slide 9 · Tested blind, it still beats real trend funds (40 s)
 
 A backtest can lie if you keep tuning it until it looks good. So we ran a **fair test**. [point at the timeline] We fixed all rules using **2018 to 2022 only**, then ran them **blind** on 2023 to 2026. We measure with the **Sharpe ratio**: the return you get for each unit of risk. [the grey bars] These are the years where we chose the rules. **[click]** And this is the blind test. Ours drops to **0.88**, which is normal. But the real trend funds, DBMF and KMLM, fall to **0.24** and **below zero**. Bitcoin matched us, but with a **53% fall** on the way.
 
-> *If asked:* 360 configurations tested; deflated Sharpe 0.93; probability of backtest overfitting 0.56, which is why we froze the rules in advance. Bootstrap 95% interval for the blind Sharpe: −0.23 to 1.96. DBMF data start in May 2019 and KMLM in December 2020, so their rule-setting period is shorter.
+*If asked:* 360 configurations tested; deflated Sharpe 0.93; probability of backtest overfitting 0.56, which is why we froze the rules in advance. Bootstrap 95% interval for the blind Sharpe: −0.23 to 1.96. DBMF data start in May 2019 and KMLM in December 2020, so their rule-setting period is shorter.
 
-### Slide 10 · Trade daily. Hold three baskets. (30s)
+### Slide 10 · Trade daily. Hold three baskets. (30 s)
 
 Now your two questions. **How often?** Daily wins clearly: a Sharpe of 1.13, against 0.66 for monthly, even after paying more costs. Crypto trends start and end fast. **[click]** **How many?** More baskets give more return, but also **bigger falls**. We picked **three baskets** before seeing any results. Five did a bit better, but we **don't change the rules after the fact**.
 
-> *If asked:* daily was pre-registered unless in-sample monthly beat it or costs ate over 30% of gross returns; in-sample daily 1.37 vs monthly 0.77, costs 12% of gross. Zero baskets means BTC, ETH and the six classic markets only.
+*If asked:* Daily was pre-registered unless in-sample monthly beat it or costs ate over 30% of gross returns; in-sample daily 1.37 vs monthly 0.77, costs 12% of gross. Zero baskets means BTC, ETH and the six classic markets only.
 
-### Slide 11 · New for your fund. AI helps, maybe. (35s)
+### Slide 11 · New for your fund. AI helps, maybe. (35 s)
 
-Two extras. Does our strategy move with markets you already own? [point] A little with stocks, about **0.36**. With gold, oil and bonds, **almost nothing**. So it brings something new to your fund. **[click]** And the AI? In its fair test it lifted the Sharpe from **0.58 to 1.09**, and cut the worst fall from **21% to 12%**. But with only three years of data, **this could still be luck**. (pause) **So, should you invest? Hamid.**
+Two extras. Does our strategy move with markets you already own? [point] A little with stocks, about **0.36**. With gold, oil and bonds, **almost nothing**. So it brings something new to your fund. **[click]** And the AI? In its fair test it lifted the Sharpe from **0.58 to 1.09**, and cut the worst fall from **21% to 12%**. But with only three years of data, **this could still be luck**. *(pause)* **So, should you invest? Hamid.**
 
-> *If asked:* Fed and inflation-release days show no special effect on our returns. The AI said risk-off in 64% of months. Bootstrap 95% interval for the Sharpe gain: −0.69 to 1.80.
+> Handoff: "So, should you invest? Hamid."
 
----
+*If asked:* Fed and inflation-release days show no special effect on our returns. The AI said risk-off in 64% of months. Bootstrap 95% interval for the Sharpe gain: −0.69 to 1.80.
 
-## Hamid · 2:20
+## Hamid: the advice
 
-### Slide 12 · It works best below $100 million (45s)
+Size limit, honest limitations, the live check and the recommendation.
+
+### Slide 12 · It works best below $100 million (40 s)
 
 Before you say yes, one important limit: **size**. [point at the line] When a fund gets bigger, its own orders push prices against it. Up to **100 million dollars**, the strategy keeps most of its edge. Beyond that, costs eat it. At one billion, almost nothing is left. **[click]** And if you already own a trend fund like DBMF, you don't need the full book. Add our crypto part as a **20% slice**: the Sharpe goes from **0.56 to 0.96**, and the worst fall shrinks from **20% to 14%**.
 
-> *If asked:* costs use square-root market impact on daily volume. Above about $300M our Sharpe drops below DBMF's.
+*If asked:* Costs use square-root market impact on daily volume. Above about $300M our Sharpe drops below DBMF's.
 
-### Slide 13 · What could make us wrong (40s)
+### Slide 13 · What could make us wrong (35 s)
 
 We want to be honest about what could make us wrong. One: **dead coins are missing**. We used today's coin lists, so coins that died earlier aren't counted, and the baskets look a bit better than they really were. **[click]** Two: **the blind test is short**. Four years cannot fully prove it. **[click]** Three: **costs are estimates**. But even if costs were **double**, our Sharpe would only fall from 1.13 to 0.89. That is still better than the real trend funds.
 
-> *If asked:* other limits are ETF weekends counted as zero-return days, CPI dates approximated, macro data at latest vintage, and a small 3B AI model tested on 36 months.
+*If asked:* Other limits are ETF weekends counted as zero-return days, CPI dates approximated, macro data at latest vintage, and a small 3B AI model tested on 36 months.
 
-### Slide 14 · Yes, invest. Like this: (55s)
+### Slide 14 · Right now, our rules are out of crypto (40 s)
 
-So, our advice. (pause) **Yes, invest.** **[click]** Trade **daily**, with cash only: no borrowing, no short selling. Hold **Bitcoin, Ether, the three strongest story baskets**, and six classic markets. Keep it **below 100 million dollars**, or as a 20% slice next to a trend fund you already own. Test the **AI helper on paper** first, before it touches money. And we didn't stop at a backtest: **paper trading has been live since 6 December**. **[click]** Thank you. We're happy to take your questions.
+Does it work right now? [point at the chart] This is Bitcoin over the last four months. On **16 October** our rules saw the trend break and sold the last crypto. Since then Bitcoin fell **47%**, including 27% in three days last week. **We held none of it.** **[click]** Our paper trading started on 6 December. The fund sat **in cash** and earned the interest: plus 0.05%. Today it holds its first position, 6% in gold. Crypto bounced a little, but our rules **wait for a real new high** before buying back. No trend, no bet.
 
----
+*If asked:* The 16 October exit comes from the backtest rules run on data to 2 December; the paper-trading log starts 6 December with timestamps (results/paper). Bitcoin's bounce since 5 December is not a new high: it is still 40% below its 55-day high.
 
-## Everyone · 0:10
+### Slide 15 · Yes, invest. Like this: (40 s)
 
-### Slide 15 · Ask us anything (10s)
+So, our advice. *(pause)* **Yes, invest.** **[click]** Trade **daily**, with cash only: no borrowing, no short selling. Hold **Bitcoin, Ether, the three strongest story baskets**, and six classic markets. Keep it **below 100 million dollars**, or as a 20% slice next to a trend fund you already own. Test the **AI helper on paper** first, before it touches money. And we didn't stop at a backtest: **paper trading has been live since 6 December**. **[click]** Thank you. We're happy to take your questions.
+
+## Everyone: questions
+
+Leave the map on screen; each person takes the questions on their part.
+
+### Slide 16 · Ask us anything (10 s)
 
 Leave this slide on during questions. Each question goes to the person who owns that topic; anyone can add a sentence after.

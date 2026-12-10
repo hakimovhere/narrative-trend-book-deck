@@ -39,9 +39,10 @@ body{font-family:var(--fb);color:var(--ink);-webkit-font-smoothing:antialiased}
 .eyebrow{font:600 17px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 h2{font:700 52px/1.1 var(--fd);letter-spacing:-.025em;margin-top:16px}
 .sub{font-size:24px;color:var(--muted);margin-top:14px}
-.foot{position:absolute;left:64px;right:64px;bottom:26px;display:flex;justify-content:space-between;align-items:center;font:600 15px/1 var(--fm);color:var(--muted);letter-spacing:.06em}
+.foot{position:absolute;left:64px;right:64px;bottom:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font:600 15px/1 var(--fm);color:var(--muted);letter-spacing:.06em}
 .dark .foot{color:#7F8AA3}
-.spk{display:flex;align-items:center;gap:9px;text-transform:uppercase}
+.spk{display:flex;align-items:center;justify-content:center;gap:9px;text-transform:uppercase}
+.foot>span:last-child{justify-self:end}
 .spk i{width:12px;height:12px;border-radius:50%;display:block}
 #prog{position:fixed;left:0;bottom:0;height:4px;background:var(--accent);transition:width .5s ease;z-index:5}
 .abs{position:absolute}
@@ -357,6 +358,22 @@ svg.cc{position:absolute;left:80px;top:186px;width:960px;height:560px}
 .qp .r{font:500 15px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:#9AA6C0;margin-top:8px}
 .qp ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:8px;font-size:21px;color:#D5DBE8}
 
+
+/* ---------- live check ---------- */
+svg.lc{position:absolute;left:70px;top:190px;width:960px;height:540px}
+.lc .grid line{stroke:var(--line);stroke-width:1.5}
+.lc .ax{font:500 15px var(--fm);fill:var(--muted)}
+.lc .out{fill:var(--good);opacity:.10}
+.lc .outt{font:700 17px var(--fm);letter-spacing:.08em;fill:var(--good)}
+.lc .bl{fill:none;stroke:#8C97AE;stroke-width:3.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.on .lc .bl{animation:drawp 2.2s cubic-bezier(.4,.1,.2,1) forwards .3s}
+.lc .mk{opacity:0}
+.on .lc .mk{animation:fadein2 .5s forwards;animation-delay:var(--md)}
+.lc .ml{font:700 18px var(--fm)}
+.live3{position:absolute;left:1070px;top:200px;width:460px;display:flex;flex-direction:column;gap:16px}
+.live3 .st .v{font-size:50px}
+body.print .lc .bl{stroke-dashoffset:0} body.print .lc .mk{opacity:1}
+
 /* notes overlay */
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(14,18,26,.96);color:#E9EDF5;font:19px/1.5 var(--fb);padding:16px 26px;display:none;z-index:9}
 #notes.on{display:block}
@@ -402,7 +419,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
 </section>
 
 <!-- 2 QUESTION · Charis -->
-<section class="slide" id="s2" data-time="40" data-speaker="charis">
+<section class="slide" id="s2" data-time="35" data-speaker="charis">
   <div class="head"><div class="eyebrow">Your question</div><h2>Should a fund follow crypto trends?</h2></div>
   <div class="defn b" data-b="0">
     <div>
@@ -426,7 +443,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
 </section>
 
 <!-- 3 TREND TEST · Charis -->
-<section class="slide" id="s3" data-time="45" data-speaker="charis">
+<section class="slide" id="s3" data-time="40" data-speaker="charis">
   <div class="head"><div class="eyebrow">Step 1 · Is there a trend?</div><h2>Crypto keeps going. Classic markets bounce back.</h2>
     <div class="sub">Test: when a price moves, does the move continue over the next 20 days?</div></div>
   <div class="groups">
@@ -549,7 +566,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
 </section>
 
 <!-- 8 HEADLINE · Max -->
-<section class="slide" id="s8" data-time="45" data-speaker="max">
+<section class="slide" id="s8" data-time="40" data-speaker="max">
   <div class="head"><div class="eyebrow">Result 1 · The headline</div><h2>$1 became $9.43. In Bitcoin: $4.30.</h2></div>
   <svg class="gc" viewBox="0 0 1030 560" aria-label="Growth of one dollar, 2018 to 2026: our strategy reaches 9.43, Bitcoin 4.30 after falling 81 percent">
     <defs><clipPath id="c8"><rect id="c8r" x="0" y="0" width="0" height="560"/></clipPath></defs>
@@ -613,7 +630,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
 </section>
 
 <!-- 12 CAPACITY · Hamid -->
-<section class="slide" id="s12" data-time="45" data-speaker="hamid">
+<section class="slide" id="s12" data-time="40" data-speaker="hamid">
   <div class="head"><div class="eyebrow">Advice 1 · Size</div><h2>It works best below $100 million</h2></div>
   <svg class="cc" viewBox="0 0 960 560" id="cap" aria-label="Sharpe ratio falls as fund size grows: 1.22 at $1M, 0.86 at $100M, near zero at $1 billion"></svg>
   <div class="sat b" data-b="1">
@@ -627,7 +644,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
 </section>
 
 <!-- 13 LIMITS · Hamid -->
-<section class="slide" id="s13" data-time="40" data-speaker="hamid">
+<section class="slide" id="s13" data-time="35" data-speaker="hamid">
   <div class="head"><div class="eyebrow">Advice 2 · Honest limits</div><h2>What could make us wrong</h2></div>
   <div class="lims">
     <div class="lim b" data-b="0"><div class="ic"><svg viewBox="0 0 40 40"><path d="M10 34V16a10 10 0 0 1 20 0v18l-4-3-3 3-3-3-3 3-3-3z"/><circle cx="16" cy="17" r="1.5"/><circle cx="24" cy="17" r="1.5"/></svg></div>
@@ -643,15 +660,27 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
   <aside class="notes">We want to be honest about what could make us wrong. One: **dead coins are missing**. We used today's coin lists, so coins that died earlier aren't counted, and the baskets look a bit better than they really were. [click] Two: **the blind test is short**. Four years cannot fully prove it. [click] Three: **costs are estimates**. But even if costs were **double**, our Sharpe would only fall from 1.13 to 0.89. That is still better than the real trend funds.||If asked: other limits are ETF weekends counted as zero-return days, CPI dates approximated, macro data at latest vintage, and a small 3B AI model tested on 36 months.</aside>
 </section>
 
+<!-- LIVE CHECK · Hamid -->
+<section class="slide" id="sLive" data-time="40" data-speaker="hamid">
+  <div class="head"><div class="eyebrow">Advice 3 · Live check</div><h2>Right now, our rules are out of crypto</h2></div>
+  <svg class="lc" viewBox="0 0 960 540" id="lcs" aria-label="Bitcoin from August to December 2026: our rules sold on 16 October, Bitcoin then fell 47 percent"></svg>
+  <div class="live3">
+    <div class="st b" data-b="0" style="--d:2.2s"><div class="v r">−47%</div><div class="d">Bitcoin, 16 Oct to 5 Dec. <b>We held no crypto.</b></div></div>
+    <div class="st b" data-b="1"><div class="v n">+0.05%</div><div class="d">paper trading, 6 to 9 Dec: <b>in cash</b>, earning interest</div></div>
+    <div class="st b" data-b="1" style="--d:.15s"><div class="v g">6% <small>gold</small></div><div class="d">today's first position. Crypto waits for a <b>new high</b>.</div></div>
+  </div>
+  <aside class="notes">Does it work right now? [point at the chart] This is Bitcoin over the last four months. On **16 October** our rules saw the trend break and sold the last crypto. Since then Bitcoin fell **47%**, including 27% in three days last week. **We held none of it.** [click] Our paper trading started on 6 December. The fund sat **in cash** and earned the interest: plus 0.05%. Today it holds its first position, 6% in gold. Crypto bounced a little, but our rules **wait for a real new high** before buying back. No trend, no bet.||If asked: the 16 October exit comes from the backtest rules run on data to 2 December; the paper-trading log starts 6 December with timestamps (results/paper). Bitcoin's bounce since 5 December is not a new high: it is still 40% below its 55-day high.</aside>
+</section>
+
 <!-- 14 ADVICE · Hamid -->
-<section class="slide dark" id="s14" data-time="55" data-speaker="hamid">
+<section class="slide dark" id="s14" data-time="40" data-speaker="hamid">
   <div class="adv"><div class="eyebrow" style="color:var(--amber)">Our advice</div><h2>Yes, <em>invest</em>. Like this:</h2></div>
   <div class="recipe">
     <div class="ri b" data-b="1"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Trade <b>daily</b>, with <b>cash only</b>: no borrowing, no short selling</span></div>
     <div class="ri b" data-b="1" style="--d:.15s"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Hold <b>Bitcoin, Ether, the 3 strongest stories</b> and 6 classic markets</span></div>
     <div class="ri b" data-b="1" style="--d:.3s"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Keep it <b>below $100 million</b></span><span class="tg">or a 20% slice</span></div>
     <div class="ri b" data-b="1" style="--d:.45s"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Test the <b>AI helper on paper</b> before it touches money</span></div>
-    <div class="ri live b" data-b="1" style="--d:.6s"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><span class="pulse"></span>Paper trading is <b>live since 6 December</b></span><span class="tg">results/paper</span></div>
+    <div class="ri live b" data-b="1" style="--d:.6s"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><span class="pulse"></span>Paper trading is <b>live since 6 December</b></span><span class="tg">+0.05% so far, in cash</span></div>
   </div>
   <div class="thanks b" data-b="2">Thank you. <em>Your questions?</em></div>
   <aside class="notes">So, our advice. (pause) **Yes, invest.** [click] Trade **daily**, with cash only: no borrowing, no short selling. Hold **Bitcoin, Ether, the three strongest story baskets**, and six classic markets. Keep it **below 100 million dollars**, or as a 20% slice next to a trend fund you already own. Test the **AI helper on paper** first, before it touches money. And we didn't stop at a backtest: **paper trading has been live since 6 December**. [click] Thank you. We're happy to take your questions.</aside>
@@ -683,6 +712,7 @@ const PRINT=/[?&]print/.test(location.search);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPK={charis:{n:'Charis',c:'#2B5DA8'},shoh:{n:'Shohjahon',c:'#C76A0E'},max:{n:'Max',c:'#2E7D4F'},hamid:{n:'Hamid',c:'#7B3F98'},all:{n:'Everyone',c:'#F2A14A'}};
 const GROWTH=__GROWTH__;
+const BTCLIVE=__BTCLIVE__;
 let cur=-1, step=0;
 const maxStep=s=>Math.max(0,...$$('[data-b]',s).map(e=>+e.dataset.b));
 slides.forEach((s,i)=>{ const sp=SPK[s.dataset.speaker]; const f=document.createElement('div'); f.className='foot';
@@ -740,6 +770,18 @@ const H={};
   el('path',{class:'cl',pathLength:1,d:'M'+P.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' L')},s);
   P.forEach((p,i)=>{ const d=(0.4+2*(Math.log10(p[0])/3)).toFixed(2)+'s'; el('circle',{class:'pt',cx:X(p[0]),cy:Y(p[1]),r:9,style:'--pd:'+d},s);
     const t=svgText(s,X(p[0])+(i===0||p[0]===100?14:0),Y(p[1])-(p[0]===100?14:18),p[1].toFixed(2),{class:'pv','text-anchor':i===0||p[0]===100?'start':'middle',style:'--pd:'+d}); if(p[0]===100){ t.setAttribute('font-size','22'); } }); })();
+
+// live check chart
+(function(){ const s=$('#lcs'), D=BTCLIVE.d, P=BTCLIVE.p, n=P.length, L=80, R=930, Tp=30, B=470;
+  const X=i=>L+i*(R-L)/(n-1), Y=v=>B-(v-40000)/50000*(B-Tp); const iO=D.indexOf('2026-10-16'), iL=D.indexOf('2026-12-05');
+  el('rect',{class:'out',x:X(iO),y:Tp,width:R-X(iO),height:B-Tp},s); svgText(s,X(iO)+18,B-18,'WE HOLD NO CRYPTO',{class:'outt'});
+  const g=el('g',{class:'grid'},s); [40000,60000,80000].forEach(v=>{ el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v)},g); svgText(s,L-12,Y(v)+5,'$'+v/1000+'k',{class:'ax','text-anchor':'end'}); });
+  [['2026-09-01','Sep'],['2026-10-01','Oct'],['2026-11-01','Nov'],['2026-12-01','Dec']].forEach(t=>{ const i=D.indexOf(t[0]); if(i>=0) svgText(s,X(i),B+30,t[1],{class:'ax','text-anchor':'middle'}); });
+  svgText(s,L,B+60,'Bitcoin price, 2026',{class:'ax'});
+  el('path',{class:'bl',pathLength:1,d:'M'+P.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' L')},s);
+  const m1=el('g',{class:'mk',style:'--md:1.4s'},s); el('circle',{cx:X(iO),cy:Y(P[iO]),r:10,fill:'#B42318',stroke:'#fff','stroke-width':3},m1); svgText(m1,X(iO)+14,Y(P[iO])-26,'16 Oct: rules sell',{class:'ml',fill:'#B42318'});
+  const m2=el('g',{class:'mk',style:'--md:2.3s'},s); el('circle',{cx:X(iL),cy:Y(P[iL]),r:10,fill:'#14203A',stroke:'#fff','stroke-width':3},m2); svgText(m2,X(iL)-16,Y(P[iL])+8,'−47%',{class:'ml','text-anchor':'end',fill:'#14203A'});
+})();
 
 /* ---------- slide behaviour ---------- */
 H.s1={ enter(){ later(()=>{ const k=$('#keys'); if(k) k.classList.add('gone'); },5000); } };
