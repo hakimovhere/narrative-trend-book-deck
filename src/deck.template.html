@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narrative Trend Book · Final presentation</title>
+<meta name="claude:search" content="An animated 15-slide presentation deck pitching a crypto trend-following strategy to a hedge fund jury. Slides advance with the arrow keys, play click-by-click builds and moving diagrams, and open a presenter window with speaker notes and timers. Styled like a calm cream-and-navy pitch deck.">
+<style>
+/*FONTS*/
+/*
+  VOICE   calm, plain-language pitch to a hedge-fund jury; one idea per slide
+  IDEA    TrustAge deck system: cream paper, navy ink, amber accent, click-paced builds
+  PICTURE every slide carries one moving picture: price breakout, daily loop, growth curve
+  COLOUR  cream #F6EFDF, navy #14203A, amber #C76A0E; green = up, red = fall; one colour per speaker
+  TYPE    Sora headings, Source Sans 3 body, IBM Plex Mono labels; canvas 1600x900 scaled to fit
+*/
+:root{
+  --bg:#F6EFDF; --surface:#FFFFFF; --surface-2:#FBF7EE; --ink:#14203A; --muted:#5A647C;
+  --line:#E4DAC6; --line-strong:#B4AC98; --edge:#9AA3B5;
+  --accent:#C76A0E; --accent-soft:#FCEBD7; --blue:#2B5DA8; --blue-soft:#E3ECF8;
+  --good:#2E7D4F; --good-soft:#E2F2E8; --warn:#8A5D00; --warn-soft:#FBF0D2;
+  --bad:#B42318; --bad-soft:#FBE1DE; --navy:#111B2F; --cream:#F6EFDF; --amber:#F2A14A;
+  --c1:#2B5DA8; --c2:#C76A0E; --c3:#2E7D4F; --c4:#7B3F98;
+  --fd:'Sora','Avenir Next',Helvetica,Arial,sans-serif; --fb:'Source Sans 3','Helvetica Neue',Arial,sans-serif; --fm:'IBM Plex Mono',Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);transition:background .5s}
+body.darkbg{background:var(--navy)}
+body{font-family:var(--fb);color:var(--ink);-webkit-font-smoothing:antialiased}
+#vp{position:fixed;inset:0;overflow:hidden}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center;transform:translate(-50%,-50%)}
+.slide{position:absolute;inset:0;background:var(--bg);opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility .55s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.dark{background:var(--navy);color:var(--cream)}
+.b{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:0s}
+.b.in{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.head{position:absolute;left:0;right:0;top:54px;text-align:center}
+.eyebrow{font:600 17px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h2{font:700 52px/1.1 var(--fd);letter-spacing:-.025em;margin-top:16px}
+.sub{font-size:24px;color:var(--muted);margin-top:14px}
+.foot{position:absolute;left:64px;right:64px;bottom:26px;display:flex;justify-content:space-between;align-items:center;font:600 15px/1 var(--fm);color:var(--muted);letter-spacing:.06em}
+.dark .foot{color:#7F8AA3}
+.spk{display:flex;align-items:center;gap:9px;text-transform:uppercase}
+.spk i{width:12px;height:12px;border-radius:50%;display:block}
+#prog{position:fixed;left:0;bottom:0;height:4px;background:var(--accent);transition:width .5s ease;z-index:5}
+.abs{position:absolute}
+.mono{font-family:var(--fm)}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:21px;padding:11px 18px;border-radius:999px;background:var(--surface);border:2px solid var(--line);white-space:nowrap}
+.pill b{font-weight:700}
+.k{font:600 15px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+
+/* ---------- 1 title ---------- */
+.tline{position:absolute;inset:0;width:100%;height:100%}
+.tline path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tline .pr{stroke:var(--amber);stroke-width:3;opacity:.30;stroke-dasharray:1;stroke-dashoffset:1}
+.tline .ch{stroke:#7F8AA3;stroke-width:2;stroke-dasharray:.006 .008;opacity:0}
+.on .tline .pr{animation:drawp 3.2s cubic-bezier(.4,.1,.2,1) forwards .2s}
+.on .tline .ch{animation:fadein 1s forwards 1.2s}
+@keyframes drawp{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:.35}}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.kick{font:600 16px/1 var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:30px}
+.word{font:800 112px/1 var(--fd);letter-spacing:-.045em;display:flex;gap:.22em}
+.word span{display:inline-block;opacity:0;transform:translateY(40px)}
+.on .word span{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.15s + var(--i) * .12s)}
+.word .ac{color:var(--amber)}
+@keyframes up{to{opacity:1;transform:none}}
+.tagline{font:600 36px/1.2 var(--fd);letter-spacing:-.01em;margin-top:26px}
+.tagline em{font-style:normal;color:var(--amber)}
+.team{display:flex;gap:30px;margin-top:62px}
+.person{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1);border-radius:999px;padding:9px 24px 9px 9px}
+.av{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 24px/1 var(--fd);color:#fff}
+.person .n{font:600 22px/1.1 var(--fd);text-align:left}
+.person .r{font:500 14px/1 var(--fm);color:#9AA6C0;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;text-align:left}
+.meta{font:500 16px/1 var(--fm);color:#8F99B1;margin-top:48px;letter-spacing:.04em}
+.keys{position:absolute;right:64px;top:30px;font:500 14px/1 var(--fm);color:#6F7A93;letter-spacing:.04em;transition:opacity 1s}
+.keys.gone{opacity:0}
+
+/* ---------- 2 question ---------- */
+.defn{position:absolute;left:150px;right:150px;top:236px;height:330px;background:var(--surface);border:2px solid var(--line);border-radius:24px;display:grid;grid-template-columns:1fr 560px;align-items:center;gap:30px;padding:0 50px;box-shadow:0 22px 50px rgba(20,32,58,.08)}
+.defn .lbl{font:600 15px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.defn .big{font:700 40px/1.2 var(--fd);letter-spacing:-.02em}
+.defn .big em{font-style:normal;color:var(--good)} .defn .big u{text-decoration:none;color:var(--bad)}
+.defn .sm{font-size:23px;color:var(--muted);margin-top:18px;line-height:1.35}
+.spark path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.spark .ln{stroke:var(--ink);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}
+.b.in .spark .ln{animation:drawp 2.2s cubic-bezier(.4,.1,.2,1) forwards .3s}
+.spark .zone{opacity:0}
+.b.in .spark .zone{animation:fadein2 .6s forwards 1.6s}
+@keyframes fadein2{to{opacity:1}}
+.spark .mk{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center}
+.b.in .spark .mk{animation:pop .45s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:var(--md)}
+@keyframes pop{to{opacity:1;transform:none}}
+.spark text{font:700 18px var(--fm)}
+.qs{position:absolute;left:0;right:0;top:624px;text-align:center}
+.qs .k{color:var(--muted);margin-bottom:20px}
+.qrow{display:flex;justify-content:center;gap:24px}
+.q{font:600 30px/1 var(--fd);letter-spacing:-.01em;padding:24px 34px;border-radius:18px;background:var(--accent-soft);border:2px solid #EFC797;display:flex;align-items:center;gap:16px}
+.q span{font:700 18px/1 var(--fm);color:var(--accent);background:var(--surface);border-radius:999px;padding:8px 11px}
+.qnote{font-size:21px;color:var(--muted);margin-top:22px}
+
+/* ---------- 3 trend test ---------- */
+.groups{position:absolute;left:0;right:0;top:232px;display:flex;justify-content:center;gap:60px}
+.grp{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:28px 30px 26px}
+.grp h3{font:700 30px/1 var(--fd);letter-spacing:-.02em;display:flex;align-items:baseline;gap:14px}
+.grp h3 .cnt{font:800 64px/1 var(--fd);letter-spacing:-.04em}
+.grp.cr h3 .cnt{color:var(--accent)} .grp.tr h3 .cnt{color:var(--blue)}
+.grp .gs{font-size:21px;color:var(--muted);margin-top:8px}
+.dots{display:grid;gap:16px 10px;margin-top:26px}
+.grp.cr .dots{grid-template-columns:repeat(6,92px)} .grp.tr .dots{grid-template-columns:repeat(3,92px)}
+.dt{text-align:center}
+.dt .c{width:64px;height:64px;border-radius:50%;margin:0 auto;border:3px solid var(--line-strong);background:var(--surface-2);display:flex;align-items:center;justify-content:center;transition:background .45s,border-color .45s,transform .45s;transition-delay:var(--d2,0s)}
+.dt .c svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .3s;transition-delay:var(--d2,0s)}
+.b.in .dt.t .c{background:var(--accent);border-color:var(--accent);transform:scale(1.06)}
+.b.in .dt.m .c{background:var(--blue);border-color:var(--blue)}
+.b.in .dt .c svg{opacity:1}
+.dt .nm{font:600 17px/1.1 var(--fb);margin-top:8px}
+.dt .vr{font:500 14px/1 var(--fm);color:var(--muted);margin-top:4px}
+.tnote{position:absolute;left:0;right:0;top:770px;text-align:center;font-size:20px;color:var(--muted)}
+.tnote b{color:var(--ink)}
+
+/* ---------- 4 narratives ---------- */
+.baskets{position:absolute;left:70px;right:70px;top:236px;display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+.bk{text-align:center;position:relative;padding-top:58px}
+.bk .ring{width:138px;height:138px;margin:0 auto;border-radius:50%;background:var(--accent-soft);border:3px solid #E8B47A;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1}
+.on .bk .ring{animation:breathe 3.6s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes breathe{50%{box-shadow:0 0 0 10px rgba(199,106,14,.10)}}
+.bk .ring b{font:700 25px/1 var(--fd);letter-spacing:-.02em}
+.bk .ring span{font:500 14px/1.2 var(--fm);color:var(--muted);margin-top:8px}
+.coin{position:absolute;left:50%;top:0;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:var(--amber);border:3px solid #fff;box-shadow:0 2px 6px rgba(20,32,58,.18);opacity:0}
+.on .coin{animation:drop 3.2s cubic-bezier(.5,0,.8,.6) infinite;animation-delay:var(--cd)}
+@keyframes drop{0%{opacity:0;transform:translate(var(--cx,0),-10px)}12%{opacity:1}55%{opacity:1;transform:translate(0,96px) scale(.9)}68%,100%{opacity:0;transform:translate(0,110px) scale(.4)}}
+.brule{position:absolute;left:0;right:0;top:470px;text-align:center;font-size:22px;color:var(--muted)}
+.brule b{color:var(--ink)}
+.plus{position:absolute;left:0;right:0;top:548px;display:flex;justify-content:center;gap:34px;align-items:stretch}
+.pbox{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:22px 28px}
+.pbox .k{margin-bottom:16px}
+.pbox .row{display:flex;gap:10px;flex-wrap:wrap;max-width:760px}
+.chip{font:600 21px/1 var(--fb);padding:11px 16px;border-radius:12px;background:var(--blue-soft);color:#1E3F73}
+.chip.kg{background:var(--accent-soft);color:#7A3F06}
+.total{position:absolute;left:0;right:0;top:752px;text-align:center;font:700 30px/1 var(--fd);letter-spacing:-.01em}
+.total em{font-style:normal;color:var(--accent)}
+
+/* ---------- 5 the machine ---------- */
+svg.pc{position:absolute;left:60px;top:186px;width:1110px;height:520px}
+.pc .grid line{stroke:var(--line);stroke-width:1.5}
+.pc .ax{font:500 15px var(--fm);fill:var(--muted)}
+.pc .pa{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.pc .pb{fill:none;stroke:var(--edge);stroke-width:3.5;stroke-dasharray:7 7;stroke-linejoin:round}
+.pc .chan{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:10 8;opacity:.8}
+.pc .stop{fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round}
+.pc .gain{fill:var(--good);opacity:.10}
+.pc .lbl{font:700 17px var(--fm)}
+.pc .tagb{fill:var(--good)} .pc .tags{fill:var(--bad)}
+.pc .tagt{fill:#fff;font:700 17px var(--fm)}
+.pc .note{font:600 18px var(--fb)}
+.rules{position:absolute;left:1200px;top:206px;width:340px;display:flex;flex-direction:column;gap:16px}
+.rl{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:18px 20px;transition:border-color .4s,background .4s,opacity .4s,transform .4s;opacity:.45}
+.rl.lit{opacity:1;transform:translateX(-6px)}
+.rl.r1.lit{border-color:var(--blue);background:var(--blue-soft)}
+.rl.r2.lit{border-color:var(--accent);background:var(--accent-soft)}
+.rl.r3.lit{border-color:var(--bad);background:var(--bad-soft)}
+.rl small{display:block;font:700 14px/1 var(--fm);letter-spacing:.12em;margin-bottom:9px}
+.rl.r1 small{color:var(--blue)} .rl.r2 small{color:var(--accent)} .rl.r3 small{color:var(--bad)}
+.rl b{display:block;font:700 25px/1.15 var(--fd);letter-spacing:-.01em}
+.rl span{display:block;font-size:19px;line-height:1.3;color:var(--muted);margin-top:6px}
+.illu{position:absolute;left:90px;top:722px;font:500 15px/1 var(--fm);color:var(--muted);letter-spacing:.04em}
+.ens{position:absolute;left:0;right:0;top:770px;display:flex;justify-content:center;gap:12px;align-items:center}
+.ens .k{margin-right:6px}
+
+/* ---------- 6 daily loop ---------- */
+svg.dg text{font-family:var(--fb);fill:var(--ink)}
+.dg .nt{font:700 24px var(--fd);letter-spacing:-.01em}
+.dg .ns{font-size:18px;fill:var(--muted)}
+.dg .num{font:700 17px var(--fm);fill:var(--accent)}
+.dg .lab{font:500 16px var(--fm);fill:var(--muted)}
+.dg .box{fill:var(--surface);stroke:var(--line-strong);stroke-width:2;transition:fill .35s,stroke .35s,stroke-width .35s}
+.dg .edge{fill:none;stroke:var(--edge);stroke-width:3;opacity:.5;transition:stroke .35s,opacity .35s,stroke-width .35s}
+.dg .edge.on{stroke:var(--accent);opacity:1;stroke-width:5}
+.dg .edge.done{stroke:var(--blue);opacity:.9}
+.dg .node.on .box{stroke:var(--accent);stroke-width:4;fill:var(--accent-soft)}
+.dg .node.done .box{stroke:var(--blue);fill:var(--blue-soft)}
+.dg .node.out .box{fill:var(--good-soft);stroke:var(--good)}
+.dg .node.out.on .box{stroke-width:4}
+.dot{fill:var(--accent);stroke:var(--surface);stroke-width:3}
+.cap{position:absolute;left:0;right:0;text-align:center;font:600 30px/1.3 var(--fd);letter-spacing:-.01em;color:var(--ink)}
+.cap small{display:block;font:600 15px/1 var(--fm);color:var(--accent);letter-spacing:.14em;margin-bottom:12px}
+.guard{position:absolute;left:0;right:0;top:744px;display:flex;justify-content:center;gap:14px;align-items:center}
+.guard .pill{font-size:22px}
+.guard .pill svg{width:24px;height:24px;stroke:var(--good);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 7 AI helper ---------- */
+svg.ai{position:absolute;left:80px;top:190px;width:1440px;height:520px}
+.ai text{font-family:var(--fb);fill:var(--ink)}
+.ai .doc{fill:var(--surface);stroke:var(--line-strong);stroke-width:2}
+.ai .dl{stroke:var(--line);stroke-width:6;stroke-linecap:round}
+.ai .nt{font:700 25px var(--fd)} .ai .ns{font-size:19px;fill:var(--muted)}
+.ai .flow{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-dasharray:10 9}
+.on .ai .flow{animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-19}}
+.ai .brain{fill:var(--navy)}
+.on .ai .halo{animation:halo 2.4s ease-in-out infinite}
+@keyframes halo{50%{opacity:.35;transform:scale(1.08)}}
+.ai .halo{fill:var(--amber);opacity:.18;transform-box:fill-box;transform-origin:center}
+.ai .arc{fill:none;stroke-width:34}
+.ai .zl{font:700 19px var(--fm)}
+.ai .mult{font:800 34px var(--fd);letter-spacing:-.02em;transition:opacity .4s}
+.fair{position:absolute;left:0;right:0;top:742px;display:flex;justify-content:center}
+.fbar{display:flex;align-items:stretch;border-radius:14px;overflow:hidden;border:2px solid var(--line);font-size:21px}
+.fbar div{padding:14px 22px;display:flex;align-items:center;gap:10px}
+.fbar .x{background:var(--surface-2);color:var(--muted)}
+.fbar .y{background:var(--good-soft);color:#1E5A37;font-weight:700}
+
+/* ---------- 8 growth ---------- */
+svg.gc{position:absolute;left:70px;top:178px;width:1030px;height:560px}
+.gc .grid line{stroke:var(--line);stroke-width:1.5}
+.gc .ax{font:500 15px var(--fm);fill:var(--muted)}
+.gc .ls{fill:none;stroke:var(--accent);stroke-width:4.5;stroke-linejoin:round}
+.gc .lb{fill:none;stroke:#8C97AE;stroke-width:3;stroke-linejoin:round}
+.gc .end{font:800 30px var(--fd);letter-spacing:-.02em}
+.gc .endl{font:600 16px var(--fm)}
+.gc .tr{font:700 19px var(--fm);fill:var(--bad)}
+.stats{position:absolute;left:1130px;top:200px;width:410px;display:flex;flex-direction:column;gap:16px}
+.st{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:20px 24px}
+.st .v{font:800 54px/1 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.st .v small{font:700 24px var(--fd);letter-spacing:-.01em}
+.st .v.g{color:var(--accent)} .st .v.r{color:var(--bad)} .st .v.n{color:var(--ink)}
+.st .d{font-size:20px;line-height:1.3;color:var(--muted);margin-top:8px}
+.st .d b{color:var(--ink)}
+.legend{position:absolute;left:150px;top:742px;display:flex;gap:28px;font-size:20px;align-items:center}
+.legend i{display:inline-block;width:30px;height:5px;border-radius:3px;margin-right:9px;vertical-align:middle}
+
+/* ---------- 9 fair test ---------- */
+.tl{position:absolute;left:250px;right:250px;top:186px;display:flex;height:64px;border-radius:14px;overflow:hidden;font:600 21px/1 var(--fb)}
+.tl div{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff}
+.tl .is{flex:5;background:#8C97AE} .tl .oos{flex:4;background:var(--accent)}
+.tl b{font:700 18px var(--fm)}
+.sharpe{position:absolute;left:0;right:0;top:268px;text-align:center;font-size:21px;color:var(--muted)}
+.sharpe b{color:var(--ink)}
+.bars{position:absolute;left:230px;width:1140px;top:330px;height:420px}
+.zero{position:absolute;left:0;right:0;top:308px;border-top:3px solid var(--ink)}
+.bg{position:absolute;top:0;height:420px;width:220px}
+.bar{position:absolute;width:86px;border-radius:10px 10px 0 0;transform:scaleY(0);transform-origin:bottom;transition:transform 1s cubic-bezier(.3,.7,.2,1);transition-delay:var(--d2,0s)}
+.bar.neg{border-radius:0 0 10px 10px;transform-origin:top}
+.b.in .bar{transform:none}
+.bar.i{background:#8C97AE;left:14px} .bar.o{background:var(--accent);left:116px}
+.bv{position:absolute;width:110px;text-align:center;font:700 22px var(--fm);opacity:0;transition:opacity .4s;transition-delay:calc(var(--d2,0s) + .7s)}
+.b.in .bv{opacity:1}
+.bn{position:absolute;left:0;right:0;top:396px;text-align:center;font:700 23px var(--fd);letter-spacing:-.01em}
+.bn small{display:block;font:500 16px var(--fb);color:var(--muted);margin-top:4px;letter-spacing:0}
+.bg.us .bn{color:var(--accent)}
+
+/* ---------- 10 answers ---------- */
+.panel{position:absolute;top:196px;width:660px;height:560px;background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:30px 36px}
+.panel h3{font:700 34px/1 var(--fd);letter-spacing:-.02em}
+.panel .ps{font-size:20px;color:var(--muted);margin-top:10px}
+.hb{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:16px;margin-top:22px}
+.hb .n{font:600 22px var(--fb);text-align:right}
+.hb .t{height:52px;border-radius:12px;background:var(--surface-2);position:relative}
+.hb .t i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:12px;background:#8C97AE;transition:width 1s cubic-bezier(.3,.7,.2,1);transition-delay:var(--d2,0s);display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font:700 22px var(--fm);color:#fff;font-style:normal}
+.hb.win .t i{background:var(--accent)}
+.b.in .hb .t i{width:var(--w)}
+.verdict{display:inline-flex;margin-top:30px;font:700 26px/1 var(--fd);padding:16px 22px;border-radius:14px;background:var(--accent-soft);color:#7A3F06;gap:10px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;position:relative;height:300px}
+.col{position:relative;text-align:center}
+.col .up,.col .dn{position:absolute;left:50%;width:58px;margin-left:-29px;transition:transform .9s cubic-bezier(.3,.7,.2,1);transition-delay:var(--d2,0s)}
+.col .up{bottom:150px;background:var(--good);border-radius:8px 8px 0 0;transform:scaleY(0);transform-origin:bottom}
+.col .dn{top:150px;background:var(--bad);border-radius:0 0 8px 8px;transform:scaleY(0);transform-origin:top}
+.b.in .col .up,.b.in .col .dn{transform:none}
+.col .uv,.col .dv{position:absolute;left:0;right:0;font:700 19px var(--fm)}
+.col .uv{color:var(--good)} .col .dv{color:var(--bad)}
+.cols .mid{position:absolute;left:0;right:0;top:150px;border-top:2px solid var(--ink)}
+.col .cn{position:absolute;left:0;right:0;bottom:-46px;font:700 20px var(--fd)}
+.col.pick .cn{color:var(--accent)}
+.col.pick::before{content:"";position:absolute;inset:-14px 6px -56px;border:2px dashed var(--accent);border-radius:14px}
+.ckey{display:flex;gap:22px;font-size:18px;color:var(--muted);margin-top:62px;justify-content:center}
+.ckey i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+
+/* ---------- 11 extras ---------- */
+.cb{display:grid;grid-template-columns:140px 1fr 70px;align-items:center;gap:14px;margin-top:14px}
+.cb .n{font:600 21px var(--fb);text-align:right}
+.cb .t{height:34px;border-radius:9px;background:var(--surface-2);position:relative;overflow:hidden}
+.cb .t i{position:absolute;left:0;top:0;bottom:0;width:0;background:#8C97AE;border-radius:9px;transition:width 1s cubic-bezier(.3,.7,.2,1);transition-delay:var(--d2,0s)}
+.cb.hi .t i{background:var(--blue)}
+.b.in .cb .t i{width:var(--w)}
+.cb .v{font:700 20px var(--fm)}
+.scale{display:flex;justify-content:space-between;margin:10px 84px 0 154px;font:500 15px var(--fm);color:var(--muted)}
+.cmp{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;margin-top:18px;text-align:center}
+.cmp .lab{grid-column:1/-1;font:600 15px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;text-align:left}
+.cmp .a,.cmp .z{font:800 50px/1 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cmp .a{color:#8C97AE} .cmp .z{color:var(--good)}
+.cmp .ar{font:700 34px var(--fd);color:var(--muted)}
+.cmp .s{font-size:17px;color:var(--muted);margin-top:6px}
+.stamp{display:inline-block;margin-top:30px;font:700 22px/1 var(--fm);letter-spacing:.08em;padding:13px 18px;border-radius:10px;color:#fff;background:var(--warn);transform:rotate(-3deg) scale(1.5);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1);transition-delay:.9s}
+.b.in .stamp{opacity:1;transform:rotate(-3deg)}
+.pnote{font-size:19px;color:var(--muted);margin-top:16px;line-height:1.35}
+
+/* ---------- 12 capacity ---------- */
+svg.cc{position:absolute;left:80px;top:186px;width:960px;height:560px}
+.cc .grid line{stroke:var(--line);stroke-width:1.5}
+.cc .ax{font:500 16px var(--fm);fill:var(--muted)}
+.cc .ok{fill:var(--good);opacity:.08} .cc .no{fill:var(--bad);opacity:.07}
+.cc .zt{font:700 17px var(--fm);letter-spacing:.08em}
+.cc .cl{fill:none;stroke:var(--accent);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.on .cc .cl{animation:drawp 2s cubic-bezier(.4,.1,.2,1) forwards .4s}
+.cc .ref{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:8 7}
+.cc .reft{font:600 17px var(--fm);fill:var(--blue)}
+.cc .pt{fill:var(--accent);stroke:var(--surface);stroke-width:3;opacity:0}
+.on .cc .pt{animation:fadein2 .4s forwards;animation-delay:var(--pd)}
+.cc .pv{font:700 17px var(--fm);opacity:0}
+.on .cc .pv{animation:fadein2 .4s forwards;animation-delay:var(--pd)}
+.cc .cut{stroke:var(--ink);stroke-width:3;stroke-dasharray:6 6}
+.cc .cutt{font:700 19px var(--fd)}
+.sat{position:absolute;left:1080px;top:206px;width:450px;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:26px 28px}
+.sat h3{font:700 28px/1.15 var(--fd);letter-spacing:-.02em}
+.sat p{font-size:20px;color:var(--muted);margin-top:10px;line-height:1.35}
+.pie{display:flex;align-items:center;gap:18px;margin-top:18px}
+.pie svg{width:96px;height:96px;flex:none}
+.pie span{font-size:19px;line-height:1.35}
+.mini{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;text-align:center;margin-top:16px;padding-top:16px;border-top:2px solid var(--line)}
+.mini .h{grid-column:1/-1;font:600 14px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;text-align:left}
+.mini .a,.mini .z{font:800 40px/1 var(--fd);letter-spacing:-.02em}
+.mini .a{color:#8C97AE} .mini .z{color:var(--good)} .mini .ar{font:700 26px var(--fd);color:var(--muted)}
+
+/* ---------- 13 limits ---------- */
+.lims{position:absolute;left:0;right:0;top:230px;display:flex;justify-content:center;gap:26px}
+.lim{width:440px;border-radius:22px;padding:30px 30px 28px;background:var(--surface);border:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.lim .ic{width:72px;height:72px;border-radius:18px;background:var(--warn-soft);display:flex;align-items:center;justify-content:center}
+.lim .ic svg{width:40px;height:40px;stroke:var(--warn);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lim h3{font:700 30px/1.15 var(--fd);letter-spacing:-.02em}
+.lim p{font-size:22px;line-height:1.38;color:var(--muted)}
+.lim .so{margin-top:auto;font-size:20px;line-height:1.35;padding:14px 16px;border-radius:12px;background:var(--surface-2);border-left:5px solid var(--accent)}
+.lim .so b{font-weight:700}
+
+/* ---------- 14 advice + 15 Q&A ---------- */
+.adv{position:absolute;left:0;right:0;top:132px;text-align:center}
+.adv h2{font-size:76px;margin-top:18px}
+.adv h2 em{font-style:normal;color:var(--amber)}
+.recipe{position:absolute;left:300px;right:300px;top:330px;display:flex;flex-direction:column;gap:14px}
+.ri{display:flex;align-items:center;gap:20px;font-size:27px;line-height:1.25;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.09);border-radius:16px;padding:15px 22px}
+.ri .ck{width:40px;height:40px;border-radius:50%;background:var(--amber);flex:none;display:flex;align-items:center;justify-content:center}
+.ri .ck svg{width:22px;height:22px;stroke:var(--navy);fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.ri b{color:#fff}
+.ri .tg{margin-left:auto;font:600 14px/1 var(--fm);letter-spacing:.1em;color:#9AA6C0;text-transform:uppercase;white-space:nowrap}
+.ri.live{border-color:rgba(242,161,74,.6)}
+.live .pulse{width:12px;height:12px;border-radius:50%;background:#5BD08B;display:inline-block;margin-right:8px}
+.on .live .pulse{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.thanks{position:absolute;left:0;right:0;top:784px;text-align:center;font:700 38px/1 var(--fd);letter-spacing:-.02em}
+.thanks em{font-style:normal;color:var(--amber)}
+.qa{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;gap:22px}
+.qp{width:320px;border-radius:22px;padding:26px 24px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1);text-align:center}
+.qp .av{margin:0 auto 14px;width:76px;height:76px;font-size:30px}
+.qp .n{font:700 26px/1 var(--fd)}
+.qp .r{font:500 15px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:#9AA6C0;margin-top:8px}
+.qp ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:8px;font-size:21px;color:#D5DBE8}
+
+/* notes overlay */
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(14,18,26,.96);color:#E9EDF5;font:19px/1.5 var(--fb);padding:16px 26px;display:none;z-index:9}
+#notes.on{display:block}
+.notes{display:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+body.print,body.print html{overflow:visible;height:auto}
+body.print #vp{position:static;display:block}
+body.print #stage{transform:none!important;height:auto;position:static}
+body.print .slide{position:relative;width:1600px;height:900px;opacity:1;visibility:visible;transform:none;break-after:page;page-break-after:always}
+body.print *{transition:none!important;animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+body.print .coin,body.print .keys{display:none}
+body.print *{animation:none!important}
+body.print .word span{opacity:1;transform:none}
+body.print .tline .pr,body.print .spark .ln,body.print .cc .cl{stroke-dashoffset:0}
+body.print .tline .ch{opacity:.35}
+body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc .pv{opacity:1;transform:none}
+@page{size:1600px 900px;margin:0}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+
+<!-- 1 TITLE · Charis -->
+<section class="slide dark" id="s1" data-time="15" data-speaker="charis">
+  <svg class="tline" viewBox="0 0 1600 900" aria-hidden="true"><g transform="translate(0 610) scale(1 .37)">
+    <path class="ch" pathLength="1" d="M0 640 H520 V600 H760"/>
+    <path class="pr" pathLength="1" d="M0 660 L60 640 L110 668 L170 632 L230 655 L290 628 L350 650 L410 622 L470 646 L520 618 L560 640 L620 560 L680 585 L740 500 L800 520 L860 430 L920 455 L980 360 L1040 380 L1100 290 L1160 310 L1220 230 L1270 250 L1320 300 L1360 330 L1400 420 L1450 470 L1520 540 L1600 600"/>
+  </g></svg>
+  <div class="keys" id="keys">→ next · ← back · P presenter · N notes · F full screen</div>
+  <div class="center">
+    <div class="kick b" data-b="0">DTF1 Advanced Data Analysis · Crypto trend-following for a hedge fund</div>
+    <div class="word" aria-label="Narrative Trend Book"><span style="--i:0">Narrative</span><span class="ac" style="--i:1">Trend</span><span style="--i:2">Book</span></div>
+    <div class="tagline b" data-b="0" style="--d:.7s">Ride crypto's trends. <em>Step aside before the crash.</em></div>
+    <div class="team">
+      <div class="person b" data-b="0" style="--d:1.0s"><div class="av" style="background:var(--c1)">C</div><div><div class="n">Charis</div><div class="r">The question</div></div></div>
+      <div class="person b" data-b="0" style="--d:1.15s"><div class="av" style="background:var(--c2)">S</div><div><div class="n">Shohjahon</div><div class="r">The method</div></div></div>
+      <div class="person b" data-b="0" style="--d:1.3s"><div class="av" style="background:var(--c3)">M</div><div><div class="n">Max</div><div class="r">The results</div></div></div>
+      <div class="person b" data-b="0" style="--d:1.45s"><div class="av" style="background:var(--c4)">H</div><div><div class="n">Hamid</div><div class="r">The advice</div></div></div>
+    </div>
+    <div class="meta b" data-b="0" style="--d:1.8s">University of Luxembourg · M. Fraschini &amp; M. Halling · 11 December 2026</div>
+  </div>
+  <aside class="notes">Good morning. We are Charis, Shohjahon, Max and Hamid. (pause) Today **you are the hedge fund**, and we are your advisors. In ten minutes we answer one question: **should you follow trends in crypto, and if yes, how?**</aside>
+</section>
+
+<!-- 2 QUESTION · Charis -->
+<section class="slide" id="s2" data-time="40" data-speaker="charis">
+  <div class="head"><div class="eyebrow">Your question</div><h2>Should a fund follow crypto trends?</h2></div>
+  <div class="defn b" data-b="0">
+    <div>
+      <div class="lbl">Trend following, in one line</div>
+      <div class="big"><em>Buy</em> what is rising.<br><u>Sell</u> when it stops rising.</div>
+      <div class="sm">No forecasts. No need to know what a coin is "worth". We just follow the price.</div>
+    </div>
+    <svg class="spark" viewBox="0 0 560 270" aria-label="A price line: buy when it starts rising, sell when it turns down">
+      <rect class="zone" x="170" y="20" width="250" height="230" rx="12" fill="#E2F2E8"/>
+      <path class="ln" pathLength="1" d="M10 200 L50 210 L90 196 L130 206 L170 190 L210 160 L250 150 L290 110 L330 95 L370 60 L410 52 L430 70 L470 130 L510 170 L550 200"/>
+      <g class="mk" style="--md:1.1s"><circle cx="170" cy="190" r="13" fill="#2E7D4F" stroke="#fff" stroke-width="3"/><text x="170" y="240" text-anchor="middle" fill="#2E7D4F">BUY</text></g>
+      <g class="mk" style="--md:2.1s"><circle cx="430" cy="70" r="13" fill="#B42318" stroke="#fff" stroke-width="3"/><text x="476" y="50" text-anchor="middle" fill="#B42318">SELL</text></g>
+    </svg>
+  </div>
+  <div class="qs b" data-b="1">
+    <div class="k">Your two open questions</div>
+    <div class="qrow"><div class="q"><span>Q1</span>How many assets to hold?</div><div class="q"><span>Q2</span>How often to trade?</div></div>
+    <div class="qnote">We answer both today.</div>
+  </div>
+  <aside class="notes">Here is what you told us. You see crypto rising, but you don't know what a coin is really worth. **That's fine**, because trend following doesn't need it. [point to the card] The idea is simple: **buy what is rising, and sell when it stops rising.** We don't predict anything. We just follow the price. [click] You also gave us two open questions: **how many assets** should the fund hold, and **how often** should it trade? We answer both today.</aside>
+</section>
+
+<!-- 3 TREND TEST · Charis -->
+<section class="slide" id="s3" data-time="45" data-speaker="charis">
+  <div class="head"><div class="eyebrow">Step 1 · Is there a trend?</div><h2>Crypto keeps going. Classic markets bounce back.</h2>
+    <div class="sub">Test: when a price moves, does the move continue over the next 20 days?</div></div>
+  <div class="groups">
+    <div class="grp cr b" data-b="0">
+      <h3><span class="cnt">10 of 11</span>crypto markets trend</h3>
+      <div class="gs">A move tends to continue</div>
+      <div class="dots" id="dcr"></div>
+    </div>
+    <div class="grp tr b" data-b="1">
+      <h3><span class="cnt">5 of 6</span>classic markets don't</h3>
+      <div class="gs">A move tends to reverse</div>
+      <div class="dots" id="dtr"></div>
+    </div>
+  </div>
+  <div class="tnote b" data-b="1" style="--d:.9s">Number under each name: variance ratio over 20 days, 2018 to 2026. <b>Above 1 means the move keeps going.</b></div>
+  <aside class="notes">First, we checked whether crypto even trends. Our test asks a simple question: **when a price moves, does the move keep going** over the next weeks, or does it bounce back? [the crypto dots light up] In crypto the answer is yes for **10 of 11 markets**. [click] In classic markets like stocks, gold and bonds, it's the opposite: **5 of 6 bounce back**. So crypto is a natural home for trend following.||If asked: the test is the Lo–MacKinlay variance ratio at 20 days. Oil is the one classic market that trends; Privacy coins are the one crypto basket that does not.</aside>
+</section>
+
+<!-- 4 NARRATIVES · Charis -->
+<section class="slide" id="s4" data-time="50" data-speaker="charis" data-handoff="Shohjahon will now show you how the machine decides when to buy and when to sell.">
+  <div class="head"><div class="eyebrow">Step 2 · What we trade</div><h2>We trade the story, not the single coin</h2></div>
+  <div class="baskets b" data-b="0" id="baskets"></div>
+  <div class="brule b" data-b="0" style="--d:.5s">Each basket = the <b>10 most-traded coins</b> of its story, rebuilt every month.</div>
+  <div class="plus b" data-b="1">
+    <div class="pbox"><div class="k">Plus the two giants</div><div class="row"><span class="chip kg">Bitcoin</span><span class="chip kg">Ether</span></div></div>
+    <div class="pbox"><div class="k">Plus 6 classic markets</div><div class="row"><span class="chip">US stocks</span><span class="chip">Tech stocks</span><span class="chip">Gold</span><span class="chip">US bonds</span><span class="chip">Oil</span><span class="chip">Euro</span></div></div>
+  </div>
+  <div class="total b" data-b="1" style="--d:.5s"><em>17 markets</em>, all bought with cash</div>
+  <aside class="notes">Here is our twist. Instead of betting on single coins, we group them by **story**, what the market calls narratives: AI coins, meme coins, gaming coins, and so on. **Nine baskets.** Each basket holds the **10 most-traded coins** of its story, rebuilt every month. When a story gets hot, the whole basket moves, and we ride it. [click] Next to the baskets we hold **Bitcoin and Ether**, and **six classic markets**: US stocks, tech stocks, gold, bonds, oil and the euro. Seventeen markets, all bought with cash. (pause) **Shohjahon will now show you how the machine decides when to buy and when to sell.**||If asked: coins come from Binance daily prices and CoinGecko categories, 2017 to 2026. A coin needs $1M daily volume and 30 days of history. Stablecoins and wrapped tokens are removed.</aside>
+</section>
+
+<!-- 5 THE MACHINE · Shohjahon -->
+<section class="slide" id="s5" data-time="60" data-speaker="shoh">
+  <div class="head"><div class="eyebrow">Step 3 · The two rules</div><h2>Buy the breakout. Sell on the slip.</h2></div>
+  <svg class="pc" viewBox="0 0 1110 520" aria-label="Illustration: price breaks above its recent high, we buy; a safety line follows it up; price falls through it, we sell">
+    <defs><clipPath id="c5"><rect id="c5r" x="0" y="0" width="0" height="520"/></clipPath></defs>
+    <g class="grid" id="pcGrid"></g>
+    <g clip-path="url(#c5)">
+      <rect class="gain b" data-b="3" id="pGain" style="--d:.9s"/>
+      <path class="chan" id="pChan"/>
+      <g class="b" data-b="2"><path class="stop" id="pStop"/></g>
+      <path class="pb" id="pB"/>
+      <path class="pa" id="pA"/>
+    </g>
+    <text class="note" id="pChanT" x="0" y="0" fill="#2B5DA8">highest price of the last weeks</text>
+    <g class="b" data-b="1" style="--d:.8s" id="pBuy"></g>
+    <g class="b" data-b="2" style="--d:1s" id="pStopT"></g>
+    <g class="b" data-b="3" style="--d:.9s" id="pSell"></g>
+  </svg>
+  <div class="rules">
+    <div class="rl r1" data-r="1"><small>RULE 1</small><b>New high → buy</b><span>The price breaks above its recent high: a trend has started.</span></div>
+    <div class="rl r2" data-r="2"><small>SAFETY LINE</small><b>It follows the price up</b><span>It sits below the price and only ever moves up.</span></div>
+    <div class="rl r3" data-r="3"><small>RULE 2</small><b>Slip below → sell</b><span>The price falls through it: the trend is over.</span></div>
+  </div>
+  <div class="illu">Illustration with made-up prices</div>
+  <div class="ens b" data-b="3" style="--d:1.2s"><span class="k">In reality</span><span class="pill">3 lookbacks: <b>20, 55, 100 days</b></span><span class="pill">position = <b>0, ⅓, ⅔ or full</b></span></div>
+  <aside class="notes">This is the heart of our strategy, and it has only **two rules**. [point at the blue dashed line] The blue line is the **highest price of the last weeks**. [click] Rule one: when the price breaks **above** that line, a trend has started, so we **buy**. [click] As the price climbs, a **safety line** follows it from below. It only moves up, never down. [click] Rule two: when the price falls **through** the safety line, the trend is over, so we **sell**. We kept most of the rise, and we were out **before the big fall**. (pause) In reality we use three lookbacks at once, 20, 55 and 100 days, so a position can be a third, two thirds or fully on.||If asked: entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry. Signals at day t's close trade at day t+1.</aside>
+</section>
+
+<!-- 6 DAILY LOOP · Shohjahon -->
+<section class="slide" id="s6" data-time="50" data-speaker="shoh">
+  <div class="head"><div class="eyebrow">Step 4 · Every day</div><h2>The same five steps, every day</h2></div>
+  <svg class="dg abs" id="loop" viewBox="0 0 1440 400" style="left:80px;top:200px;width:1440px;height:400px">
+    <path class="edge" data-e="e1" d="M220 150 H260"/>
+    <path class="edge" data-e="e2" d="M460 150 H500"/>
+    <path class="edge" data-e="e3" d="M700 150 H740"/>
+    <path class="edge" data-e="e4" d="M940 150 H980"/>
+    <path class="edge" data-e="e5" d="M1180 150 H1220"/>
+    <path class="edge" data-e="e6" d="M1320 230 V320 H120 V230"/>
+    <text class="lab" x="720" y="350" text-anchor="middle">repeat tomorrow</text>
+    <g class="node" data-n="n1"><rect class="box" x="20" y="70" width="200" height="160" rx="16"/><text class="num" x="44" y="106">1</text><text class="nt" x="120" y="146" text-anchor="middle">Prices</text><text class="ns" x="120" y="176" text-anchor="middle">17 markets,</text><text class="ns" x="120" y="200" text-anchor="middle">daily close</text></g>
+    <g class="node" data-n="n2"><rect class="box" x="260" y="70" width="200" height="160" rx="16"/><text class="num" x="284" y="106">2</text><text class="nt" x="360" y="146" text-anchor="middle">Trend check</text><text class="ns" x="360" y="176" text-anchor="middle">new high?</text><text class="ns" x="360" y="200" text-anchor="middle">above safety line?</text></g>
+    <g class="node" data-n="n3"><rect class="box" x="500" y="70" width="200" height="160" rx="16"/><text class="num" x="524" y="106">3</text><text class="nt" x="600" y="146" text-anchor="middle">Best 3 stories</text><text class="ns" x="600" y="176" text-anchor="middle">strongest</text><text class="ns" x="600" y="200" text-anchor="middle">crypto baskets</text></g>
+    <g class="node" data-n="n4"><rect class="box" x="740" y="70" width="200" height="160" rx="16"/><text class="num" x="764" y="106">4</text><text class="nt" x="840" y="146" text-anchor="middle">Equal risk</text><text class="ns" x="840" y="176" text-anchor="middle">calm market: more</text><text class="ns" x="840" y="200" text-anchor="middle">wild market: less</text></g>
+    <g class="node" data-n="n5"><rect class="box" x="980" y="70" width="200" height="160" rx="16"/><text class="num" x="1004" y="106">5</text><text class="nt" x="1080" y="146" text-anchor="middle">Pay costs</text><text class="ns" x="1080" y="176" text-anchor="middle">fee + spread +</text><text class="ns" x="1080" y="200" text-anchor="middle">price impact</text></g>
+    <g class="node out" data-n="n6"><rect class="box" x="1220" y="70" width="200" height="160" rx="16"/><text class="nt" x="1320" y="146" text-anchor="middle">Trade</text><text class="ns" x="1320" y="176" text-anchor="middle">tomorrow's</text><text class="ns" x="1320" y="200" text-anchor="middle">portfolio</text></g>
+    <circle class="dot" id="ldot" r="11" cx="0" cy="0" style="opacity:0"/>
+  </svg>
+  <div class="cap" style="top:616px"><small id="lcapn">STEP 1 / 6</small><span id="lcapt"></span></div>
+  <div class="guard b" data-b="6">
+    <span class="pill"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>No borrowing:</b> at most 100% invested</span>
+    <span class="pill"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>No short selling</b></span>
+    <span class="pill"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>Crypto first,</b> classic markets use the rest</span>
+  </div>
+  <aside class="notes">Every day, the machine runs the same five steps. It reads the **closing prices** of all 17 markets. [click] It checks each one: is there a **new high**? Is it still above its **safety line**? [click] Among the crypto baskets, it keeps only the **3 strongest stories**. [click] It gives every position the **same risk**: calm markets get more money, wild markets get less. [click] Then it **pays the costs**: the fee, the spread, and the price moving against our order. [click] We trade the next day, so we **never use information we didn't have**. [click] And three safety rules: **no borrowing, no short selling**, and crypto comes first; the classic markets use the cash that's left.||If asked: weight = signal × risk budget ÷ 60-day volatility; budgets 10% a year for crypto, 5% for ETFs. Narratives ranked by 55-day risk-adjusted momentum. Costs modelled for a $10M fund.</aside>
+</section>
+
+<!-- 7 AI HELPER · Shohjahon -->
+<section class="slide" id="s7" data-time="40" data-speaker="shoh" data-handoff="Does all of this make money? Max will show you.">
+  <div class="head"><div class="eyebrow">Step 5 · An AI second opinion</div><h2>Once a month, an AI checks the mood</h2></div>
+  <svg class="ai" viewBox="0 0 1440 520" aria-label="Economic data and the Fed statement go into a small AI, which sets risk-on, neutral or risk-off">
+    <g class="b" data-b="0">
+      <rect class="doc" x="20" y="60" width="300" height="160" rx="16"/><line class="dl" x1="50" y1="100" x2="150" y2="100"/><text class="nt" x="50" y="150">Economic data</text><text class="ns" x="50" y="182">rates, inflation, jobs…</text>
+      <rect class="doc" x="20" y="270" width="300" height="160" rx="16"/><line class="dl" x1="50" y1="310" x2="150" y2="310"/><text class="nt" x="50" y="360">Fed statement</text><text class="ns" x="50" y="392">US central bank, latest</text>
+      <path class="flow" d="M320 140 C410 140 430 245 520 245"/><path class="flow" d="M320 350 C410 350 430 245 520 245"/>
+      <circle class="halo" cx="620" cy="245" r="104"/>
+      <circle class="brain" cx="620" cy="245" r="96"/>
+      <text x="620" y="238" text-anchor="middle" style="font:800 36px var(--fd);fill:#F6EFDF">AI</text>
+      <text x="620" y="270" text-anchor="middle" style="font:500 16px var(--fm);fill:#F2A14A">small · on a laptop</text>
+      <text class="ns" x="620" y="380" text-anchor="middle">"Is it a good time to take risk?"</text>
+    </g>
+    <g class="b" data-b="1">
+      <path class="flow" d="M716 245 H860"/>
+      <g transform="translate(1110 290)">
+        <path class="arc" d="M-200 0 A200 200 0 0 1 -100 -173.2" stroke="#F3C4BE"/>
+        <path class="arc" d="M-100 -173.2 A200 200 0 0 1 100 -173.2" stroke="#F6DFB8"/>
+        <path class="arc" d="M100 -173.2 A200 200 0 0 1 200 0" stroke="#BFE0CB"/>
+        <text class="zl" x="-205" y="44" text-anchor="middle" fill="#B42318">RISK-OFF</text>
+        <text class="zl" x="0" y="-236" text-anchor="middle" fill="#8A5D00">NEUTRAL</text>
+        <text class="zl" x="205" y="44" text-anchor="middle" fill="#2E7D4F">RISK-ON</text>
+        <g class="needle" id="needle" transform="rotate(0)"><path d="M-9 0 L0 -160 L9 0 Z" fill="#14203A"/></g>
+        <circle r="18" fill="#14203A"/>
+        <text class="mult" id="mult" x="0" y="96" text-anchor="middle">×½</text>
+        <text x="0" y="130" text-anchor="middle" style="font-size:19px;fill:var(--muted)">crypto and stock positions</text>
+      </g>
+    </g>
+  </svg>
+  <div class="fair b" data-b="2"><div class="fbar"><div class="x">AI's knowledge ends: Dec 2023</div><div class="y">Fair test, no peeking: 2024 to 2026</div></div></div>
+  <aside class="notes">We also tested one way an AI can help. Once a month, a small AI model reads the latest **economic data** and the **US central bank's statement**. It answers one question: **is it a good time to take risk?** [click] Risk-on keeps our crypto and stock positions **as they are**. Neutral **cuts them in half**. Risk-off **steps out**. [click] The AI only knows the world up to the end of 2023, so we judged it **only on 2024 to 2026**, where it can't cheat. (pause) **Does all of this make money? Max will show you.**||If asked: Llama 3.2 3B via Ollama, run locally. Dates are removed from the macro snapshot. It is compared with a simple rule-based baseline. Answers are cached in llm_stance.csv.</aside>
+</section>
+
+<!-- 8 HEADLINE · Max -->
+<section class="slide" id="s8" data-time="45" data-speaker="max">
+  <div class="head"><div class="eyebrow">Result 1 · The headline</div><h2>$1 became $9.43. In Bitcoin: $4.30.</h2></div>
+  <svg class="gc" viewBox="0 0 1030 560" aria-label="Growth of one dollar, 2018 to 2026: our strategy reaches 9.43, Bitcoin 4.30 after falling 81 percent">
+    <defs><clipPath id="c8"><rect id="c8r" x="0" y="0" width="0" height="560"/></clipPath></defs>
+    <g class="grid" id="gGrid"></g>
+    <g clip-path="url(#c8)"><path class="lb" id="gB"/><path class="ls" id="gS"/><g id="gMk"></g></g>
+  </svg>
+  <div class="legend"><span><i style="background:var(--accent)"></i>Our strategy, after costs</span><span><i style="background:#8C97AE"></i>Bitcoin, buy and hold</span></div>
+  <div class="stats">
+    <div class="st b" data-b="1"><div class="v g"><span data-to="28.6" data-dec="1">0</span>%<small> a year</small></div><div class="d">average growth, 2018 to 2026</div></div>
+    <div class="st b" data-b="1" style="--d:.15s"><div class="v r">−<span data-to="31">0</span>%</div><div class="d">worst fall. <b>Bitcoin: −81%</b></div></div>
+    <div class="st b" data-b="1" style="--d:.3s"><div class="v n"><span data-to="39">0</span>%<small> of trades win</small></div><div class="d">but a win is <b>2.9×</b> a loss</div></div>
+  </div>
+  <aside class="notes">Here is the answer. [point at the chart] One dollar in our strategy in 2018 became **nine dollars forty-three**. One dollar in Bitcoin became **four dollars thirty**, and look at the path: Bitcoin fell **81%** on the way. [click] Our strategy grew **28.6% a year**, and its worst fall was **31%**. One fun fact: only **39% of our trades** make money, but a winning trade is almost **three times bigger** than a losing one. Small losses, big wins: that is trend following.||If asked: Sharpe ratio 1.13 over 2018–2026, after all costs. Bitcoin's Sharpe is 0.54. 913 trades in total.</aside>
+</section>
+
+<!-- 9 FAIR TEST · Max -->
+<section class="slide" id="s9" data-time="40" data-speaker="max">
+  <div class="head"><div class="eyebrow">Result 2 · The fair test</div><h2>Tested blind, it still beats real trend funds</h2></div>
+  <div class="tl"><div class="is"><b>2018–2022</b> rules chosen here</div><div class="oos"><b>2023–2026</b> blind test, rules frozen</div></div>
+  <div class="sharpe">Sharpe ratio = <b>return for each unit of risk</b>. Higher is better.</div>
+  <div class="bars" id="bars">
+    <div class="zero"></div>
+  </div>
+  <aside class="notes">A backtest can lie if you keep tuning it until it looks good. So we ran a **fair test**. [point at the timeline] We fixed all rules using **2018 to 2022 only**, then ran them **blind** on 2023 to 2026. We measure with the **Sharpe ratio**: the return you get for each unit of risk. [the grey bars] These are the years where we chose the rules. [click] And this is the blind test. Ours drops to **0.88**, which is normal. But the real trend funds, DBMF and KMLM, fall to **0.24** and **below zero**. Bitcoin matched us, but with a **53% fall** on the way.||If asked: 360 configurations tested; deflated Sharpe 0.93; probability of backtest overfitting 0.56, which is why we froze the rules in advance. Bootstrap 95% interval for the blind Sharpe: −0.23 to 1.96.</aside>
+</section>
+
+<!-- 10 ANSWERS · Max -->
+<section class="slide" id="s10" data-time="30" data-speaker="max">
+  <div class="head"><div class="eyebrow">Result 3 · Your two questions</div><h2>Trade daily. Hold three baskets.</h2></div>
+  <div class="panel b" data-b="0" style="left:120px">
+    <h3>Q2 · How often?</h3><div class="ps">Sharpe ratio after costs, 2018–2026</div>
+    <div class="hb win"><div class="n">Daily</div><div class="t"><i style="--w:87%">1.13</i></div></div>
+    <div class="hb"><div class="n">Weekly</div><div class="t"><i style="--w:78%;--d2:.12s">1.01</i></div></div>
+    <div class="hb"><div class="n">Monthly</div><div class="t"><i style="--w:51%;--d2:.24s">0.66</i></div></div>
+    <div class="verdict">→ Daily: crypto trends start and end fast</div>
+  </div>
+  <div class="panel b" data-b="1" style="left:820px">
+    <h3>Q1 · How many baskets?</h3><div class="ps">Return a year (up) and worst fall (down)</div>
+    <div class="cols" id="cols"><div class="mid"></div></div>
+    <div class="ckey"><span><i style="background:var(--good)"></i>return a year</span><span><i style="background:var(--bad)"></i>worst fall</span><span style="color:var(--accent)">dashed: our pick, set in advance</span></div>
+  </div>
+  <aside class="notes">Now your two questions. **How often?** Daily wins clearly: a Sharpe of 1.13, against 0.66 for monthly, even after paying more costs. Crypto trends start and end fast. [click] **How many?** More baskets give more return, but also **bigger falls**. We picked **three baskets** before seeing any results. Five did a bit better, but we **don't change the rules after the fact**.||If asked: daily was pre-registered unless in-sample monthly beat it or costs ate over 30% of gross returns; in-sample daily 1.37 vs monthly 0.77, costs 12% of gross. Zero baskets means BTC, ETH and the six classic markets only.</aside>
+</section>
+
+<!-- 11 EXTRAS · Max -->
+<section class="slide" id="s11" data-time="35" data-speaker="max" data-handoff="So, should you invest? Hamid.">
+  <div class="head"><div class="eyebrow">Result 4 · Two extras</div><h2>New for your fund. AI helps, maybe.</h2></div>
+  <div class="panel b" data-b="0" style="left:120px">
+    <h3>Does it move with other markets?</h3><div class="ps">Correlation with our strategy, monthly, 2018–2026</div>
+    <div id="corr"></div>
+    <div class="scale"><span>0 · no link</span><span>1 · moves together</span></div>
+  </div>
+  <div class="panel b" data-b="1" style="left:820px">
+    <h3>Did the AI help?</h3><div class="ps">Fair test only: 2024 to 2026</div>
+    <div class="cmp"><div class="lab">Sharpe ratio</div><div><div class="a">0.58</div><div class="s">without AI</div></div><div class="ar">→</div><div><div class="z">1.09</div><div class="s">with AI</div></div></div>
+    <div class="cmp"><div class="lab">Worst fall</div><div><div class="a">−21%</div><div class="s">without AI</div></div><div class="ar">→</div><div><div class="z">−12%</div><div class="s">with AI</div></div></div>
+    <div class="stamp">PROMISING · NOT PROVEN</div>
+    <div class="pnote">36 months only: a gain this size could be luck (p = 0.13).</div>
+  </div>
+  <aside class="notes">Two extras. Does our strategy move with markets you already own? [point] A little with stocks, about **0.36**. With gold, oil and bonds, **almost nothing**. So it brings something new to your fund. [click] And the AI? In its fair test it lifted the Sharpe from **0.58 to 1.09**, and cut the worst fall from **21% to 12%**. But with only three years of data, **this could still be luck**. (pause) **So, should you invest? Hamid.**||If asked: Fed and inflation-release days show no special effect on our returns. The AI said risk-off in 64% of months. Bootstrap 95% interval for the Sharpe gain: −0.69 to 1.80.</aside>
+</section>
+
+<!-- 12 CAPACITY · Hamid -->
+<section class="slide" id="s12" data-time="45" data-speaker="hamid">
+  <div class="head"><div class="eyebrow">Advice 1 · Size</div><h2>It works best below $100 million</h2></div>
+  <svg class="cc" viewBox="0 0 960 560" id="cap" aria-label="Sharpe ratio falls as fund size grows: 1.22 at $1M, 0.86 at $100M, near zero at $1 billion"></svg>
+  <div class="sat b" data-b="1">
+    <h3>Already own a trend fund?</h3>
+    <p>Add our crypto part as a small slice instead of the full book.</p>
+    <div class="pie"><svg viewBox="0 0 42 42"><circle r="16" cx="21" cy="21" fill="none" stroke="#8C97AE" stroke-width="10"/><circle r="16" cx="21" cy="21" fill="none" stroke="#C76A0E" stroke-width="10" stroke-dasharray="20.1 100.5" transform="rotate(-90 21 21)"/></svg><span><b>80%</b> your trend fund (DBMF)<br><b style="color:var(--accent)">20%</b> our crypto trend part</span></div>
+    <div class="mini"><div class="h">Sharpe ratio</div><div class="a">0.56</div><div class="ar">→</div><div class="z">0.96</div></div>
+    <div class="mini"><div class="h">Worst fall</div><div class="a">−20%</div><div class="ar">→</div><div class="z">−14%</div></div>
+  </div>
+  <aside class="notes">Before you say yes, one important limit: **size**. [point at the line] When a fund gets bigger, its own orders push prices against it. Up to **100 million dollars**, the strategy keeps most of its edge. Beyond that, costs eat it. At one billion, almost nothing is left. [click] And if you already own a trend fund like DBMF, you don't need the full book. Add our crypto part as a **20% slice**: the Sharpe goes from **0.56 to 0.96**, and the worst fall shrinks from **20% to 14%**.||If asked: costs use square-root market impact on daily volume. Above about $300M our Sharpe drops below DBMF's.</aside>
+</section>
+
+<!-- 13 LIMITS · Hamid -->
+<section class="slide" id="s13" data-time="40" data-speaker="hamid">
+  <div class="head"><div class="eyebrow">Advice 2 · Honest limits</div><h2>What could make us wrong</h2></div>
+  <div class="lims">
+    <div class="lim b" data-b="0"><div class="ic"><svg viewBox="0 0 40 40"><path d="M10 34V16a10 10 0 0 1 20 0v18l-4-3-3 3-3-3-3 3-3-3z"/><circle cx="16" cy="17" r="1.5"/><circle cx="24" cy="17" r="1.5"/></svg></div>
+      <h3>Dead coins are missing</h3><p>We used today's coin lists. Coins that died earlier are not in the baskets, so the baskets look a bit better.</p>
+      <div class="so"><b>So:</b> expect real returns a little lower.</div></div>
+    <div class="lim b" data-b="1"><div class="ic"><svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="13"/><path d="M20 14v8l5 3M16 4h8"/></svg></div>
+      <h3>The blind test is short</h3><p>Four years cannot fully prove that the edge is real and not luck.</p>
+      <div class="so"><b>So:</b> start small and watch it live.</div></div>
+    <div class="lim b" data-b="2"><div class="ic"><svg viewBox="0 0 40 40"><path d="M8 30h24M12 30V18M20 30V10M28 30V22"/></svg></div>
+      <h3>Costs are estimates</h3><p>We modelled trading costs. We did not measure them from real trades.</p>
+      <div class="so"><b>Double the costs:</b> Sharpe 1.13 → 0.89, still above DBMF (0.56).</div></div>
+  </div>
+  <aside class="notes">We want to be honest about what could make us wrong. One: **dead coins are missing**. We used today's coin lists, so coins that died earlier aren't counted, and the baskets look a bit better than they really were. [click] Two: **the blind test is short**. Four years cannot fully prove it. [click] Three: **costs are estimates**. But even if costs were **double**, our Sharpe would only fall from 1.13 to 0.89. That is still better than the real trend funds.||If asked: other limits are ETF weekends counted as zero-return days, CPI dates approximated, macro data at latest vintage, and a small 3B AI model tested on 36 months.</aside>
+</section>
+
+<!-- 14 ADVICE · Hamid -->
+<section class="slide dark" id="s14" data-time="55" data-speaker="hamid">
+  <div class="adv"><div class="eyebrow" style="color:var(--amber)">Our advice</div><h2>Yes, <em>invest</em>. Like this:</h2></div>
+  <div class="recipe">
+    <div class="ri b" data-b="1"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Trade <b>daily</b>, with <b>cash only</b>: no borrowing, no short selling</span></div>
+    <div class="ri b" data-b="1" style="--d:.15s"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Hold <b>Bitcoin, Ether, the 3 strongest stories</b> and 6 classic markets</span></div>
+    <div class="ri b" data-b="1" style="--d:.3s"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Keep it <b>below $100 million</b></span><span class="tg">or a 20% slice</span></div>
+    <div class="ri b" data-b="1" style="--d:.45s"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Test the <b>AI helper on paper</b> before it touches money</span></div>
+    <div class="ri live b" data-b="1" style="--d:.6s"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><span class="pulse"></span>Paper trading is <b>live since 6 December</b></span><span class="tg">results/paper</span></div>
+  </div>
+  <div class="thanks b" data-b="2">Thank you. <em>Your questions?</em></div>
+  <aside class="notes">So, our advice. (pause) **Yes, invest.** [click] Trade **daily**, with cash only: no borrowing, no short selling. Hold **Bitcoin, Ether, the three strongest story baskets**, and six classic markets. Keep it **below 100 million dollars**, or as a 20% slice next to a trend fund you already own. Test the **AI helper on paper** first, before it touches money. And we didn't stop at a backtest: **paper trading has been live since 6 December**. [click] Thank you. We're happy to take your questions.</aside>
+</section>
+
+<!-- 15 Q&A · all -->
+<section class="slide dark" id="s15" data-time="10" data-speaker="all">
+  <div class="adv"><div class="eyebrow" style="color:var(--amber)">Questions and answers</div><h2 style="font-size:64px">Ask us <em>anything</em></h2></div>
+  <div class="qa">
+    <div class="qp b" data-b="0"><div class="av" style="background:var(--c1)">C</div><div class="n">Charis</div><div class="r">The question</div><ul><li>The data</li><li>The coin baskets</li><li>The trend test</li></ul></div>
+    <div class="qp b" data-b="0" style="--d:.12s"><div class="av" style="background:var(--c2)">S</div><div class="n">Shohjahon</div><div class="r">The method</div><ul><li>Buy and sell rules</li><li>The AI setup</li><li>The code</li></ul></div>
+    <div class="qp b" data-b="0" style="--d:.24s"><div class="av" style="background:var(--c3)">M</div><div class="n">Max</div><div class="r">The results</div><ul><li>Returns and risk</li><li>Benchmarks</li><li>The fair test</li></ul></div>
+    <div class="qp b" data-b="0" style="--d:.36s"><div class="av" style="background:var(--c4)">H</div><div class="n">Hamid</div><div class="r">The advice</div><ul><li>Fund size</li><li>Limits</li><li>Next steps</li></ul></div>
+  </div>
+  <aside class="notes">Leave this slide on during questions. Each question goes to the person who owns that topic; anyone can add a sentence after.</aside>
+</section>
+
+</div></div>
+<div id="prog"></div>
+<div id="notes"></div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const slides=$$('.slide'), N=slides.length, stage=$('#stage');
+const PRINT=/[?&]print/.test(location.search);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPK={charis:{n:'Charis',c:'#2B5DA8'},shoh:{n:'Shohjahon',c:'#C76A0E'},max:{n:'Max',c:'#2E7D4F'},hamid:{n:'Hamid',c:'#7B3F98'},all:{n:'Everyone',c:'#F2A14A'}};
+const GROWTH=__GROWTH__;
+let cur=-1, step=0;
+const maxStep=s=>Math.max(0,...$$('[data-b]',s).map(e=>+e.dataset.b));
+slides.forEach((s,i)=>{ const sp=SPK[s.dataset.speaker]; const f=document.createElement('div'); f.className='foot';
+  f.innerHTML='<span>NARRATIVE TREND BOOK</span><span class="spk"><i style="background:'+sp.c+'"></i>'+sp.n+'</span><span>'+(i+1)+' / '+N+'</span>'; s.appendChild(f); });
+function fit(){ if(PRINT) return; const k=Math.min(innerWidth/1600,innerHeight/900); stage.style.transform='translate(-50%,-50%) scale('+k+')'; }
+addEventListener('resize',fit); fit();
+
+let T=[], R=[];
+const later=(fn,ms)=>{ const id=setTimeout(fn,PRINT?0:ms); T.push(id); return id; };
+const frame=fn=>{ const id=requestAnimationFrame(fn); R.push(id); return id; };
+function clearAll(){ T.forEach(clearTimeout); R.forEach(cancelAnimationFrame); T=[]; R=[]; }
+const ease=f=>f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+function tween(ms,fn,done){ if(PRINT||reduce){ fn(1); if(done) done(); return; } const t0=performance.now(); const tk=t=>{ const f=Math.min(1,(t-t0)/ms); fn(ease(f)); if(f<1) frame(tk); else if(done) done(); }; frame(tk); }
+function countUp(el,to,ms,dec){ dec=dec||0; if(PRINT||reduce){ el.textContent=to.toFixed(dec); return; } const t0=performance.now();
+  const tk=t=>{ const f=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-f,3); el.textContent=(to*e).toFixed(dec); if(f<1) frame(tk); }; frame(tk); }
+const el=(tag,attrs,parent)=>{ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; };
+const svgText=(parent,x,y,txt,attrs)=>{ const t=el('text',Object.assign({x,y},attrs||{}),parent); t.textContent=txt; return t; };
+
+const H={};
+
+/* ---------- build static content ---------- */
+// slide 3: trend dots
+(function(){ const tick='<svg viewBox="0 0 30 30"><path d="M6 21 L13 14 L17 18 L25 9"/><path d="M19 9h6v6"/></svg>', back='<svg viewBox="0 0 30 30"><path d="M8 12h11a5 5 0 0 1 0 10h-6"/><path d="M12 8 L8 12 L12 16"/></svg>';
+  const cr=[['Bitcoin',1.06],['Ether',1.08],['Meme',1.25],['AI',1.13],['Gaming',1.29],['RWA',1.04],['Exchange',1.02],['DeFi',1.08],['L2',1.11],['L1',1.01],['Privacy',0.83]];
+  const tr=[['US stocks',0.77],['Tech',0.74],['Gold',0.84],['Bonds',0.92],['Oil',1.17],['Euro',0.88]];
+  const mk=(a,trendCls)=>a.map((d,i)=>{ const t=d[1]>1; return '<div class="dt '+(t?'t':'m')+'" style="--d2:'+(0.25+i*0.09)+'s"><div class="c">'+(t?tick:back)+'</div><div class="nm">'+d[0]+'</div><div class="vr">'+d[1].toFixed(2)+'</div></div>'; }).join('');
+  $('#dcr').innerHTML=mk(cr); $('#dtr').innerHTML=mk(tr); })();
+// slide 4: baskets
+(function(){ const B=[['Meme','DOGE · PEPE'],['AI','NEAR · FET'],['Gaming','SAND · GALA'],['RWA','LINK · ONDO'],['Privacy','ZEC · XMR'],['Exchange','BNB · UNI'],['DeFi','AAVE · ENA'],['L2','ARB · OP'],['L1','SOL · XRP']];
+  $('#baskets').innerHTML=B.map((b,i)=>'<div class="bk">'+[0,1,2].map(k=>'<span class="coin" style="--cd:'+(i*0.27+k*1.07).toFixed(2)+'s;--cx:'+((k-1)*26)+'px"></span>').join('')+'<div class="ring" style="--bd:'+(i*0.3)+'s"><b>'+b[0]+'</b><span>'+b[1]+'</span></div></div>').join(''); })();
+// slide 9: fair-test bars
+(function(){ const G=[['Our strategy','',1.37,0.88,'us'],['DBMF','real trend fund',0.86,0.24,''],['KMLM','real trend fund',0.90,-0.26,''],['Bitcoin','buy and hold, fell −53%',0.42,0.83,'']];
+  const S=200, Z=308; const bars=$('#bars');
+  G.forEach((g,i)=>{ const d=document.createElement('div'); d.className='bg '+g[4]; d.style.left=(i*290+20)+'px';
+    const bar=(v,cls,dl,lvl)=>{ const h=Math.abs(v)*S, neg=v<0; const top=neg?Z:Z-h;
+      return '<div class="b" data-b="'+lvl+'"><div class="bar '+cls+(neg?' neg':'')+'" style="top:'+top+'px;height:'+h+'px;--d2:'+dl+'s"></div><div class="bv" style="left:'+(cls==='i'?2:104)+'px;top:'+(neg?Z+h+8:Z-h-34)+'px;--d2:'+dl+'s;color:'+(cls==='i'?'#5A647C':'#C76A0E')+'">'+v.toFixed(2)+'</div></div>'; };
+    d.innerHTML=bar(g[2],'i',i*0.12,0)+bar(g[3],'o',i*0.12,1)+'<div class="bn">'+g[0]+(g[1]?'<small>'+g[1]+'</small>':'<small>after costs</small>')+'</div>';
+    bars.appendChild(d); }); })();
+// slide 10: baskets columns
+(function(){ const C=[['0',17,16],['3',29,31,1],['5',37,34],['9',41,39]], S=3.4;
+  $('#cols').insertAdjacentHTML('beforeend',C.map((c,i)=>'<div class="col'+(c[3]?' pick':'')+'"><div class="up" style="height:'+(c[1]*S)+'px;--d2:'+(i*.12)+'s"></div><div class="uv" style="bottom:'+(150+c[1]*S+6)+'px">+'+c[1]+'%</div><div class="dn" style="height:'+(c[2]*S)+'px;--d2:'+(i*.12+.1)+'s"></div><div class="dv" style="top:'+(150+c[2]*S+6)+'px">−'+c[2]+'%</div><div class="cn">'+c[0]+' baskets</div></div>').join('')); })();
+// slide 11: correlations
+(function(){ const C=[['US stocks',0.36,1],['Tech stocks',0.36,1],['Euro',0.15],['US bonds',0.10],['Oil',0.07],['Gold',0.05]];
+  $('#corr').innerHTML=C.map((c,i)=>'<div class="cb'+(c[2]?' hi':'')+'"><div class="n">'+c[0]+'</div><div class="t"><i style="--w:'+(c[1]*100)+'%;--d2:'+(i*.1)+'s"></i></div><div class="v">'+c[1].toFixed(2)+'</div></div>').join(''); })();
+// slide 12: capacity chart
+(function(){ const s=$('#cap'); const P=[[1,1.22],[10,1.13],[50,0.97],[100,0.86],[250,0.63],[500,0.38],[1000,0.02]];
+  const L=90,R=920,Tp=40,B=480, X=v=>L+(Math.log10(v))/3*(R-L), Y=v=>B-(v/1.4)*(B-Tp);
+  el('rect',{class:'ok',x:L,y:Tp,width:X(100)-L,height:B-Tp},s); el('rect',{class:'no',x:X(100),y:Tp,width:R-X(100),height:B-Tp},s);
+  const g=el('g',{class:'grid'},s); [0,0.4,0.8,1.2].forEach(v=>{ el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v)},g); svgText(s,L-14,Y(v)+5,v.toFixed(1),{class:'ax','text-anchor':'end'}); });
+  [[1,'$1M'],[10,'$10M'],[100,'$100M'],[1000,'$1B']].forEach(t=>svgText(s,X(t[0]),B+30,t[1],{class:'ax','text-anchor':'middle'}));
+  svgText(s,L,Tp-14,'Sharpe ratio',{class:'ax'}); svgText(s,R,B+58,'fund size →',{class:'ax','text-anchor':'end'});
+  svgText(s,X(10),Tp+34,'EDGE KEPT',{class:'zt','text-anchor':'middle',fill:'#2E7D4F'}); svgText(s,X(320),Tp+34,'COSTS EAT THE EDGE',{class:'zt','text-anchor':'middle',fill:'#B42318'});
+  el('line',{class:'ref',x1:L,x2:R,y1:Y(0.56),y2:Y(0.56)},s); svgText(s,L+12,Y(0.56)-12,'DBMF, a real trend fund: 0.56',{class:'reft'});
+  el('line',{class:'cut',x1:X(100),x2:X(100),y1:Tp,y2:B},s);
+  el('path',{class:'cl',pathLength:1,d:'M'+P.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' L')},s);
+  P.forEach((p,i)=>{ const d=(0.4+2*(Math.log10(p[0])/3)).toFixed(2)+'s'; el('circle',{class:'pt',cx:X(p[0]),cy:Y(p[1]),r:9,style:'--pd:'+d},s);
+    const t=svgText(s,X(p[0])+(i===0||p[0]===100?14:0),Y(p[1])-(p[0]===100?14:18),p[1].toFixed(2),{class:'pv','text-anchor':i===0||p[0]===100?'start':'middle',style:'--pd:'+d}); if(p[0]===100){ t.setAttribute('font-size','22'); } }); })();
+
+/* ---------- slide behaviour ---------- */
+H.s1={ enter(){ later(()=>{ const k=$('#keys'); if(k) k.classList.add('gone'); },5000); } };
+
+/* the machine: breakout + safety line */
+H.s5=(function(){ let built=false, cw=0, X, entry, exit, n;
+  function series(){ let s=7; const r=()=>{ s=(s*16807)%2147483647; return s/2147483647-.5; }; const P=[100];
+    const drift=i=>i<70?0:i<150?1.15:i<162?-.2:-1.6; for(let i=1;i<200;i++){ const m=i<70?(100-P[i-1])*.12:0; P.push(P[i-1]+drift(i)+m+r()*5.2); } return P; }
+  function build(){ const P=series(); n=P.length; const LB=30, K=3;
+    X=i=>40+i*(1060/(n-1)); const Y=p=>470-(p-88)*3.55;
+    const tr=P.map((p,i)=>i?Math.abs(p-P[i-1]):0), atr=i=>{ let a=0,c=0; for(let j=Math.max(1,i-13);j<=i;j++){ a+=tr[j]; c++; } return a/c; };
+    entry=-1; for(let i=60;i<n;i++){ if(P[i]>Math.max(...P.slice(i-LB,i))){ entry=i; break; } }
+    let best=P[entry]; const stops=[]; exit=n-1; for(let i=entry;i<n;i++){ best=Math.max(best,P[i]); const st=best-K*atr(i); if(i>entry && P[i]<stops[stops.length-1][1]){ exit=i; break; } stops.push([i,st]); }
+    const g=$('#pcGrid'); [100,140,180].forEach(v=>{ el('line',{x1:40,x2:1100,y1:Y(v),y2:Y(v)},g); });
+    const line=(a,b)=>'M'+P.slice(a,b+1).map((p,k)=>X(a+k).toFixed(1)+' '+Y(p).toFixed(1)).join(' L');
+    $('#pA').setAttribute('d',line(0,exit)); $('#pB').setAttribute('d',line(exit,n-1));
+    let ch=''; for(let i=LB;i<=entry+6;i++){ const hi=Math.max(...P.slice(i-LB,i)); ch+=(ch?' L':'M')+X(i).toFixed(1)+' '+Y(hi).toFixed(1); } $('#pChan').setAttribute('d',ch);
+    const ct=$('#pChanT'); ct.setAttribute('x',X(LB)); ct.setAttribute('y',Y(Math.max(...P.slice(0,entry)))-30);
+    $('#pStop').setAttribute('d','M'+stops.map(s=>X(s[0]).toFixed(1)+' '+Y(s[1]).toFixed(1)).join(' L'));
+    const gr=$('#pGain'); gr.setAttribute('x',X(entry)); gr.setAttribute('width',X(exit)-X(entry)); gr.setAttribute('y',Y(P[exit])); gr.setAttribute('height',Y(P[entry])-Y(P[exit]));
+    const tag=(g,x,y,txt,cls,dy)=>{ el('circle',{cx:x,cy:y,r:12,fill:cls==='tagb'?'#2E7D4F':'#B42318',stroke:'#fff','stroke-width':3},g); const w=txt.length*11+26; el('rect',{class:cls,x:x-w/2,y:y+dy-22,width:w,height:34,rx:8},g); svgText(g,x,y+dy+2,txt,{class:'tagt','text-anchor':'middle'}); };
+    tag($('#pBuy'),X(entry),Y(P[entry]),'BUY','tagb',52);
+    tag($('#pSell'),X(exit),Y(P[exit]),'SELL','tags',-36);
+    const gain=Math.round((P[exit]/P[entry]-1)*100);
+    svgText($('#pSell'),(X(entry)+X(exit))/2,Y(P[entry])-22,'+'+gain+'% kept',{class:'lbl','text-anchor':'middle',fill:'#2E7D4F'});
+    svgText($('#pSell'),X(n-1)-4,Y(P[n-1])-18,'the fall we avoided',{class:'note','text-anchor':'end',fill:'#5A647C'});
+    const sm=stops[Math.floor(stops.length*.55)]; svgText($('#pStopT'),X(sm[0])+14,Y(sm[1])+30,'safety line',{class:'note',fill:'#C76A0E'});
+    built=true; }
+  function to(x,ms){ const from=cw, r=$('#c5r'); tween(ms||1000,e=>{ cw=from+(x-from)*e; r.setAttribute('width',cw); }); }
+  return { enter(){ if(!built) build(); cw=0; $('#c5r').setAttribute('width',0); },
+    step(s,sl){ $$('.rl',sl).forEach(r=>r.classList.toggle('lit',+r.dataset.r===s)); const tg=[X(entry-1),X(entry)+6,X(exit-1),1110][s]; to(tg,s===0?1600:1100); } };
+})();
+
+/* daily loop journey */
+H.s6=(function(){ const ST=[
+  {n:['n1'],e:[],t:'Read the closing prices of all 17 markets'},
+  {n:['n2'],e:['e1'],t:'New high? Still above its safety line?'},
+  {n:['n3'],e:['e2'],t:'Keep only the 3 strongest crypto stories'},
+  {n:['n4'],e:['e3'],t:'Same risk for every position'},
+  {n:['n5'],e:['e4'],t:'Pay the fee, the spread and the price impact'},
+  {n:['n6'],e:['e5'],t:'Trade tomorrow: never with information we didn\'t have'},
+  {n:['n1'],e:['e6'],t:'Then the loop starts again, every day'} ];
+  let svg, dot, last=-1;
+  function paint(k){ $$('.node',svg).forEach(x=>x.classList.remove('on','done')); $$('.edge',svg).forEach(x=>x.classList.remove('on','done'));
+    for(let i=0;i<=k;i++){ const st=ST[i], L=i===k; st.n.forEach(id=>{ const x=$('[data-n="'+id+'"]',svg); x.classList.remove('done'); x.classList.add(L?'on':'done'); }); st.e.forEach(id=>{ const x=$('[data-e="'+id+'"]',svg); x.classList.remove('done'); x.classList.add(L?'on':'done'); }); }
+    if(k===6) $$('.node',svg).forEach(x=>{ if(x.dataset.n!=='n1') x.classList.add('done'); });
+    $('#lcapn').textContent='STEP '+Math.min(k+1,6)+' / 6'+(k===6?' · LOOP':''); $('#lcapt').textContent=ST[k].t; }
+  function travel(edges,done){ if(!edges.length||PRINT||reduce){ done(); return; } const p=$('[data-e="'+edges[0]+'"]',svg), L=p.getTotalLength(), dur=Math.min(1300,Math.max(500,L*2.2)); dot.style.opacity=1;
+    tween(dur,e=>{ const pt=p.getPointAtLength(e*L); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y); },()=>{ dot.style.opacity=0; done(); }); }
+  return { enter(){ svg=$('#loop'); dot=$('#ldot'); dot.style.opacity=0; last=-1; },
+    step(s){ if(s===last+1 && s>0){ const prevK=s-1; paint(prevK); $$('[data-e="'+ST[s].e[0]+'"]',svg).forEach(x=>x.classList.add('on')); travel(ST[s].e,()=>paint(s)); } else paint(s); last=s; } };
+})();
+
+/* AI dial */
+H.s7=(function(){ const POS=[[60,'×1','#2E7D4F'],[0,'×½','#8A5D00'],[-60,'×0','#B42318']]; let k=0, running=false, ang=0;
+  function set(i){ const p=POS[i], from=ang, to=p[0]; const nd=$('#needle'); tween(800,e=>{ ang=from+(to-from)*e; nd.setAttribute('transform','rotate('+ang.toFixed(2)+')'); }); const m=$('#mult'); m.textContent=p[1]; m.setAttribute('fill',p[2]); }
+  function cycle(){ set(k); k=(k+1)%3; later(cycle,1700); }
+  return { enter(){ running=false; k=0; ang=0; $('#needle').setAttribute('transform','rotate(0)'); set(1); }, leave(){ running=false; },
+    step(s){ if(s>=1 && !running){ running=true; if(PRINT){ set(1); return; } later(cycle,500); } } };
+})();
+
+/* growth chart */
+H.s8=(function(){ let built=false;
+  function build(){ const S=GROWTH.s, B=GROWTH.b, n=S.length, L=60, R=905, Tp=30, Bt=500;
+    const X=i=>L+i*(R-L)/(n-1), Y=v=>Bt-(v/12)*(Bt-Tp); const g=$('#gGrid'), svg=g.ownerSVGElement;
+    [0,3,6,9,12].forEach(v=>{ el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v)},g); svgText(svg,L-12,Y(v)+5,'$'+v,{class:'ax','text-anchor':'end'}); });
+    svgText(svg,X(0),Bt+44,'2018',{class:'ax','text-anchor':'middle'}); GROWTH.t.forEach(t=>svgText(svg,X(t[0]),Bt+44,t[1],{class:'ax','text-anchor':'middle'}));
+    const d=a=>'M'+a.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' L'); $('#gS').setAttribute('d',d(S)); $('#gB').setAttribute('d',d(B));
+    let pk=0, ti=0, dd=0; for(let i=0;i<n;i++){ if(B[i]>B[pk]) pk=i; const x=B[i]/B[pk]-1; if(x<dd){ dd=x; ti=i; } }
+    const mk=$('#gMk'); el('circle',{cx:X(ti),cy:Y(B[ti]),r:8,fill:'#B42318',stroke:'#fff','stroke-width':3},mk);
+    svgText(mk,X(ti)+16,Y(B[ti])+24,'Bitcoin −81%',{class:'tr'});
+    el('circle',{cx:X(n-1),cy:Y(S[n-1]),r:9,fill:'#C76A0E',stroke:'#fff','stroke-width':3},mk); el('circle',{cx:X(n-1),cy:Y(B[n-1]),r:8,fill:'#8C97AE',stroke:'#fff','stroke-width':3},mk);
+    svgText(mk,X(n-1)+16,Y(S[n-1])+10,'$'+S[n-1].toFixed(2),{class:'end',fill:'#C76A0E'});
+    svgText(mk,X(n-1)+16,Y(B[n-1])+10,'$'+B[n-1].toFixed(2),{class:'end',fill:'#6E7890'});
+    built=true; }
+  return { enter(){ if(!built) build(); const r=$('#c8r'); r.setAttribute('width',0); later(()=>tween(2600,e=>r.setAttribute('width',e*1030)),350); },
+    step(s,sl){ if(s===1) $$('[data-to]',sl).forEach((x,i)=>later(()=>countUp(x,+x.dataset.to,1100,+(x.dataset.dec||0)),i*150)); if(s===0) $$('[data-to]',sl).forEach(x=>x.textContent='0'); } };
+})();
+
+/* ---------- navigation ---------- */
+function applyStep(s){ const sl=slides[cur]; $$('[data-b]',sl).forEach(e=>e.classList.toggle('in',+e.dataset.b<=s)); const h=H[sl.id]; if(h&&h.step) h.step(s,sl); renderPW(); renderNotes(); }
+function go(i,s){ i=Math.max(0,Math.min(N-1,i)); if(i!==cur){ clearAll(); if(cur>=0){ const o=slides[cur], h=H[o.id]; if(h&&h.leave) h.leave(o); o.classList.remove('on'); $$('[data-b]',o).forEach(e=>e.classList.remove('in')); }
+    const prevSpk=cur>=0?slides[cur].dataset.speaker:null; cur=i; const sl=slides[i]; sl.classList.add('on'); document.body.classList.toggle('darkbg',sl.classList.contains('dark'));
+    if(sl.dataset.speaker!==prevSpk) spkStart=Date.now(); const h=H[sl.id]; if(h&&h.enter) h.enter(sl); slideStart=Date.now(); }
+  step=s==null?0:Math.max(0,Math.min(maxStep(slides[cur]),s)); requestAnimationFrame(()=>applyStep(step));
+  $('#prog').style.width=((cur+1)/N*100)+'%'; if(!PRINT) history.replaceState(null,'','#'+(cur+1)+(step?'.'+step:'')); }
+function next(){ if(step<maxStep(slides[cur])){ step++; applyStep(step); } else go(cur+1,0); }
+function prev(){ if(step>0){ step--; applyStep(step); } else if(cur>0){ go(cur-1,maxStep(slides[cur-1])); } }
+window.deck={go,next,prev,get:()=>({cur,step,max:maxStep(slides[cur])})};
+
+/* notes + presenter window */
+let pw=null, t0=null, slideStart=Date.now(), spkStart=Date.now();
+const rich=t=>t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(.+?)\]/g,'<span style="color:#8FB6F0">[$1]</span>').replace(/\(pause\)/g,'<i style="color:#F2A14A">(pause)</i>');
+const fmt=s=>{ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const notesOf=i=>{ const a=$('.notes',slides[i]); const raw=a?a.innerHTML:''; const parts=raw.split('||'); return {say:rich(parts[0]), qa:parts[1]?rich(parts[1]):''}; };
+const spkBudget=sp=>slides.filter(s=>s.dataset.speaker===sp).reduce((a,s)=>a+(+s.dataset.time),0);
+function renderNotes(){ const n=$('#notes'); if(!n.classList.contains('on')) return; const sl=slides[cur], sp=SPK[sl.dataset.speaker], nt=notesOf(cur);
+  n.innerHTML='<div style="font:600 14px/1 var(--fm);color:'+sp.c+';margin-bottom:8px">'+sp.n.toUpperCase()+' · slide '+(cur+1)+'/'+N+' · click '+step+'/'+maxStep(sl)+' · target '+fmt(+sl.dataset.time)+'</div>'+nt.say+(nt.qa?'<div style="margin-top:10px;color:#9aa3b5;font-size:16px">'+nt.qa+'</div>':''); }
+function renderPW(){ if(!pw||pw.closed) return; const d=pw.document, sl=slides[cur], nx=slides[cur+1], sp=SPK[sl.dataset.speaker], nt=notesOf(cur);
+  let plan=0; for(let k=0;k<cur;k++) plan+=+slides[k].dataset.time; const e=t0?(Date.now()-t0)/1000:0, se=(Date.now()-spkStart)/1000, sb=spkBudget(sl.dataset.speaker);
+  d.getElementById('who').innerHTML='<span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:'+sp.c+';margin-right:12px;vertical-align:-2px"></span>'+sp.n+' <span style="color:#9aa3b5;font-size:20px">is speaking</span>';
+  const late=t0&&se>sb+10; d.getElementById('sc').innerHTML='Your part <b style="color:'+(late?'#F2766B':'#9fe0b5')+'">'+fmt(se)+'</b> / '+fmt(sb)+' &nbsp;·&nbsp; this slide '+fmt((Date.now()-slideStart)/1000)+' / '+fmt(+sl.dataset.time);
+  d.getElementById('t').innerHTML='Total '+(t0?fmt(e):'–:––')+' / 10:00 · plan '+fmt(plan)+(t0?'':' · press T when you start');
+  d.getElementById('h').textContent='Slide '+(cur+1)+' / '+N+' · click '+step+' of '+maxStep(sl)+(step<maxStep(sl)?' · more builds on this slide':' · next click = next slide');
+  d.getElementById('n').innerHTML=nt.say; d.getElementById('qa').innerHTML=nt.qa?'<b style="color:#F2A14A">If asked · </b>'+nt.qa:'';
+  const ho=sl.dataset.handoff, nsp=nx?SPK[nx.dataset.speaker]:null;
+  d.getElementById('x').innerHTML=nx?(nsp&&nx.dataset.speaker!==sl.dataset.speaker?'<span style="color:'+nsp.c+';font-weight:700">HAND OVER TO '+nsp.n.toUpperCase()+'</span>'+(ho?' · say: "'+ho+'"':''):'Next: '+($('h2',nx)||{}).textContent):'Last slide: leave it on during Q&amp;A'; }
+function openPW(){ pw=window.open('','ntb-presenter','width=980,height=720'); if(!pw) return; pw.document.open();
+  pw.document.write('<!doctype html><title>Presenter · Narrative Trend Book</title><body style="margin:0;background:#0E121A;color:#E9EDF5;font:23px/1.55 -apple-system,Helvetica,Arial,sans-serif;padding:22px 32px"><div id="who" style="font:700 30px/1.2 -apple-system,Helvetica,Arial,sans-serif;margin-bottom:8px"></div><div id="sc" style="font:600 21px/1.4 Menlo,monospace;margin-bottom:4px"></div><div id="t" style="font:500 16px/1.4 Menlo,monospace;color:#9aa3b5;margin-bottom:12px"></div><div id="h" style="font:600 15px/1 Menlo,monospace;color:#F2A14A;margin-bottom:16px"></div><div id="n"></div><div id="qa" style="margin-top:16px;font-size:17px;color:#9aa3b5;line-height:1.45"></div><div id="x" style="margin-top:22px;font-size:19px;color:#9aa3b5;border-top:1px solid #2a3142;padding-top:14px"></div><p style="color:#5d6678;font-size:14px;margin-top:22px">→ ← move · T start/restart the clock · works from this window too</p></body>');
+  pw.document.close(); pw.document.addEventListener('keydown',key); renderPW(); }
+setInterval(renderPW,1000);
+function key(e){ const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){ e.preventDefault(); prev(); }
+  else if(k==='Home') go(0,0); else if(k==='End') go(N-1,0);
+  else if(k==='f'||k==='F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }
+  else if(k==='n'||k==='N'){ $('#notes').classList.toggle('on'); renderNotes(); }
+  else if(k==='p'||k==='P') openPW();
+  else if(k==='t'||k==='T'){ t0=Date.now(); slideStart=Date.now(); spkStart=Date.now(); renderPW(); } }
+document.addEventListener('keydown',key);
+$('#vp').addEventListener('click',e=>{ e.clientX<innerWidth*0.2?prev():next(); });
+
+if(PRINT){ document.body.classList.add('print'); slides.forEach((sl,i)=>{ sl.classList.add('on'); $$('[data-b]',sl).forEach(e=>e.classList.add('in')); cur=i; const h=H[sl.id]; if(h&&h.enter) h.enter(sl); if(h&&h.step) h.step(maxStep(sl),sl); });
+  $('#c8r').setAttribute('width',1030); $('#prog').style.display='none'; }
+else { const m=location.hash.match(/^#(\d+)(?:\.(\d+))?/); go(m?+m[1]-1:0,m&&m[2]?+m[2]:0); }
+})();
+</script>
+</body>
+</html>
