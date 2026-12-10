@@ -91,6 +91,7 @@ h2{font:700 52px/1.1 var(--fd);letter-spacing:-.025em;margin-top:16px}
 .defn .big{font:700 40px/1.2 var(--fd);letter-spacing:-.02em}
 .defn .big em{font-style:normal;color:var(--good)} .defn .big u{text-decoration:none;color:var(--bad)}
 .defn .sm{font-size:23px;color:var(--muted);margin-top:18px;line-height:1.35}
+.spark{display:block;width:560px;height:270px}
 .spark path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .spark .ln{stroke:var(--ink);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}
 .b.in .spark .ln{animation:drawp 2.2s cubic-bezier(.4,.1,.2,1) forwards .3s}
@@ -417,7 +418,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
       <div class="big"><em>Buy</em> what is rising.<br><u>Sell</u> when it stops rising.</div>
       <div class="sm">No forecasts. No need to know what a coin is "worth". We just follow the price.</div>
     </div>
-    <svg class="spark" viewBox="0 0 560 270" aria-label="A price line: buy when it starts rising, sell when it turns down">
+    <svg class="spark" width="560" height="270" viewBox="0 0 560 270" aria-label="A price line: buy when it starts rising, sell when it turns down">
       <rect class="zone" x="170" y="20" width="250" height="230" rx="12" fill="#E2F2E8"/>
       <path class="ln" pathLength="1" d="M10 200 L50 210 L90 196 L130 206 L170 190 L210 160 L250 150 L290 110 L330 95 L370 60 L410 52 L430 70 L470 130 L510 170 L550 200"/>
       <g class="mk" style="--md:1.1s"><circle cx="170" cy="190" r="13" fill="#2E7D4F" stroke="#fff" stroke-width="3"/><text x="170" y="240" text-anchor="middle" fill="#2E7D4F">BUY</text></g>
@@ -862,7 +863,9 @@ function key(e){ const k=e.key;
   if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){ e.preventDefault(); next(); }
   else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){ e.preventDefault(); prev(); }
   else if(k==='Home') go(0,0); else if(k==='End') go(N-1,0);
-  else if(k==='f'||k==='F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }
+  else if(k==='f'||k==='F'){ const de=document.documentElement, fs=document.fullscreenElement||document.webkitFullscreenElement;
+    if(!fs){ if(de.requestFullscreen) de.requestFullscreen().catch(()=>{}); else if(de.webkitRequestFullscreen) de.webkitRequestFullscreen(); }
+    else { if(document.exitFullscreen) document.exitFullscreen(); else if(document.webkitExitFullscreen) document.webkitExitFullscreen(); } }
   else if(k==='n'||k==='N'){ $('#notes').classList.toggle('on'); renderNotes(); }
   else if(k==='p'||k==='P') openPW();
   else if(k==='t'||k==='T'){ t0=Date.now(); slideStart=Date.now(); spkStart=Date.now(); renderPW(); } }
