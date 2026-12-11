@@ -37,15 +37,15 @@ This is the heart of our strategy, and it has only **two rules**. Made-up prices
 
 *If asked:* Entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry (at the start 101 − 12 = $89). The ensemble signal is 0, ⅓, ⅔ or 1. Signals at day t's close trade at day t+1.
 
-### Slide 6 · The same five steps, every day (50 s)
+### Slide 6 · Every day, the same five steps (55 s)
 
-Every day, the machine runs the same five steps. It reads the **closing prices** of all 17 markets. **[click]** It checks each one: is there a **new high**? Is it still above its **safety line**? **[click]** Among the crypto baskets, it keeps only the **3 strongest stories**. **[click]** It sizes every position **by its risk**: calm markets get more money, wild markets get less. Crypto gets twice the risk budget of the classic markets. **[click]** Then it **pays the costs**: the fee, the spread, and the price moving against our order. **[click]** We trade the next day, so we **never use information we didn't have**. **[click]** And three safety rules: **no borrowing, no short selling**, and crypto comes first; the classic markets use the cash that's left.
+Let's follow one basket through one day: the **AI basket**. After the close, the machine reads the prices of all 17 markets. **[click]** Three judges ask: is it a 20, 55 or 100-day high? Two say yes, so the signal is **two thirds**, and it is still above its safety line. **[click]** Of the baskets that are on, we keep the **3 rising most steadily**. AI is one. **[click]** Size: two thirds, times our 10% risk budget, divided by its 80% volatility: **8.3% of the fund**, about **$830,000**. **[click]** Costs: about 0.3%, so **$2,500**. **[click]** Tomorrow we buy **$83,000 of each of its 10 coins**. Decide today, trade tomorrow: **no peeking**. **[click]** And three safety rules: **no borrowing, no short selling, crypto first**. Then it repeats, every day.
 
-*If asked:* Weight = signal × risk budget ÷ 60-day volatility; budgets 10% a year for crypto, 5% for ETFs. Narratives ranked by 55-day risk-adjusted momentum. Costs modelled for a $10M fund.
+*If asked:* Example numbers are illustrative. Weight = signal × risk budget ÷ 60-day volatility; budgets 10% a year for crypto, 5% for ETFs (an S&P 500 ETF at 16% volatility gets 5 ÷ 16 = 31%). Narratives ranked by 55-day return ÷ 55-day volatility. Cost = fee + half spread + 0.5 × daily vol × √(trade ÷ daily volume), modelled for a $10M fund.
 
-### Slide 7 · Once a month, an AI checks the mood (40 s)
+### Slide 7 · Once a month, an AI checks the mood (35 s)
 
-We also tested one way an AI can help. Once a month, a small AI model reads the latest **economic data** and the **US central bank's statement**. It answers one question: **is it a good time to take risk?** **[click]** Risk-on keeps our crypto and stock positions **as they are**. Neutral **cuts them in half**. Risk-off **steps out**. **[click]** The AI only knows the world up to the end of 2023, so we judged it **only on 2024 to 2026**, where it can't cheat. *(pause)* **Does all of this make money? Max will show you.**
+We also tested one way an AI can help. Once a month, a small AI model reads the **economic data** and the **central bank's statement**, and answers: **is it a good time to take risk?** **[click]** Risk-on keeps our positions **as they are**. Neutral **cuts them in half**. Risk-off **steps out**. **[click]** It only knows the world up to 2023, so we judged it **only on 2024 to 2026**. *(pause)* **Does all of this make money? Max will show you.**
 
 > Handoff: "Does all of this make money? Max will show you."
 

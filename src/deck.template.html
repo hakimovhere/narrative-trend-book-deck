@@ -194,7 +194,14 @@ svg.dg text{font-family:var(--fb);fill:var(--ink)}
 .dot{fill:var(--accent);stroke:var(--surface);stroke-width:3}
 .cap{position:absolute;left:0;right:0;text-align:center;font:600 30px/1.3 var(--fd);letter-spacing:-.01em;color:var(--ink)}
 .cap small{display:block;font:600 15px/1 var(--fm);color:var(--accent);letter-spacing:.14em;margin-bottom:12px}
-.guard{position:absolute;left:0;right:0;top:744px;display:flex;justify-content:center;gap:14px;align-items:center}
+.ex6{position:absolute;left:150px;right:150px;top:574px;height:150px;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:18px 32px;box-shadow:0 10px 30px -18px rgba(20,32,58,.25)}
+.ex6h{display:flex;justify-content:space-between;font:700 15px/1 var(--fm);letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.ex6k{color:var(--blue)}
+.ex6t{margin-top:14px;font:700 27px/1.2 var(--fd);letter-spacing:-.01em;color:var(--ink)}
+.ex6x{margin-top:10px;font:500 26px/1.3 var(--fb);color:var(--ink)}
+.ex6x b{color:var(--accent);font-weight:800} .ex6x .y{color:var(--good);font-weight:800} .ex6x .n{color:var(--bad);font-weight:800} .ex6x .m{color:var(--muted)}
+.ex6t,.ex6x{transition:opacity .35s} .ex6.fade .ex6t,.ex6.fade .ex6x{opacity:0}
+.guard{position:absolute;left:0;right:0;top:752px;display:flex;justify-content:center;gap:14px;align-items:center}
 .guard .pill{font-size:22px}
 .guard .pill svg{width:24px;height:24px;stroke:var(--good);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
@@ -516,8 +523,8 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
 </section>
 
 <!-- 6 DAILY LOOP · Shohjahon -->
-<section class="slide" id="s6" data-time="50" data-speaker="shoh">
-  <div class="head"><div class="eyebrow">Step 4 · Every day</div><h2>The same five steps, every day</h2></div>
+<section class="slide" id="s6" data-time="55" data-speaker="shoh">
+  <div class="head"><div class="eyebrow">Step 4 · Every day</div><h2>Every day, the same five steps</h2></div>
   <svg class="dg abs" id="loop" viewBox="0 0 1440 400" style="left:80px;top:200px;width:1440px;height:400px">
     <path class="edge" data-e="e1" d="M220 150 H260"/>
     <path class="edge" data-e="e2" d="M460 150 H500"/>
@@ -527,24 +534,25 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
     <path class="edge" data-e="e6" d="M1320 230 V320 H120 V230"/>
     <text class="lab" x="720" y="350" text-anchor="middle">repeat tomorrow</text>
     <g class="node" data-n="n1"><rect class="box" x="20" y="70" width="200" height="160" rx="16"/><text class="num" x="44" y="106">1</text><text class="nt" x="120" y="146" text-anchor="middle">Prices</text><text class="ns" x="120" y="176" text-anchor="middle">17 markets,</text><text class="ns" x="120" y="200" text-anchor="middle">daily close</text></g>
-    <g class="node" data-n="n2"><rect class="box" x="260" y="70" width="200" height="160" rx="16"/><text class="num" x="284" y="106">2</text><text class="nt" x="360" y="146" text-anchor="middle">Trend check</text><text class="ns" x="360" y="176" text-anchor="middle">new high?</text><text class="ns" x="360" y="200" text-anchor="middle">above safety line?</text></g>
-    <g class="node" data-n="n3"><rect class="box" x="500" y="70" width="200" height="160" rx="16"/><text class="num" x="524" y="106">3</text><text class="nt" x="600" y="146" text-anchor="middle">Best 3 stories</text><text class="ns" x="600" y="176" text-anchor="middle">strongest</text><text class="ns" x="600" y="200" text-anchor="middle">crypto baskets</text></g>
-    <g class="node" data-n="n4"><rect class="box" x="740" y="70" width="200" height="160" rx="16"/><text class="num" x="764" y="106">4</text><text class="nt" x="840" y="146" text-anchor="middle">Size by risk</text><text class="ns" x="840" y="176" text-anchor="middle">calm market: more</text><text class="ns" x="840" y="200" text-anchor="middle">wild market: less</text></g>
+    <g class="node" data-n="n2"><rect class="box" x="260" y="70" width="200" height="160" rx="16"/><text class="num" x="284" y="106">2</text><text class="nt" x="360" y="146" text-anchor="middle">3 judges</text><text class="ns" x="360" y="176" text-anchor="middle">new high?</text><text class="ns" x="360" y="200" text-anchor="middle">above safety line?</text></g>
+    <g class="node" data-n="n3"><rect class="box" x="500" y="70" width="200" height="160" rx="16"/><text class="num" x="524" y="106">3</text><text class="nt" x="600" y="146" text-anchor="middle">Best 3 stories</text><text class="ns" x="600" y="176" text-anchor="middle">steadiest rise</text><text class="ns" x="600" y="200" text-anchor="middle">over 55 days</text></g>
+    <g class="node" data-n="n4"><rect class="box" x="740" y="70" width="200" height="160" rx="16"/><text class="num" x="764" y="106">4</text><text class="nt" x="840" y="146" text-anchor="middle">Size by risk</text><text class="ns" x="840" y="176" text-anchor="middle">calm: more money</text><text class="ns" x="840" y="200" text-anchor="middle">wild: less money</text></g>
     <g class="node" data-n="n5"><rect class="box" x="980" y="70" width="200" height="160" rx="16"/><text class="num" x="1004" y="106">5</text><text class="nt" x="1080" y="146" text-anchor="middle">Pay costs</text><text class="ns" x="1080" y="176" text-anchor="middle">fee + spread +</text><text class="ns" x="1080" y="200" text-anchor="middle">price impact</text></g>
-    <g class="node out" data-n="n6"><rect class="box" x="1220" y="70" width="200" height="160" rx="16"/><text class="nt" x="1320" y="146" text-anchor="middle">Trade</text><text class="ns" x="1320" y="176" text-anchor="middle">tomorrow's</text><text class="ns" x="1320" y="200" text-anchor="middle">portfolio</text></g>
+    <g class="node out" data-n="n6"><rect class="box" x="1220" y="70" width="200" height="160" rx="16"/><text class="nt" x="1320" y="146" text-anchor="middle">Trade</text><text class="ns" x="1320" y="176" text-anchor="middle">the next day</text><text class="ns" x="1320" y="200" text-anchor="middle">no peeking</text></g>
     <circle class="dot" id="ldot" r="11" cx="0" cy="0" style="opacity:0"/>
   </svg>
-  <div class="cap" style="top:616px"><small id="lcapn">STEP 1 / 6</small><span id="lcapt"></span></div>
+  <div class="ex6"><div class="ex6h"><span id="lcapn">STEP 1 / 6</span><span class="ex6k">Example · the AI basket</span></div>
+    <div class="ex6t" id="lcapt"></div><div class="ex6x" id="lcapx"></div></div>
   <div class="guard b" data-b="6">
     <span class="pill"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>No borrowing:</b> at most 100% invested</span>
     <span class="pill"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>No short selling</b></span>
     <span class="pill"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>Crypto first,</b> classic markets use the rest</span>
   </div>
-  <aside class="notes">Every day, the machine runs the same five steps. It reads the **closing prices** of all 17 markets. [click] It checks each one: is there a **new high**? Is it still above its **safety line**? [click] Among the crypto baskets, it keeps only the **3 strongest stories**. [click] It sizes every position **by its risk**: calm markets get more money, wild markets get less. Crypto gets twice the risk budget of the classic markets. [click] Then it **pays the costs**: the fee, the spread, and the price moving against our order. [click] We trade the next day, so we **never use information we didn't have**. [click] And three safety rules: **no borrowing, no short selling**, and crypto comes first; the classic markets use the cash that's left.||If asked: weight = signal × risk budget ÷ 60-day volatility; budgets 10% a year for crypto, 5% for ETFs. Narratives ranked by 55-day risk-adjusted momentum. Costs modelled for a $10M fund.</aside>
+  <aside class="notes">Let's follow one basket through one day: the **AI basket**. After the close, the machine reads the prices of all 17 markets. [click] Three judges ask: is it a 20, 55 or 100-day high? Two say yes, so the signal is **two thirds**, and it is still above its safety line. [click] Of the baskets that are on, we keep the **3 rising most steadily**. AI is one. [click] Size: two thirds, times our 10% risk budget, divided by its 80% volatility: **8.3% of the fund**, about **$830,000**. [click] Costs: about 0.3%, so **$2,500**. [click] Tomorrow we buy **$83,000 of each of its 10 coins**. Decide today, trade tomorrow: **no peeking**. [click] And three safety rules: **no borrowing, no short selling, crypto first**. Then it repeats, every day.||If asked: example numbers are illustrative. Weight = signal × risk budget ÷ 60-day volatility; budgets 10% a year for crypto, 5% for ETFs (an S&P 500 ETF at 16% volatility gets 5 ÷ 16 = 31%). Narratives ranked by 55-day return ÷ 55-day volatility. Cost = fee + half spread + 0.5 × daily vol × √(trade ÷ daily volume), modelled for a $10M fund.</aside>
 </section>
 
 <!-- 7 AI HELPER · Shohjahon -->
-<section class="slide" id="s7" data-time="40" data-speaker="shoh" data-handoff="Does all of this make money? Max will show you.">
+<section class="slide" id="s7" data-time="35" data-speaker="shoh" data-handoff="Does all of this make money? Max will show you.">
   <div class="head"><div class="eyebrow">Step 5 · An AI second opinion</div><h2>Once a month, an AI checks the mood</h2></div>
   <svg class="ai" viewBox="0 0 1440 520" aria-label="Economic data and the Fed statement go into a small AI, which sets risk-on, neutral or risk-off">
     <g class="b" data-b="0">
@@ -574,7 +582,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
     </g>
   </svg>
   <div class="fair b" data-b="2"><div class="fbar"><div class="x">AI's knowledge ends: Dec 2023</div><div class="y">Fair test, no peeking: 2024 to 2026</div></div></div>
-  <aside class="notes">We also tested one way an AI can help. Once a month, a small AI model reads the latest **economic data** and the **US central bank's statement**. It answers one question: **is it a good time to take risk?** [click] Risk-on keeps our crypto and stock positions **as they are**. Neutral **cuts them in half**. Risk-off **steps out**. [click] The AI only knows the world up to the end of 2023, so we judged it **only on 2024 to 2026**, where it can't cheat. (pause) **Does all of this make money? Max will show you.**||If asked: Llama 3.2 3B via Ollama, run locally. Dates are removed from the macro snapshot. It is compared with a simple rule-based baseline. Answers are cached in llm_stance.csv.</aside>
+  <aside class="notes">We also tested one way an AI can help. Once a month, a small AI model reads the **economic data** and the **central bank's statement**, and answers: **is it a good time to take risk?** [click] Risk-on keeps our positions **as they are**. Neutral **cuts them in half**. Risk-off **steps out**. [click] It only knows the world up to 2023, so we judged it **only on 2024 to 2026**. (pause) **Does all of this make money? Max will show you.**||If asked: Llama 3.2 3B via Ollama, run locally. Dates are removed from the macro snapshot. It is compared with a simple rule-based baseline. Answers are cached in llm_stance.csv.</aside>
 </section>
 
 <!-- 8 HEADLINE · Max -->
@@ -838,18 +846,18 @@ H.s5=(function(){ let built=false, cw=0, X, entry, exit, n, gen=0;
 
 /* daily loop journey */
 H.s6=(function(){ const ST=[
-  {n:['n1'],e:[],t:'Read the closing prices of all 17 markets'},
-  {n:['n2'],e:['e1'],t:'New high? Still above its safety line?'},
-  {n:['n3'],e:['e2'],t:'Keep only the 3 strongest crypto stories'},
-  {n:['n4'],e:['e3'],t:'Size every position by its risk'},
-  {n:['n5'],e:['e4'],t:'Pay the fee, the spread and the price impact'},
-  {n:['n6'],e:['e5'],t:'Trade tomorrow: never with information we didn\'t have'},
-  {n:['n1'],e:['e6'],t:'Then the loop starts again, every day'} ];
+  {n:['n1'],e:[],t:'Read the closing prices of all 17 markets',x:'The AI basket closes at <b>$108</b>'},
+  {n:['n2'],e:['e1'],t:'Three judges: is it a 20, 55 or 100-day high?',x:'20 days <span class="y">✓</span> · 55 days <span class="y">✓</span> · 100 days <span class="n">✗</span> → signal <b>⅔</b> · above its safety line ($96) <span class="y">✓</span>'},
+  {n:['n3'],e:['e2'],t:'Keep the 3 stories rising most steadily',x:'Gaming 0.60 <span class="y">✓</span> · <b>AI 0.50</b> <span class="y">✓</span> · Meme 0.40 <span class="y">✓</span> · DeFi 0.29 <span class="n">✗</span> <span class="m">(55-day rise ÷ jumpiness)</span>'},
+  {n:['n4'],e:['e3'],t:'Size by risk: wild markets get less money',x:'⅔ × 10% risk budget ÷ 80% volatility = <b>8.3%</b> of the $10M fund = <b>$830,000</b>'},
+  {n:['n5'],e:['e4'],t:'Pay the costs: fee + spread + price impact',x:'About 0.3% of the trade → <b>≈ $2,500</b>'},
+  {n:['n6'],e:['e5'],t:'Trade the next day: never with information we didn\'t have',x:'Buy <b>$83,000</b> of each of the AI basket\'s 10 coins'},
+  {n:['n1'],e:['e6'],t:'Then the loop starts again, every day',x:'AI today: signal <b>⅔</b> → top 3 → <b>$830,000</b> → costs <b>$2,500</b> → buy tomorrow'} ];
   let svg, dot, last=-1, gen=0;
   function paint(k){ $$('.node',svg).forEach(x=>x.classList.remove('on','done')); $$('.edge',svg).forEach(x=>x.classList.remove('on','done'));
     for(let i=0;i<=k;i++){ const st=ST[i], L=i===k; st.n.forEach(id=>{ const x=$('[data-n="'+id+'"]',svg); x.classList.remove('done'); x.classList.add(L?'on':'done'); }); st.e.forEach(id=>{ const x=$('[data-e="'+id+'"]',svg); x.classList.remove('done'); x.classList.add(L?'on':'done'); }); }
     if(k===6) $$('.node',svg).forEach(x=>{ if(x.dataset.n!=='n1') x.classList.add('done'); });
-    $('#lcapn').textContent='STEP '+Math.min(k+1,6)+' / 6'+(k===6?' · LOOP':''); $('#lcapt').textContent=ST[k].t; }
+    $('#lcapn').textContent='STEP '+Math.min(k+1,6)+' / 6'+(k===6?' · LOOP':''); $('#lcapt').textContent=ST[k].t; $('#lcapx').innerHTML=ST[k].x; }
   function travel(edges,g,done){ if(!edges.length||PRINT||reduce){ done(); return; } const p=$('[data-e="'+edges[0]+'"]',svg), L=p.getTotalLength(), dur=Math.min(1300,Math.max(500,L*2.2)); dot.style.opacity=1;
     tween(dur,e=>{ if(g!==gen) return; const pt=p.getPointAtLength(e*L); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y); },()=>{ if(g!==gen) return; dot.style.opacity=0; done(); }); }
   return { enter(){ svg=$('#loop'); dot=$('#ldot'); dot.style.opacity=0; last=-1; gen++; },

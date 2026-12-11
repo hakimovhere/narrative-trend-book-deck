@@ -41,8 +41,8 @@
 3 & Crypto keeps going. Classic markets bounce back. & \textcolor{c1}{\textbf{Charis}} & 1 & 40\,s & 1:30 \\
 4 & We trade the story, not the single coin & \textcolor{c1}{\textbf{Charis}} & 1 & 50\,s & 2:20 \\
 5 & Buy the breakout. Sell on the slip. & \textcolor{c2}{\textbf{Shohjahon}} & 3 & 65\,s & 3:25 \\
-6 & The same five steps, every day & \textcolor{c2}{\textbf{Shohjahon}} & 6 & 50\,s & 4:15 \\
-7 & Once a month, an AI checks the mood & \textcolor{c2}{\textbf{Shohjahon}} & 2 & 40\,s & 4:55 \\
+6 & Every day, the same five steps & \textcolor{c2}{\textbf{Shohjahon}} & 6 & 55\,s & 4:20 \\
+7 & Once a month, an AI checks the mood & \textcolor{c2}{\textbf{Shohjahon}} & 2 & 35\,s & 4:55 \\
 8 & \$1 became \$9.43. In Bitcoin: \$4.30. & \textcolor{c3}{\textbf{Max}} & 1 & 35\,s & 5:30 \\
 9 & Tested blind, it still beats real trend funds & \textcolor{c3}{\textbf{Max}} & 1 & 40\,s & 6:10 \\
 10 & Trade daily. Hold three baskets. & \textcolor{c3}{\textbf{Max}} & 1 & 30\,s & 6:40 \\
@@ -131,21 +131,21 @@ This is the heart of our strategy, and it has only \textbf{two rules}. Made-up p
 {\small Entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry (at the start 101 $-$ 12 = \$89). The ensemble signal is 0, ⅓, ⅔ or 1. Signals at day t's close trade at day t+1.}
 \end{tcolorbox}
 \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=c2!40,arc=2pt,boxrule=0.6pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
-title={\bfseries Slide 6 · The same five steps, every day\hfill 50\,s},colbacktitle=c2!12,coltitle=navy]
+title={\bfseries Slide 6 · Every day, the same five steps\hfill 55\,s},colbacktitle=c2!12,coltitle=navy]
 \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\includegraphics[width=\linewidth]{img/slide-06.png}\\[2pt]
 {\footnotesize\color{muted}6 clicks}\end{minipage}\hfill
 \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\setlength{\parskip}{4pt}\linespread{1.12}\selectfont
-Every day, the machine runs the same five steps. It reads the \textbf{closing prices} of all 17 markets. \clk{} It checks each one: is there a \textbf{new high}? Is it still above its \textbf{safety line}? \clk{} Among the crypto baskets, it keeps only the \textbf{3 strongest stories}. \clk{} It sizes every position \textbf{by its risk}: calm markets get more money, wild markets get less. Crypto gets twice the risk budget of the classic markets. \clk{} Then it \textbf{pays the costs}: the fee, the spread, and the price moving against our order. \clk{} We trade the next day, so we \textbf{never use information we didn't have}. \clk{} And three safety rules: \textbf{no borrowing, no short selling}, and crypto comes first; the classic markets use the cash that's left.
+Let's follow one basket through one day: the \textbf{AI basket}. After the close, the machine reads the prices of all 17 markets. \clk{} Three judges ask: is it a 20, 55 or 100-day high? Two say yes, so the signal is \textbf{two thirds}, and it is still above its safety line. \clk{} Of the baskets that are on, we keep the \textbf{3 rising most steadily}. AI is one. \clk{} Size: two thirds, times our 10\% risk budget, divided by its 80\% volatility: \textbf{8.3\% of the fund}, about \textbf{\$830,000}. \clk{} Costs: about 0.3\%, so \textbf{\$2,500}. \clk{} Tomorrow we buy \textbf{\$83,000 of each of its 10 coins}. Decide today, trade tomorrow: \textbf{no peeking}. \clk{} And three safety rules: \textbf{no borrowing, no short selling, crypto first}. Then it repeats, every day.
 \end{minipage}
 \tcbsubtitle[colback=badsoft,coltext=bad]{If asked}
-{\small Weight = signal \(\times\) risk budget \(\div\) 60-day volatility; budgets 10\% a year for crypto, 5\% for ETFs. Narratives ranked by 55-day risk-adjusted momentum. Costs modelled for a \$10M fund.}
+{\small Example numbers are illustrative. Weight = signal \(\times\) risk budget \(\div\) 60-day volatility; budgets 10\% a year for crypto, 5\% for ETFs (an S\&P 500 ETF at 16\% volatility gets 5 \(\div\) 16 = 31\%). Narratives ranked by 55-day return \(\div\) 55-day volatility. Cost = fee + half spread + 0.5 \(\times\) daily vol \(\times\) √(trade \(\div\) daily volume), modelled for a \$10M fund.}
 \end{tcolorbox}
 \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=c2!40,arc=2pt,boxrule=0.6pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
-title={\bfseries Slide 7 · Once a month, an AI checks the mood\hfill 40\,s},colbacktitle=c2!12,coltitle=navy]
+title={\bfseries Slide 7 · Once a month, an AI checks the mood\hfill 35\,s},colbacktitle=c2!12,coltitle=navy]
 \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\includegraphics[width=\linewidth]{img/slide-07.png}\\[2pt]
 {\footnotesize\color{muted}2 clicks}\end{minipage}\hfill
 \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\setlength{\parskip}{4pt}\linespread{1.12}\selectfont
-We also tested one way an AI can help. Once a month, a small AI model reads the latest \textbf{economic data} and the \textbf{US central bank's statement}. It answers one question: \textbf{is it a good time to take risk?} \clk{} Risk-on keeps our crypto and stock positions \textbf{as they are}. Neutral \textbf{cuts them in half}. Risk-off \textbf{steps out}. \clk{} The AI only knows the world up to the end of 2023, so we judged it \textbf{only on 2024 to 2026}, where it can't cheat. \pause{} \textbf{Does all of this make money? Max will show you.}
+We also tested one way an AI can help. Once a month, a small AI model reads the \textbf{economic data} and the \textbf{central bank's statement}, and answers: \textbf{is it a good time to take risk?} \clk{} Risk-on keeps our positions \textbf{as they are}. Neutral \textbf{cuts them in half}. Risk-off \textbf{steps out}. \clk{} It only knows the world up to 2023, so we judged it \textbf{only on 2024 to 2026}. \pause{} \textbf{Does all of this make money? Max will show you.}
 \end{minipage}
 \par\vspace{4pt}{\color{c2}\bfseries Handoff:} ``Does all of this make money? Max will show you.''
 \tcbsubtitle[colback=badsoft,coltext=bad]{If asked}
