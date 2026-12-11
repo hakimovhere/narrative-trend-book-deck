@@ -135,7 +135,7 @@ title={\bfseries Slide 6 · The same five steps, every day\hfill 50\,s},colbackt
 \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\includegraphics[width=\linewidth]{img/slide-06.png}\\[2pt]
 {\footnotesize\color{muted}6 clicks}\end{minipage}\hfill
 \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\setlength{\parskip}{4pt}\linespread{1.12}\selectfont
-Every day, the machine runs the same five steps. It reads the \textbf{closing prices} of all 17 markets. \clk{} It checks each one: is there a \textbf{new high}? Is it still above its \textbf{safety line}? \clk{} Among the crypto baskets, it keeps only the \textbf{3 strongest stories}. \clk{} It gives every position the \textbf{same risk}: calm markets get more money, wild markets get less. \clk{} Then it \textbf{pays the costs}: the fee, the spread, and the price moving against our order. \clk{} We trade the next day, so we \textbf{never use information we didn't have}. \clk{} And three safety rules: \textbf{no borrowing, no short selling}, and crypto comes first; the classic markets use the cash that's left.
+Every day, the machine runs the same five steps. It reads the \textbf{closing prices} of all 17 markets. \clk{} It checks each one: is there a \textbf{new high}? Is it still above its \textbf{safety line}? \clk{} Among the crypto baskets, it keeps only the \textbf{3 strongest stories}. \clk{} It sizes every position \textbf{by its risk}: calm markets get more money, wild markets get less. Crypto gets twice the risk budget of the classic markets. \clk{} Then it \textbf{pays the costs}: the fee, the spread, and the price moving against our order. \clk{} We trade the next day, so we \textbf{never use information we didn't have}. \clk{} And three safety rules: \textbf{no borrowing, no short selling}, and crypto comes first; the classic markets use the cash that's left.
 \end{minipage}
 \tcbsubtitle[colback=badsoft,coltext=bad]{If asked}
 {\small Weight = signal \(\times\) risk budget \(\div\) 60-day volatility; budgets 10\% a year for crypto, 5\% for ETFs. Narratives ranked by 55-day risk-adjusted momentum. Costs modelled for a \$10M fund.}
@@ -154,7 +154,7 @@ We also tested one way an AI can help. Once a month, a small AI model reads the 
 \begin{tcolorbox}[colback=badsoft,colframe=bad,boxrule=0pt,leftrule=3pt,arc=0pt,title={\bfseries\color{bad}Questions you own in Q\&A},colbacktitle=badsoft,attach title to upper={\ \ }]
 \begin{description}[leftmargin=0pt,itemsep=3pt]\item[Why 20, 55 and 100 days?] Classic short, medium and long channels; we average them instead of picking one. Every combination we tried works (blind Sharpe 0.49--1.17).
 \item[Why no shorting?] The fund buys coins and ETFs with cash; research shows crypto shorts usually lose; it keeps risk simple.
-\item[Why do ETFs hold most of the money?] Equal-risk sizing: crypto is 4--5 times as volatile, so a little crypto carries as much risk as a lot of ETF.
+\item[Why do ETFs hold most of the money?] Risk-based sizing: crypto is 4--5 times as volatile, so even with twice the risk budget (10\% vs 5\%) it needs much less money than an ETF.
 \item[How does the AI avoid cheating?] Knowledge cutoff Dec 2023, dates removed from inputs, judged only on 2024 onward, temperature 0.
 \end{description}\end{tcolorbox}
 \newpage

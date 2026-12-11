@@ -57,7 +57,7 @@ QA = {
     "shoh": [
         ("Why 20, 55 and 100 days?", "Classic short, medium and long channels; we average them instead of picking one. Every combination we tried works (blind Sharpe 0.49--1.17)."),
         ("Why no shorting?", "The fund buys coins and ETFs with cash; research shows crypto shorts usually lose; it keeps risk simple."),
-        ("Why do ETFs hold most of the money?", "Equal-risk sizing: crypto is 4--5 times as volatile, so a little crypto carries as much risk as a lot of ETF."),
+        ("Why do ETFs hold most of the money?", "Risk-based sizing: crypto is 4--5 times as volatile, so even with twice the risk budget (10\\% vs 5\\%) it needs much less money than an ETF."),
         ("How does the AI avoid cheating?", "Knowledge cutoff Dec 2023, dates removed from inputs, judged only on 2024 onward, temperature 0."),
     ],
     "max": [

@@ -313,8 +313,8 @@ We run the breakout with $N=20$, $55$ and $100$ days at the same time and averag
 \subsection{Pick the 3 strongest stories}
 Among the crypto baskets with a positive signal, we keep the \textbf{3 with the strongest 55-day momentum per unit of risk} (return over 55 days divided by volatility). BTC and ETH are always eligible on their own.
 
-\subsection{Size every position for equal risk}
-A wild market gets less money, a calm market more, so that each position brings roughly the same risk:
+\subsection{Size every position by its risk}
+A wild market gets less money, a calm market more. Every crypto position aims for the same risk, and every ETF position for half that risk:
 \[ \text{weight} = \text{signal} \times \frac{\text{risk budget}}{\text{60-day volatility}} \]
 The risk budget is \textbf{10\% a year for crypto} and \textbf{5\% for the ETFs} (crypto is the mandate; the ETFs are the diversifier).
 \begin{example}
@@ -550,7 +550,7 @@ The cleaned data ship in \texttt{data/processed/}, so \texttt{analyze} runs with
 \toprule
 Question from the guidelines & Our answer \\
 \midrule
-At least one trend-following strategy? & Yes: Donchian breakouts (20/55/100 days) with ATR trailing stops and equal-risk sizing. \\
+At least one trend-following strategy? & Yes: Donchian breakouts (20/55/100 days) with ATR trailing stops and risk-based sizing. \\
 Do we rebalance? & Yes, daily. \\
 Is the rebalancing frequency fundamental? & Yes: daily Sharpe 1.37 vs weekly 1.29 vs monthly 0.77 in-sample; 0.88 / 0.70 / 0.51 in the blind test. \\
 Transaction fees before analysing performance? & Yes: fee + half-spread + square-root impact on a \$10M fund; every number is after costs. \\
@@ -577,7 +577,7 @@ Each question has an owner, the person who answers first. Anyone can add one sen
 \qa{c2}{Shohjahon}{Why 20, 55 and 100 days?} Classic short, medium and long Donchian channels; we average them instead of picking one. The heatmap shows all lookback/stop combinations work (blind-test Sharpe 0.49--1.17), so the result does not hinge on one number.
 \qa{c2}{Shohjahon}{Why 3 ATR for the stop?} A standard width: wide enough not to be hit by normal noise, tight enough to exit when a trend breaks. 2 and 4 ATR were tested in the grid.
 \qa{c2}{Shohjahon}{Why no shorting?} The fund buys spot coins and ETFs with cash; research (Han, Kang and Ryu, 2024) finds crypto shorts usually lose; and it keeps the risk simple.
-\qa{c2}{Shohjahon}{Why do ETFs hold most of the money if crypto is the mandate?} Equal-risk sizing: crypto is 4--5 times as volatile, so a small amount of crypto carries as much risk as a large ETF position. Crypto carries most of the risk.
+\qa{c2}{Shohjahon}{Why do ETFs hold most of the money if crypto is the mandate?} Risk-based sizing: crypto is 4--5 times as volatile, so even with twice the risk budget (10\% vs 5\%) a crypto position needs much less money than an ETF position. Crypto carries most of the risk.
 \qa{c2}{Shohjahon}{How realistic are the costs?} Fee, half-spread and square-root impact, calibrated on volume; the standard spread estimators fail on crypto. Doubling all costs still leaves a full-period Sharpe of 0.89.
 \qa{c2}{Shohjahon}{How does the LLM avoid cheating?} Knowledge cutoff December 2023, dates removed from inputs, only data published by then, temperature 0, and we judge it only on 2024 onward.
 \qa{c2}{Shohjahon}{Can we run the code?} Yes: \texttt{python main.py analyze} in about 2 minutes with the shipped data; every parameter is in \texttt{config.yaml}.
@@ -680,7 +680,7 @@ Pitch 11 Dec · submission 18 Dec 23:59
 \item[Deflated Sharpe ratio] Sharpe corrected for the number of versions tried.
 \item[Donchian breakout] Buy when the price beats its highest close of the last $N$ days.
 \item[Drawdown] Fall from a peak to a later low; ``worst fall''.
-\item[Equal-risk (volatility) sizing] Smaller positions in wilder markets.
+\item[Risk-based (volatility) sizing] Smaller positions in wilder markets; budget 10\% a year per crypto position, 5\% per ETF.
 \item[ETF] A fund traded like a stock.
 \item[Event study] Compare returns on special days (Fed, CPI) with normal days.
 \item[FOMC] The US central bank's rate-setting committee; its statements feed the AI.
@@ -724,6 +724,6 @@ Cover the answers and test yourself.
 \item Name three limitations.
 \item What has the strategy done live since October?
 \end{enumerate}
-\textbf{Answers.} (1) Buy what is rising and sell when it stops, without forecasting. (2) About 1.13 units of return above cash for each unit of risk: good. (3) Buy when the price breaks above its recent high; sell when it falls through a safety line 3 ATR below its best close. (4) Not to depend on one parameter; the signal becomes 0, $\tfrac13$, $\tfrac23$ or 1. (5) Equal-risk sizing: crypto is 4--5 times as volatile. (6) 2023--2026, data the rules never saw: 0.88. (7) Its knowledge ends in December 2023, so before that it could ``remember'' outcomes. (8) Market impact grows with size; Sharpe falls to 0.86 at \$100M and near zero at \$1B. (9) Survivorship (dead coins missing), short blind test, estimated costs (also: small AI, data approximations). (10) It left crypto on 16 October, avoided Bitcoin's 47\% fall, sat in cash in paper trading (+0.05\%), and bought 6.4\% gold on 9 December.
+\textbf{Answers.} (1) Buy what is rising and sell when it stops, without forecasting. (2) About 1.13 units of return above cash for each unit of risk: good. (3) Buy when the price breaks above its recent high; sell when it falls through a safety line 3 ATR below its best close. (4) Not to depend on one parameter; the signal becomes 0, $\tfrac13$, $\tfrac23$ or 1. (5) Risk-based sizing: crypto is 4--5 times as volatile, so it needs much less money for its risk. (6) 2023--2026, data the rules never saw: 0.88. (7) Its knowledge ends in December 2023, so before that it could ``remember'' outcomes. (8) Market impact grows with size; Sharpe falls to 0.86 at \$100M and near zero at \$1B. (9) Survivorship (dead coins missing), short blind test, estimated costs (also: small AI, data approximations). (10) It left crypto on 16 October, avoided Bitcoin's 47\% fall, sat in cash in paper trading (+0.05\%), and bought 6.4\% gold on 9 December.
 
 \end{document}
