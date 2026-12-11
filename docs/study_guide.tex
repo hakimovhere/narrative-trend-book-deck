@@ -166,6 +166,12 @@ Every trade costs money, in three ways:
 \subsection{Rebalancing}
 \textbf{Rebalancing} means adjusting positions back to their target sizes. We rebalance \textbf{daily}: every day after the close, the rules compute new targets and we trade to them the next day.
 
+Positions drift away from target for two reasons: \textbf{prices move} (a holding that rises becomes bigger than planned), and \textbf{the targets change} (a new breakout, a broken safety line, a market that became calmer or wilder).
+\begin{example}
+The fund has \$10M and the target for gold is 6\% = \$600{,}000. Gold rises and the position is now worth \$650{,}000: we \textbf{sell \$50{,}000}. Or gold becomes calmer and the rules raise the target to 8\% = \$800{,}000: we \textbf{buy \$150{,}000}.
+\end{example}
+We trade the \emph{next} day because the closing price is only known once the day is over: trading at it would use information we did not yet have.
+
 % ---------------- 3 ----------------
 \section{Crypto words you need}
 \begin{itemize}
@@ -174,6 +180,7 @@ Every trade costs money, in three ways:
 \item \textbf{Altcoins}: all the other coins. There are thousands; most are small and many die.
 \item \textbf{Stablecoins} (like USDT): coins pegged to the dollar. They do not trend, so we \textbf{exclude} them. Also excluded: \textbf{wrapped tokens} (copies of another coin).
 \item \textbf{Spot}: buying the coin itself with cash (what we do). The opposite is derivatives such as futures, which allow leverage and shorting (we do not use them).
+\item \textbf{Closing price}: crypto never closes, so the ``close'' is the price at \textbf{midnight UTC}, where Binance ends one day and starts the next. ETFs close at 4~pm New York time and do not trade at weekends (we count weekend days as ``no move'').
 \item \textbf{Binance}: the largest crypto exchange; our price source. \textbf{CoinGecko}: a website that sorts coins into categories; our source for narratives.
 \end{itemize}
 
@@ -199,6 +206,23 @@ L1 & ``Layer 1'': main blockchains, competitors of Ethereum & SOL, XRP, ADA \\
 
 \textbf{How a basket is built.} At the start of each month, a basket holds the \textbf{10 most-traded coins} of its story, in equal amounts. A coin qualifies only if it has traded at least \$1 million a day (median over 30 days) and has been listed for at least 30 days, using \textbf{only information known the day before}. A basket counts only when it has at least 3 coins. If a coin fits two stories, it goes to the most specific one (Meme before AI before Gaming before RWA before Privacy before Exchange before DeFi before L2 before L1).
 
+\textbf{How the basket price is calculated.} The basket price is \textbf{not money we put in}; it is a number that shows whether the story is rising or falling, like a stock index. It is the value of a pretend portfolio:
+\begin{enumerate}
+\item On the 1st of the month, split the basket's value \textbf{equally} over its 10 coins (for example \$100 = \$10 each).
+\item During the month, \textbf{just hold}: each coin's \$10 grows or shrinks with its own price.
+\item The \textbf{basket price} each day = the total value of the 10 holdings.
+\item Next month, pick the new top 10 and split the basket's \emph{current} value equally again. The price carries on, so it is \textbf{one continuous line} over the years.
+\end{enumerate}
+\begin{example}
+\begin{tabular}{@{}lllll@{}}
+& Coin A & Coin B & 8 other coins & \textbf{Basket} \\
+Day 1 & \$10 & \$10 & \$80 & \textbf{\$100} \\
+Day 2 & +20\% $\to$ \$12 & $-$10\% $\to$ \$9 & unchanged, \$80 & \textbf{\$101} \\
+Day 3 & +10\% $\to$ \$13.20 & unchanged, \$9 & unchanged, \$80 & \textbf{\$102.20} \\
+\end{tabular}\\[3pt]
+On day 3 coin A counts a little more, because it has grown into a bigger part of the basket. (A coin with no price on a day keeps its last value.)
+\end{example}
+\textbf{One decision per basket.} All the trading rules (breakout, safety line, ranking, size) look at the \textbf{basket price}, never at single coins. Only when we actually trade is the basket's money split equally over its 10 coins, and the costs are computed coin by coin. Bitcoin, Ether and the ETFs use their own prices.
 \begin{plain}
 Instead of betting on single coins, which often die, we bet on the whole story. When a story gets hot, the basket rises, and we ride it.
 \end{plain}
@@ -303,15 +327,40 @@ Over the last 55 days, a basket's highest close was \$100. Today it closes at \$
 \begin{example}
 We buy at \$101. A typical daily move (ATR) is \$4, so the safety line is at $101-3\times4=\$89$. The price climbs to \$130: the line rises to $130-12=\$118$. The price then drops to \$117: below the line, so we sell. We kept the move from \$101 to \$117 and step aside before any further fall.
 \end{example}
-(For the baskets there is no intraday high/low, so ATR is estimated as price $\times$ 20-day volatility.)
+\textbf{How we measure ATR.} Normally ATR comes from each day's highest and lowest price. A basket has only \textbf{one price a day} (we compute it from the coins' closing prices), and we cannot add up the coins' highs because they happen at different times of day. So we estimate the typical move from recent daily changes:
+\[ \text{ATR} = \text{price} \times \text{typical daily \% move over about the last 20 days} \]
+Example: basket price \$100, typical daily move 4\% $\Rightarrow$ ATR = \$4, so the safety line is $3\times\$4=\$12$ below the best price. (We use the same estimate for Bitcoin, Ether and the ETFs.)
 
 \slide{05}{0.62}
 
 \subsection{Three lookbacks at once}
-We run the breakout with $N=20$, $55$ and $100$ days at the same time and average the three on/off signals. So the \textbf{signal} is 0, $\tfrac13$, $\tfrac23$ or 1. This ``ensemble'' avoids betting everything on one parameter.
+We run the breakout with $N=20$, $55$ and $100$ days at the same time and average the three on/off signals. So the \textbf{signal} is 0, $\tfrac13$, $\tfrac23$ or 1. This ``ensemble'' avoids betting everything on one parameter. Think of \textbf{three judges voting}:
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Judges saying ON & Signal & We hold \\\midrule
+0 of 3 & 0 & nothing \\
+1 of 3 & $\tfrac13$ & a third of the full position \\
+2 of 3 & $\tfrac23$ & two thirds \\
+3 of 3 & 1 & the full position \\\bottomrule
+\end{tabular}\end{center}
+Each of the \textbf{17 markets} (9 baskets, BTC, ETH, 6 ETFs) has its own three judges, looking at its own price: 51 checks a day. Each judge also has its own safety line: when the price slips through it, that judge turns OFF until a fresh breakout.
+
+\textbf{Warm-up.} A judge needs enough history to vote: a market needs 20 days of prices before the 20-day judge can say ON, 55 for the 55-day judge, 100 for the 100-day judge; until then that judge counts as OFF. This only matters once, when a basket first appears (the basket price is one continuous line, so nothing restarts each month). Bitcoin and Ether data start in August 2017, so they are ready when the backtest starts in 2018.
 
 \subsection{Pick the 3 strongest stories}
-Among the crypto baskets with a positive signal, we keep the \textbf{3 with the strongest 55-day momentum per unit of risk} (return over 55 days divided by volatility). BTC and ETH are always eligible on their own.
+Among the crypto baskets with a positive signal, we keep the \textbf{3 with the strongest 55-day momentum per unit of risk}. BTC and ETH do not compete: each is held whenever its own trend is ON.
+\[ \text{score} = \frac{\text{rise over the last 55 days}}{\text{volatility over the same 55 days}} \]
+This is a \textbf{Sharpe ratio measured over 55 days} (without subtracting cash, which is tiny over 55 days).
+\begin{example}
+\begin{tabular}{@{}lrrrl@{}}
+Basket & Rose (55 days) & Volatility & Score & Kept? \\
+Gaming & 30\% & 50\% & 0.60 & yes \\
+AI & 40\% & 80\% & 0.50 & yes \\
+Meme & 60\% & 150\% & 0.40 & yes \\
+DeFi & 20\% & 70\% & 0.29 & no (4th) \\
+\end{tabular}\\[3pt]
+Meme rose the most, but its wild swings lower its score: a steady rise beats a wild one.
+\end{example}
+\textbf{Why this score?} A steady rise is a more reliable trend than a short spike (spikes are often hype that crashes); it stops us from always chasing the wildest basket; it matches our risk-based sizing; and risk-adjusted momentum is the standard way trend followers compare markets. The rule was fixed \textbf{in advance}, not tuned. A basket needs 55 days of history to get a score, so a brand-new story cannot be picked before that.
 
 \subsection{Size every position by its risk}
 A wild market gets less money, a calm market more. Every crypto position aims for the same risk, and every ETF position for half that risk:
@@ -320,6 +369,13 @@ The risk budget is \textbf{10\% a year for crypto} and \textbf{5\% for the ETFs}
 \begin{example}
 A crypto basket with 80\% volatility and a full signal gets $1\times10\%/80\%=12.5\%$ of capital. With only 2 of 3 lookbacks on, it gets $\tfrac23\times12.5\%\approx8.3\%$. The S\&P 500 ETF with 16\% volatility gets $5\%/16\%\approx31\%$ of capital.
 \end{example}
+\textbf{What ``10\% a year'' means.} It is a \textbf{risk} limit, not a money limit: each crypto position should swing the whole fund by about 10\% in a typical year (each ETF position by about 5\%).
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Market & Volatility & Money (share of fund) & Swing it adds to the fund \\\midrule
+Wild crypto basket & 80\% & $10/80 = 12.5\%$ & $12.5\%\times80\% = 10\%$ \\
+Bitcoin & 50\% & $10/50 = 20\%$ & $20\%\times50\% = 10\%$ \\
+S\&P 500 ETF & 16\% & $5/16 \approx 31\%$ & $31\%\times16\% \approx 5\%$ \\\bottomrule
+\end{tabular}\end{center}
 Because crypto is 4--5 times as volatile as the ETFs, the ETFs hold most of the \emph{money} (55\% on average, crypto 20\%), while crypto carries most of the \emph{risk}.
 
 \subsection{Guardrails}
@@ -340,6 +396,23 @@ A position decided at the \textbf{close of day $t$} earns the return of \textbf{
 Re-forming the baskets each month is also charged. Costs are modelled for a \textbf{\$10 million} fund.
 \begin{example}[Why small coins are expensive]
 Buying \$1M of a coin that trades \$20M a day, with 5\% daily volatility: impact $\approx0.5\times5\%\times\sqrt{1/20}\approx0.56\%$, plus fee and spread. Buying \$1M of Bitcoin (\$1.5B a day): impact $\approx0.03\%$. This is why the strategy has a size limit (Section~\ref{sec:results}).
+\end{example}
+
+\subsection{One day, from beginning to end}
+\textbf{Once a month (the 1st):} each of the 9 stories gets its 10 most-traded coins, and its basket price carries on.
+
+\textbf{Every day after the close:} read the prices of all 17 markets $\to$ ask the three judges and check the safety lines $\to$ keep the 3 steadiest-rising stories (BTC and ETH on their own) $\to$ size every position by its risk $\to$ apply the caps (no borrowing, no shorts, crypto first, cash earns interest).
+
+\textbf{The next day:} buy or sell to the new targets (a basket's money is split over its 10 coins) and pay the costs. Repeat.
+\begin{example}[One day for the AI basket (slide 6; illustrative numbers)]
+\begin{enumerate}[leftmargin=14pt]
+\item \textbf{Prices:} the AI basket closes at \$108.
+\item \textbf{3 judges:} 20-day high yes, 55-day high yes, 100-day high no $\Rightarrow$ signal $\tfrac23$. It is above its safety line (\$96).
+\item \textbf{Best 3 stories:} Gaming 0.60, \textbf{AI 0.50}, Meme 0.40 are kept; DeFi 0.29 is not.
+\item \textbf{Size by risk:} $\tfrac23\times10\%\div80\% = 8.3\%$ of the \$10M fund $=$ \$830{,}000.
+\item \textbf{Costs:} about 0.3\% of the trade $\approx$ \$2{,}500 (fee + half spread + impact).
+\item \textbf{Trade the next day:} buy \$83{,}000 of each of the AI basket's 10 coins.
+\end{enumerate}
 \end{example}
 
 \slide{06}{0.62}
