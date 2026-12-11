@@ -152,11 +152,17 @@ svg.pc{position:absolute;left:60px;top:186px;width:1110px;height:520px}
 .pc .pb{fill:none;stroke:var(--edge);stroke-width:3.5;stroke-dasharray:7 7;stroke-linejoin:round}
 .pc .chan{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:10 8;opacity:.8}
 .pc .stop{fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round}
-.pc .gain{fill:var(--good);opacity:.10}
+.pc .gain{fill:var(--good);fill-opacity:.10}
 .pc .lbl{font:700 17px var(--fm)}
 .pc .tagb{fill:var(--good)} .pc .tags{fill:var(--bad)}
 .pc .tagt{fill:#fff;font:700 17px var(--fm)}
 .pc .note{font:600 18px var(--fb)}
+.pc .mbox{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.pc .mtl{font:700 14px var(--fm);letter-spacing:.12em;fill:var(--muted)}
+.pc .mt{font:600 21px var(--fb);fill:var(--ink)}
+.pc .ms{font:500 16px var(--fb);fill:var(--muted)}
+.pc .mg{fill:var(--good);font-weight:800} .pc .ma{fill:var(--accent);font-weight:800} .pc .mr{fill:var(--bad);font-weight:800}
+.pc .num{font:700 18px var(--fm)}
 .rules{position:absolute;left:1200px;top:206px;width:340px;display:flex;flex-direction:column;gap:16px}
 .rl{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:18px 20px;transition:border-color .4s,background .4s,opacity .4s,transform .4s;opacity:.45}
 .rl.lit{opacity:1;transform:translateX(-6px)}
@@ -476,7 +482,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
 </section>
 
 <!-- 5 THE MACHINE · Shohjahon -->
-<section class="slide" id="s5" data-time="60" data-speaker="shoh">
+<section class="slide" id="s5" data-time="65" data-speaker="shoh">
   <div class="head"><div class="eyebrow">Step 3 · The two rules</div><h2>Buy the breakout. Sell on the slip.</h2></div>
   <svg class="pc" viewBox="0 0 1110 520" aria-label="Illustration: price breaks above its recent high, we buy; a safety line follows it up; price falls through it, we sell">
     <defs><clipPath id="c5"><rect id="c5r" x="0" y="0" width="0" height="520"/></clipPath></defs>
@@ -488,19 +494,25 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
       <path class="pb" id="pB"/>
       <path class="pa" id="pA"/>
     </g>
-    <text class="note" id="pChanT" x="0" y="0" fill="#2B5DA8">highest price of the last weeks</text>
+    <text class="note" id="pChanT" x="0" y="0" fill="#2B5DA8">recent high: $100</text>
+    <g class="b" data-b="1" style="--d:.3s"><rect class="mbox" x="84" y="18" width="500" height="206" rx="16"/><text class="mtl" x="108" y="50">THE MATH</text>
+      <text class="mt" x="108" y="84"><tspan class="mg">Buy:</tspan> $101 is above the $100 high</text></g>
+    <g class="b" data-b="2" style="--d:.5s"><text class="mt" x="108" y="122"><tspan class="ma">Safety line</tspan> = best price − 3 × $4</text>
+      <text class="ms" x="108" y="146">$4 = a typical daily move (ATR)</text>
+      <text class="mt" x="108" y="178">101 − 12 = $89  →  130 − 12 = $118</text></g>
+    <g class="b" data-b="3" style="--d:.5s"><text class="mt" x="108" y="212"><tspan class="mr">Sell:</tspan> $117 is below $118</text></g>
     <g class="b" data-b="1" style="--d:.8s" id="pBuy"></g>
     <g class="b" data-b="2" style="--d:1s" id="pStopT"></g>
     <g class="b" data-b="3" style="--d:.9s" id="pSell"></g>
   </svg>
   <div class="rules">
-    <div class="rl r1" data-r="1"><small>RULE 1</small><b>New high → buy</b><span>The price breaks above its recent high: a trend has started.</span></div>
-    <div class="rl r2" data-r="2"><small>SAFETY LINE</small><b>It follows the price up</b><span>It sits below the price and only ever moves up.</span></div>
-    <div class="rl r3" data-r="3"><small>RULE 2</small><b>Slip below → sell</b><span>The price falls through it: the trend is over.</span></div>
+    <div class="rl r1" data-r="1"><small>RULE 1</small><b>New high → buy</b><span>$101 beats the recent high of $100: a trend has started.</span></div>
+    <div class="rl r2" data-r="2"><small>SAFETY LINE</small><b>It follows the price up</b><span>Best price minus 3 typical daily moves. It only ever moves up.</span></div>
+    <div class="rl r3" data-r="3"><small>RULE 2</small><b>Slip below → sell</b><span>$117 falls through $118: the trend is over.</span></div>
   </div>
   <div class="illu">Illustration with made-up prices</div>
   <div class="ens b" data-b="3" style="--d:1.2s"><span class="k">In reality</span><span class="pill">3 lookbacks: <b>20, 55, 100 days</b></span><span class="pill">signal: <b>0, ⅓, ⅔ or full</b></span></div>
-  <aside class="notes">This is the heart of our strategy, and it has only **two rules**. [point at the blue dashed line] The blue line is the **highest price of the last weeks**. [click] Rule one: when the price breaks **above** that line, a trend has started, so we **buy**. [click] As the price climbs, a **safety line** follows it from below. It only moves up, never down. [click] Rule two: when the price falls **through** the safety line, the trend is over, so we **sell**. We kept most of the rise, and we were out **before the big fall**. (pause) In reality we use three lookbacks at once, 20, 55 and 100 days, so a position can be a third, two thirds or fully on.||If asked: entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry. Signals at day t's close trade at day t+1.</aside>
+  <aside class="notes">This is the heart of our strategy, and it has only **two rules**. Made-up prices, real rules. [point at the blue dashed line] The blue line is the **highest price of the last weeks**: here, **$100**. [click] Rule one: today the price closes at **$101**. That beats $100, so a trend has started: we **buy**. [click] Now the **safety line**. Here a typical day moves the price by **$4**, so the line sits three of those, **$12, below the best price**. The price climbs to **$130**, so the line climbs to 130 minus 12: **$118**. It only moves up, never down. [click] Rule two: the price drops to **$117**. That is below $118, so the trend is over: we **sell**. We kept 16%, and we were out **before the big fall**. (pause) In reality we run this with 20, 55 and 100 days at once.||If asked: entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry (at the start 101 − 12 = $89). The ensemble signal is 0, ⅓, ⅔ or 1. Signals at day t's close trade at day t+1.</aside>
 </section>
 
 <!-- 6 DAILY LOOP · Shohjahon -->
@@ -566,7 +578,7 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
 </section>
 
 <!-- 8 HEADLINE · Max -->
-<section class="slide" id="s8" data-time="40" data-speaker="max">
+<section class="slide" id="s8" data-time="35" data-speaker="max">
   <div class="head"><div class="eyebrow">Result 1 · The headline</div><h2>$1 became $9.43. In Bitcoin: $4.30.</h2></div>
   <svg class="gc" viewBox="0 0 1030 560" aria-label="Growth of one dollar, 2018 to 2026: our strategy reaches 9.43, Bitcoin 4.30 after falling 81 percent">
     <defs><clipPath id="c8"><rect id="c8r" x="0" y="0" width="0" height="560"/></clipPath></defs>
@@ -788,27 +800,36 @@ H.s1={ enter(){ later(()=>{ const k=$('#keys'); if(k) k.classList.add('gone'); }
 
 /* the machine: breakout + safety line */
 H.s5=(function(){ let built=false, cw=0, X, entry, exit, n, gen=0;
-  function series(){ let s=7; const r=()=>{ s=(s*16807)%2147483647; return s/2147483647-.5; }; const P=[100];
-    const drift=i=>i<70?0:i<150?1.15:i<162?-.2:-1.6; for(let i=1;i<200;i++){ const m=i<70?(100-P[i-1])*.12:0; P.push(P[i-1]+drift(i)+m+r()*5.2); } return P; }
-  function build(){ const P=series(); n=P.length; const LB=30, K=3;
-    X=i=>40+i*(1060/(n-1)); const Y=p=>470-(p-88)*3.55;
-    const tr=P.map((p,i)=>i?Math.abs(p-P[i-1]):0), atr=i=>{ let a=0,c=0; for(let j=Math.max(1,i-13);j<=i;j++){ a+=tr[j]; c++; } return a/c; };
+  /* made-up prices built to hit the example: high $100, buy $101, ATR $4, peak $130 (line $118), sell $117 */
+  function series(){ const P=[];
+    for(let i=0;i<60;i++) P.push(95+3.4*Math.sin(i/5.5)+1.1*Math.sin(i*1.7));
+    P[45]=100;
+    for(let i=60;i<=92;i++){ const k=i-60; P.push(i===92?130:Math.min(129.3,101+k*29/32+1.7*Math.sin(k/2.1))); }
+    P[60]=101;
+    [128.2,126,124.1,122.3,120.6,119.4,118.6,117].forEach(v=>P.push(v));
+    for(let i=101;i<120;i++) P.push(117-(i-100)*1.25+0.9*Math.sin(i*1.3));
+    return P; }
+  function build(){ const P=series(); n=P.length; const LB=30, K=3, ATR=4;
+    X=i=>70+i*(1030/(n-1)); const Y=p=>470-(p-86)*9.6;
     entry=-1; for(let i=60;i<n;i++){ if(P[i]>Math.max(...P.slice(i-LB,i))){ entry=i; break; } }
-    let best=P[entry]; const stops=[]; exit=n-1; for(let i=entry;i<n;i++){ best=Math.max(best,P[i]); const st=best-K*atr(i); if(i>entry && P[i]<stops[stops.length-1][1]){ exit=i; break; } stops.push([i,st]); }
-    const g=$('#pcGrid'); [100,140,180].forEach(v=>{ el('line',{x1:40,x2:1100,y1:Y(v),y2:Y(v)},g); });
+    let best=P[entry]; const stops=[]; exit=n-1; let peak=entry; for(let i=entry;i<n;i++){ if(P[i]>best){ best=P[i]; peak=i; } const st=best-K*ATR; if(i>entry && P[i]<stops[stops.length-1][1]){ exit=i; break; } stops.push([i,st]); }
+    const g=$('#pcGrid'); [90,100,110,120,130].forEach(v=>{ el('line',{x1:70,x2:1100,y1:Y(v),y2:Y(v)},g); svgText(g,60,Y(v)+5,'$'+v,{class:'ax','text-anchor':'end'}); });
     const line=(a,b)=>'M'+P.slice(a,b+1).map((p,k)=>X(a+k).toFixed(1)+' '+Y(p).toFixed(1)).join(' L');
     $('#pA').setAttribute('d',line(0,exit)); $('#pB').setAttribute('d',line(exit,n-1));
     let ch=''; for(let i=LB;i<=entry+6;i++){ const hi=Math.max(...P.slice(i-LB,i)); ch+=(ch?' L':'M')+X(i).toFixed(1)+' '+Y(hi).toFixed(1); } $('#pChan').setAttribute('d',ch);
-    const ct=$('#pChanT'); ct.setAttribute('x',X(LB)); ct.setAttribute('y',Y(Math.max(...P.slice(0,entry)))-30);
+    const ct=$('#pChanT'); ct.setAttribute('x',X(LB)); ct.setAttribute('y',Y(100)-16);
     $('#pStop').setAttribute('d','M'+stops.map(s=>X(s[0]).toFixed(1)+' '+Y(s[1]).toFixed(1)).join(' L'));
     const gr=$('#pGain'); gr.setAttribute('x',X(entry)); gr.setAttribute('width',X(exit)-X(entry)); gr.setAttribute('y',Y(P[exit])); gr.setAttribute('height',Y(P[entry])-Y(P[exit]));
-    const tag=(g,x,y,txt,cls,dy)=>{ el('circle',{cx:x,cy:y,r:12,fill:cls==='tagb'?'#2E7D4F':'#B42318',stroke:'#fff','stroke-width':3},g); const w=txt.length*11+26; el('rect',{class:cls,x:x-w/2,y:y+dy-22,width:w,height:34,rx:8},g); svgText(g,x,y+dy+2,txt,{class:'tagt','text-anchor':'middle'}); };
-    tag($('#pBuy'),X(entry),Y(P[entry]),'BUY','tagb',52);
-    tag($('#pSell'),X(exit),Y(P[exit]),'SELL','tags',-36);
+    const tag=(g,x,y,txt,cls,dy,dx)=>{ el('circle',{cx:x,cy:y,r:12,fill:cls==='tagb'?'#2E7D4F':'#B42318',stroke:'#fff','stroke-width':3},g); const w=txt.length*11+26, cx=x+(dx||0); el('rect',{class:cls,x:cx-w/2,y:y+dy-22,width:w,height:34,rx:8},g); svgText(g,cx,y+dy+2,txt,{class:'tagt','text-anchor':'middle'}); };
+    tag($('#pBuy'),X(entry),Y(P[entry]),'BUY $101','tagb',52);
+    tag($('#pSell'),X(exit),Y(P[exit]),'SELL $117','tags',56,-62);
     const gain=Math.round((P[exit]/P[entry]-1)*100);
-    svgText($('#pSell'),(X(entry)+X(exit))/2,Y(P[entry])-22,'+'+gain+'% kept',{class:'lbl','text-anchor':'middle',fill:'#2E7D4F'});
+    svgText($('#pSell'),(X(entry)+X(exit))/2,Y(P[entry])-14,'+'+gain+'% kept',{class:'lbl','text-anchor':'middle',fill:'#2E7D4F'});
     svgText($('#pSell'),X(n-1)-4,Y(P[n-1])-18,'the fall we avoided',{class:'note','text-anchor':'end',fill:'#5A647C'});
-    const sm=stops[Math.floor(stops.length*.55)]; svgText($('#pStopT'),X(sm[0])+14,Y(sm[1])+30,'safety line',{class:'note',fill:'#C76A0E'});
+    const sg=$('#pStopT');
+    svgText(sg,X(entry)+14,Y(stops[0][1])+30,'safety line starts at $89',{class:'note',fill:'#C76A0E'});
+    el('circle',{cx:X(peak),cy:Y(P[peak]),r:7,fill:'#14203A'},sg); svgText(sg,X(peak),Y(P[peak])-16,'best $130',{class:'num','text-anchor':'middle',fill:'#14203A'});
+    svgText(sg,X(peak),Y(118)+30,'$118',{class:'num','text-anchor':'middle',fill:'#C76A0E'});
     built=true; }
   function to(x,ms){ const from=cw, r=$('#c5r'), g=++gen; tween(ms||1000,e=>{ if(g!==gen) return; cw=from+(x-from)*e; r.setAttribute('width',cw); }); }
   return { enter(){ if(!built) build(); gen++; cw=0; $('#c5r').setAttribute('width',0); },

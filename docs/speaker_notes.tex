@@ -40,10 +40,10 @@
 2 & Should a fund follow crypto trends? & \textcolor{c1}{\textbf{Charis}} & 1 & 35\,s & 0:50 \\
 3 & Crypto keeps going. Classic markets bounce back. & \textcolor{c1}{\textbf{Charis}} & 1 & 40\,s & 1:30 \\
 4 & We trade the story, not the single coin & \textcolor{c1}{\textbf{Charis}} & 1 & 50\,s & 2:20 \\
-5 & Buy the breakout. Sell on the slip. & \textcolor{c2}{\textbf{Shohjahon}} & 3 & 60\,s & 3:20 \\
-6 & The same five steps, every day & \textcolor{c2}{\textbf{Shohjahon}} & 6 & 50\,s & 4:10 \\
-7 & Once a month, an AI checks the mood & \textcolor{c2}{\textbf{Shohjahon}} & 2 & 40\,s & 4:50 \\
-8 & \$1 became \$9.43. In Bitcoin: \$4.30. & \textcolor{c3}{\textbf{Max}} & 1 & 40\,s & 5:30 \\
+5 & Buy the breakout. Sell on the slip. & \textcolor{c2}{\textbf{Shohjahon}} & 3 & 65\,s & 3:25 \\
+6 & The same five steps, every day & \textcolor{c2}{\textbf{Shohjahon}} & 6 & 50\,s & 4:15 \\
+7 & Once a month, an AI checks the mood & \textcolor{c2}{\textbf{Shohjahon}} & 2 & 40\,s & 4:55 \\
+8 & \$1 became \$9.43. In Bitcoin: \$4.30. & \textcolor{c3}{\textbf{Max}} & 1 & 35\,s & 5:30 \\
 9 & Tested blind, it still beats real trend funds & \textcolor{c3}{\textbf{Max}} & 1 & 40\,s & 6:10 \\
 10 & Trade daily. Hold three baskets. & \textcolor{c3}{\textbf{Max}} & 1 & 30\,s & 6:40 \\
 11 & New for your fund. AI helps, maybe. & \textcolor{c3}{\textbf{Max}} & 1 & 35\,s & 7:15 \\
@@ -111,7 +111,7 @@ Here is our twist. Instead of betting on single coins, we group them by \textbf{
 \newpage
 \begin{tcolorbox}[enhanced,colback=c2,colframe=c2,arc=0pt,left=14pt,right=14pt,top=10pt,bottom=10pt]\color{white}
 {\small\bfseries THE METHOD\par}{\fontsize{22}{26}\selectfont\bfseries Shohjahon\par}
-{\normalsize The two rules, the daily routine, and the AI helper. \textbf{Slides 5--7}, about 2:30.\par}
+{\normalsize The two rules, the daily routine, and the AI helper. \textbf{Slides 5--7}, about 2:35.\par}
 \end{tcolorbox}
 \begin{tcolorbox}[colback=ambsoft,colframe=amber,boxrule=0pt,leftrule=3pt,arc=0pt,title={\bfseries\color{amber}Your numbers},colbacktitle=ambsoft,attach title to upper={\ \ }]
 \begin{itemize}[leftmargin=12pt]\item Lookbacks 20, 55, 100 days; safety line 3 ATR below the best close
@@ -121,14 +121,14 @@ Here is our twist. Instead of betting on single coins, we group them by \textbf{
 \item AI: Llama 3.2 3B, monthly, risk-on 1 / neutral 0.5 / risk-off 0; knows the world to Dec 2023
 \end{itemize}\end{tcolorbox}
 \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=c2!40,arc=2pt,boxrule=0.6pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
-title={\bfseries Slide 5 · Buy the breakout. Sell on the slip.\hfill 60\,s},colbacktitle=c2!12,coltitle=navy]
+title={\bfseries Slide 5 · Buy the breakout. Sell on the slip.\hfill 65\,s},colbacktitle=c2!12,coltitle=navy]
 \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\includegraphics[width=\linewidth]{img/slide-05.png}\\[2pt]
 {\footnotesize\color{muted}3 clicks}\end{minipage}\hfill
 \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\setlength{\parskip}{4pt}\linespread{1.12}\selectfont
-This is the heart of our strategy, and it has only \textbf{two rules}. \stage{point at the blue dashed line} The blue line is the \textbf{highest price of the last weeks}. \clk{} Rule one: when the price breaks \textbf{above} that line, a trend has started, so we \textbf{buy}. \clk{} As the price climbs, a \textbf{safety line} follows it from below. It only moves up, never down. \clk{} Rule two: when the price falls \textbf{through} the safety line, the trend is over, so we \textbf{sell}. We kept most of the rise, and we were out \textbf{before the big fall}. \pause{} In reality we use three lookbacks at once, 20, 55 and 100 days, so a position can be a third, two thirds or fully on.
+This is the heart of our strategy, and it has only \textbf{two rules}. Made-up prices, real rules. \stage{point at the blue dashed line} The blue line is the \textbf{highest price of the last weeks}: here, \textbf{\$100}. \clk{} Rule one: today the price closes at \textbf{\$101}. That beats \$100, so a trend has started: we \textbf{buy}. \clk{} Now the \textbf{safety line}. Here a typical day moves the price by \textbf{\$4}, so the line sits three of those, \textbf{\$12, below the best price}. The price climbs to \textbf{\$130}, so the line climbs to 130 minus 12: \textbf{\$118}. It only moves up, never down. \clk{} Rule two: the price drops to \textbf{\$117}. That is below \$118, so the trend is over: we \textbf{sell}. We kept 16\%, and we were out \textbf{before the big fall}. \pause{} In reality we run this with 20, 55 and 100 days at once.
 \end{minipage}
 \tcbsubtitle[colback=badsoft,coltext=bad]{If asked}
-{\small Entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry. Signals at day t's close trade at day t+1.}
+{\small Entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry (at the start 101 $-$ 12 = \$89). The ensemble signal is 0, ⅓, ⅔ or 1. Signals at day t's close trade at day t+1.}
 \end{tcolorbox}
 \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=c2!40,arc=2pt,boxrule=0.6pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
 title={\bfseries Slide 6 · The same five steps, every day\hfill 50\,s},colbacktitle=c2!12,coltitle=navy]
@@ -172,7 +172,7 @@ We also tested one way an AI can help. Once a month, a small AI model reads the 
 \newpage
 \begin{tcolorbox}[enhanced,colback=c3,colframe=c3,arc=0pt,left=14pt,right=14pt,top=10pt,bottom=10pt]\color{white}
 {\small\bfseries THE RESULTS\par}{\fontsize{22}{26}\selectfont\bfseries Max\par}
-{\normalsize What the strategy earned, the blind test, the client's two questions, co-movement and the AI result. \textbf{Slides 8--11}, about 2:25.\par}
+{\normalsize What the strategy earned, the blind test, the client's two questions, co-movement and the AI result. \textbf{Slides 8--11}, about 2:20.\par}
 \end{tcolorbox}
 \begin{tcolorbox}[colback=ambsoft,colframe=amber,boxrule=0pt,leftrule=3pt,arc=0pt,title={\bfseries\color{amber}Your numbers},colbacktitle=ambsoft,attach title to upper={\ \ }]
 \begin{itemize}[leftmargin=12pt]\item \$1 \(\to\) \$9.43 (Bitcoin \$4.30); 28.6\% a year; worst fall $-$31\% (Bitcoin $-$81\%)
@@ -183,7 +183,7 @@ We also tested one way an AI can help. Once a month, a small AI model reads the 
 \item AI after 2023: Sharpe 0.58 \(\to\) 1.09, fall $-$21\% \(\to\) $-$12\%, p = 0.13
 \end{itemize}\end{tcolorbox}
 \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=c3!40,arc=2pt,boxrule=0.6pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
-title={\bfseries Slide 8 · \$1 became \$9.43. In Bitcoin: \$4.30.\hfill 40\,s},colbacktitle=c3!12,coltitle=navy]
+title={\bfseries Slide 8 · \$1 became \$9.43. In Bitcoin: \$4.30.\hfill 35\,s},colbacktitle=c3!12,coltitle=navy]
 \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\includegraphics[width=\linewidth]{img/slide-08.png}\\[2pt]
 {\footnotesize\color{muted}1 click}\end{minipage}\hfill
 \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\setlength{\parskip}{4pt}\linespread{1.12}\selectfont

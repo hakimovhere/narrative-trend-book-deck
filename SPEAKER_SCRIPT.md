@@ -31,11 +31,11 @@ Here is our twist. Instead of betting on single coins, we group them by **story*
 
 The two rules, the daily routine, and the AI helper.
 
-### Slide 5 · Buy the breakout. Sell on the slip. (60 s)
+### Slide 5 · Buy the breakout. Sell on the slip. (65 s)
 
-This is the heart of our strategy, and it has only **two rules**. [point at the blue dashed line] The blue line is the **highest price of the last weeks**. **[click]** Rule one: when the price breaks **above** that line, a trend has started, so we **buy**. **[click]** As the price climbs, a **safety line** follows it from below. It only moves up, never down. **[click]** Rule two: when the price falls **through** the safety line, the trend is over, so we **sell**. We kept most of the rise, and we were out **before the big fall**. *(pause)* In reality we use three lookbacks at once, 20, 55 and 100 days, so a position can be a third, two thirds or fully on.
+This is the heart of our strategy, and it has only **two rules**. Made-up prices, real rules. [point at the blue dashed line] The blue line is the **highest price of the last weeks**: here, **$100**. **[click]** Rule one: today the price closes at **$101**. That beats $100, so a trend has started: we **buy**. **[click]** Now the **safety line**. Here a typical day moves the price by **$4**, so the line sits three of those, **$12, below the best price**. The price climbs to **$130**, so the line climbs to 130 minus 12: **$118**. It only moves up, never down. **[click]** Rule two: the price drops to **$117**. That is below $118, so the trend is over: we **sell**. We kept 16%, and we were out **before the big fall**. *(pause)* In reality we run this with 20, 55 and 100 days at once.
 
-*If asked:* Entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry. Signals at day t's close trade at day t+1.
+*If asked:* Entry is a Donchian breakout; the safety line is an ATR trailing stop, 3 ATR below the best close since entry (at the start 101 − 12 = $89). The ensemble signal is 0, ⅓, ⅔ or 1. Signals at day t's close trade at day t+1.
 
 ### Slide 6 · The same five steps, every day (50 s)
 
@@ -68,7 +68,7 @@ We also tested one way an AI can help. Once a month, a small AI model reads the 
 
 What the strategy earned, the blind test, the client's two questions, co-movement and the AI result.
 
-### Slide 8 · $1 became $9.43. In Bitcoin: $4.30. (40 s)
+### Slide 8 · $1 became $9.43. In Bitcoin: $4.30. (35 s)
 
 Here is the answer. [point at the chart] One dollar in our strategy in 2018 became **nine dollars forty-three**. One dollar in Bitcoin became **four dollars thirty**, and look at the path: Bitcoin fell **81%** on the way. **[click]** Our strategy grew **28.6% a year**, and its worst fall was **31%**. One fun fact: only **39% of our trades** make money, but a winning trade is almost **three times bigger** than a losing one. Small losses, big wins: that is trend following.
 
