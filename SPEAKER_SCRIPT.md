@@ -51,6 +51,19 @@ We also tested one way an AI can help. Once a month, a small AI model reads the 
 
 *If asked:* Llama 3.2 3B via Ollama, run locally. Dates are removed from the macro snapshot. It is compared with a simple rule-based baseline. Answers are cached in llm_stance.csv.
 
+#### Your formulas (backup for questions)
+
+- **1. Buy: breakout:** `buy if P(t) > highest close of the previous N days, N = 20, 55, 100`
+- **2. ATR (typical daily move):** `ATR(t) = P(t) x typical daily % move over ~20 days`
+- **3. Sell: trailing stop:** `sell if P(t) < best close since entry - 3 x ATR(t)`
+- **4. Signal: three judges:** `s = (s20 + s55 + s100) / 3, so 0, 1/3, 2/3 or 1`
+- **5. Pick the top 3 stories:** `score = 55-day return / (daily vol x sqrt(55)); keep the best 3 baskets with s > 0`
+- **6. Position size:** `w = s x budget / yearly vol (60 days); budget 10% crypto, 5% ETF`
+- **7. Caps: cash only:** `crypto total <= 100%; ETFs <= 100% - crypto total; all w >= 0`
+- **8. Timing: trade tomorrow:** `fund return(t+1) = sum of w(t) x r(t+1) + cash interest - costs`
+- **9. Cost per dollar traded:** `cost = fee + spread/2 + 0.5 x daily vol x sqrt(trade / daily volume); spread = 2bp x (volume / $1B)^(-1/2), 1 to 50 bp`
+- **10. AI overlay (tested, not in the headline):** `w(crypto, stocks) x 1 / 0.5 / 0 for risk-on / neutral / risk-off`
+
 ## Max: the results
 
 What the strategy earned, the blind test, the client's two questions, co-movement and the AI result.

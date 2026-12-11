@@ -48,6 +48,60 @@ KEY = {
     ],
 }
 
+# Shohjahon's formulas (checked against narrative_trend/src/signals.py, backtest.py, costs.py, config.yaml)
+FORMULAS = [
+    ("1. Buy: breakout",
+     r"\text{buy if } P_t > \max(P_{t-N},\dots,P_{t-1}),\quad N\in\{20,55,100\}",
+     "Today's close beats the highest close of the previous N days.",
+     "55-day high \\$100, today \\$101: the 55-day judge says ON.",
+     "buy if P(t) > highest close of the previous N days, N = 20, 55, 100"),
+    ("2. ATR (typical daily move)",
+     r"\text{ATR}_t = P_t \times \sigma^{\text{daily}}_{20}",
+     "Price times the typical daily \\% move over about the last 20 days (baskets have no intraday high/low).",
+     "\\$100 \\(\\times\\) 4\\% = \\$4.",
+     "ATR(t) = P(t) x typical daily % move over ~20 days"),
+    ("3. Sell: trailing stop",
+     r"\text{sell if } P_t < \max_{\text{since entry}} P - 3\times\text{ATR}_t",
+     "The safety line sits 3 typical moves below the best close since we bought; it only moves up.",
+     "Best \\$130, ATR \\$4: line at \\$118; close \\$117 means sell.",
+     "sell if P(t) < best close since entry - 3 x ATR(t)"),
+    ("4. Signal: three judges",
+     r"s = \tfrac13\left(s_{20}+s_{55}+s_{100}\right)\in\{0,\tfrac13,\tfrac23,1\}",
+     "Each lookback is ON (1) or OFF (0); we average the three.",
+     "Two of three ON: \\(s = 2/3\\).",
+     "s = (s20 + s55 + s100) / 3, so 0, 1/3, 2/3 or 1"),
+    ("5. Pick the top 3 stories",
+     r"\text{score} = \frac{P_t/P_{t-55}-1}{\sigma^{\text{daily}}_{55}\sqrt{55}}",
+     "55-day return divided by its risk; keep the 3 best baskets with \\(s>0\\). BTC and ETH do not compete.",
+     "Rose 30\\% with low swings beats rose 60\\% with wild swings.",
+     "score = 55-day return / (daily vol x sqrt(55)); keep the best 3 baskets with s > 0"),
+    ("6. Position size",
+     r"w = s\times\frac{b}{\sigma^{\text{annual}}_{60}},\quad b = 10\%\ \text{crypto},\ 5\%\ \text{ETF},\quad \sigma^{\text{annual}}_{60}=\sigma^{\text{daily}}_{60}\sqrt{365}",
+     "Signal times risk budget divided by the market's yearly volatility (measured over 60 days).",
+     "Basket, vol 80\\%, \\(s=1\\): \\(w = 10/80 = 12.5\\%\\) of the fund (\\$1.25M of \\$10M, split over its 10 coins).",
+     "w = s x budget / yearly vol (60 days); budget 10% crypto, 5% ETF"),
+    ("7. Caps: cash only",
+     r"\textstyle\sum |w_{\text{crypto}}| \le 100\%,\quad \sum |w_{\text{ETF}}| \le 100\% - \sum |w_{\text{crypto}}|",
+     "If the targets add up to more, they are scaled down. Crypto first; ETFs get what is left. No shorts: \\(w \\ge 0\\).",
+     "Crypto 30\\%: the ETFs can use at most 70\\%.",
+     "crypto total <= 100%; ETFs <= 100% - crypto total; all w >= 0"),
+    ("8. Timing: trade tomorrow",
+     r"r^{\text{fund}}_{t+1} = \textstyle\sum_i w_{i,t}\, r_{i,t+1} + \text{cash interest} - \text{costs}",
+     "Weights decided at today's close earn tomorrow's returns: no peeking.",
+     "",
+     "fund return(t+1) = sum of w(t) x r(t+1) + cash interest - costs"),
+    ("9. Cost per dollar traded",
+     r"c = \text{fee} + \tfrac12\,\text{spread} + 0.5\,\sigma^{\text{daily}}\sqrt{\tfrac{\text{trade}}{\text{daily volume}}},\quad \text{spread} = 2\,\text{bp}\left(\tfrac{\text{volume}}{\$1\text{B}}\right)^{-1/2}",
+     "Fee 10 bp crypto / 0.5 bp ETF; spread between 1 and 50 bp; the last term is market impact (square-root law). Fund size \\$10M.",
+     "Bitcoin (\\$1.5B a day): spread about 1.6 bp. FET (\\$15M a day): about 16 bp.",
+     "cost = fee + spread/2 + 0.5 x daily vol x sqrt(trade / daily volume); spread = 2bp x (volume / $1B)^(-1/2), 1 to 50 bp"),
+    ("10. AI overlay (tested, not in the headline)",
+     r"w_{\text{crypto, stocks}} \times m,\quad m = 1\ (\text{risk-on}),\ 0.5\ (\text{neutral}),\ 0\ (\text{risk-off})",
+     "Once a month the AI's answer multiplies the crypto and stock positions.",
+     "",
+     "w(crypto, stocks) x 1 / 0.5 / 0 for risk-on / neutral / risk-off"),
+]
+
 QA = {
     "charis": [
         ("Why crypto and not stocks?", "Crypto trends (10 of 11 markets); stocks mostly bounced back in 2018--2026."),
@@ -193,11 +247,24 @@ title={{\bfseries Slide {s['n']} · {tex(s['title'])}\hfill {s['t']}\,s}},colbac
         if s["asked"]:
             w(r"\tcbsubtitle[colback=badsoft,coltext=bad]{If asked}" + "\n" + "{\\small " + tex(s["asked"]) + "}\n")
         w(r"\end{tcolorbox}" + "\n")
+    if key == "shoh":
+        w(r"\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=c2,boxrule=0.8pt,arc=2pt,left=8pt,right=8pt,title={\bfseries Your formulas (backup for questions; not on the slides)},colbacktitle=c2,coltitle=white]" + "\n")
+        for name, f, plain, ex, _ in FORMULAS:
+            w(rf"\textbf{{{name}}}\par\vspace{{-2pt}}\[ {f} \]\vspace{{-4pt}}{{\small {plain}" + (rf" \textcolor{{c1}}{{Example: {ex}}}" if ex else "") + r"}\par\medskip" + "\n")
+        w(r"\end{tcolorbox}" + "\n")
     if key in QA:
         w(r"\begin{tcolorbox}[colback=badsoft,colframe=bad,boxrule=0pt,leftrule=3pt,arc=0pt,title={\bfseries\color{bad}Questions you own in Q\&A},colbacktitle=badsoft,attach title to upper={\ \ }]" + "\n")
         w(r"\begin{description}[leftmargin=0pt,itemsep=3pt]" + "".join(f"\\item[{q}] {a}\n" for q, a in QA[key]) + r"\end{description}\end{tcolorbox}" + "\n")
 w(r"\end{document}" + "\n")
 (root / "docs" / "speaker_notes.tex").write_text("".join(L))
+
+# Same formulas for the study guide (\input{formulas} in study_guide.tex)
+F = [r"% Generated by src/gen_notes.py. Do not edit by hand." + "\n",
+     r"\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=amber,boxrule=0.8pt,arc=2pt,left=8pt,right=8pt,title={\bfseries All the strategy formulas in one place},colbacktitle=amber,coltitle=white]" + "\n"]
+for name, f, plain, ex, _ in FORMULAS:
+    F.append(rf"\textbf{{{name}}}\par\vspace{{-2pt}}\[ {f} \]\vspace{{-4pt}}{{\small {plain}" + (rf" \textcolor{{blue}}{{Example: {ex}}}" if ex else "") + r"}\par\medskip" + "\n")
+F.append(r"\end{tcolorbox}" + "\n")
+(root / "docs" / "formulas.tex").write_text("".join(F))
 
 # ---------------- Markdown ----------------
 M = ["# Speaker script: Narrative Trend Book\n",
@@ -215,5 +282,7 @@ for s in slides:
         M.append(f"\n> Handoff: \"{s['handoff']}\"\n")
     if s["asked"]:
         M.append(f"\n*If asked:* {s['asked']}\n")
+    if s["id"] == "s7":
+        M.append("\n#### Your formulas (backup for questions)\n\n" + "".join(f"- **{n}:** `{m}`\n" for n, _, _, _, m in FORMULAS))
 (root / "SPEAKER_SCRIPT.md").write_text("".join(M))
 print(len(slides), "slides,", total, "seconds")
