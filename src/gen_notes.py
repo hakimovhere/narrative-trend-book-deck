@@ -234,6 +234,36 @@ for key in ["charis", "shoh", "max", "hamid", "all", "app"]:
 {{\normalsize {what} \textbf{{{rng}}}{timing}\par}}
 \end{{tcolorbox}}
 """.replace("Slides 16--16", "Slide 16"))
+    if key == "shoh":
+        prev = slides[mine[0]["n"] - 2]          # Charis's last slide
+        last, nxt = mine[-1], slides[mine[-1]["n"]]   # your last slide, Max's first slide
+        start = sum(x["t"] for x in slides[: mine[0]["n"] - 1])
+        end = start + secs
+        mid = start + sum(x["t"] for x in mine[:2])
+        c = lambda v: f"{v // 60}:{v % 60:02d}"
+        first_max = re.split(r"(?<=[.!?])\s", nxt["script"])[0].rstrip(".")
+        w(r"\begin{tcolorbox}[enhanced,breakable,colback=c1!6,colframe=c1,boxrule=0pt,leftrule=3pt,arc=0pt,title={\bfseries Your transitions: Charis \(\to\) you \(\to\) Max},colbacktitle=c1,coltitle=white]" + "\n")
+        w(rf"""\textbf{{1. Taking over from Charis}} (end of slide {prev['n']}, clock {c(start)})
+\begin{{itemize}}[leftmargin=14pt]
+\item \textbf{{Your cue}} is her last line: \emph{{``{tex(prev['handoff'])}''}} When she says your name, step forward and look at the jury.
+\item \textbf{{One click}} (you, or whoever drives the laptop) brings up slide {mine[0]['n']}. Take one breath before you speak: the chart animates first.
+\item \textbf{{Your first words}} (already the start of your slide {mine[0]['n']} script) link her baskets to your rules: ``Thank you, Charis. She showed you \emph{{what}} we hold; I'll show you \emph{{when}} we buy and sell. It takes only two rules.''
+\end{{itemize}}
+\textbf{{2. Inside your part}} (each bridge is already the first sentence of the next slide's script)
+\begin{{itemize}}[leftmargin=14pt]
+\item Slide {mine[0]['n']} \(\to\) {mine[1]['n']}: ``Those are the two rules. Now let's follow one basket through one day.''
+\item Slide {mine[1]['n']} \(\to\) {mine[2]['n']}: ``That's the daily routine. On top of it, we tested one idea with an AI.''
+\item \textbf{{Clock checks}} (presenter window, P): start {c(start)} \(\cdot\) slide {mine[2]['n']} by about {c(mid)} \(\cdot\) hand over at {c(end)}. Your part is {c(secs)}.
+\item \textbf{{If you are late}}, drop the last sentence of slide {mine[0]['n']} (the 20/55/100 pill says it) and the safety-rules sentence of slide {mine[1]['n']} (the pills say it). That saves about 10 seconds.
+\end{{itemize}}
+\textbf{{3. Handing over to Max}} (end of slide {last['n']}, clock {c(end)})
+\begin{{itemize}}[leftmargin=14pt]
+\item \textbf{{Your last line:}} \emph{{``{tex(last['handoff'])}''}} Ask the question to the jury, pause one second after ``make money?'', then turn towards Max on ``Max will show you''.
+\item \textbf{{One click}} brings up slide {nxt['n']} (\$1 became \$9.43), then step aside and stop talking: the next words are Max's.
+\item \textbf{{Why it works:}} Max opens with ``{tex(first_max)}'', the answer to your question, so the story flows without a gap.
+\end{{itemize}}
+""")
+        w(r"\end{tcolorbox}" + "\n")
     if key in KEY:
         w(r"\begin{tcolorbox}[colback=ambsoft,colframe=amber,boxrule=0pt,leftrule=3pt,arc=0pt,title={\bfseries\color{amber}Your numbers},colbacktitle=ambsoft,attach title to upper={\ \ }]" + "\n")
         w(r"\begin{itemize}[leftmargin=12pt]" + "".join(f"\\item {k}\n" for k in KEY[key]) + r"\end{itemize}\end{tcolorbox}" + "\n")
@@ -281,6 +311,10 @@ for s in slides:
         cur = s["spk"]
         nm, _, role, what = SPK[cur]
         M.append(f"\n## {nm}: {role.lower()}\n\n{what}\n")
+        if cur == "shoh":
+            M.append("\n**Your transitions.** Take over from Charis when she says your name: one click to slide 5, then \"Thank you, Charis. She showed you *what* we hold; I'll show you *when* we buy and sell. It takes only two rules.\" "
+                     "Between slides: \"Those are the two rules. Now let's follow one basket through one day.\" / \"That's the daily routine. On top of it, we tested one idea with an AI.\" "
+                     "Hand over to Max with your last line, pause after \"make money?\", turn to Max, one click to slide 8, then step aside: Max opens with \"Here is the answer.\"\n")
     M.append(f"\n### Slide {s['n']} · {s['title']} ({str(s['t']) + ' s' if s['t'] else 'backup, not timed'})\n\n{md(s['script'])}\n")
     if s["handoff"]:
         M.append(f"\n> Handoff: \"{s['handoff']}\"\n")
