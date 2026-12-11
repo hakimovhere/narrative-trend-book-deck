@@ -52,6 +52,7 @@
 14 & Right now, our rules are out of crypto & \textcolor{c4}{\textbf{Hamid}} & 1 & 40\,s & 9:10 \\
 15 & Yes, invest. Like this: & \textcolor{c4}{\textbf{Hamid}} & 2 & 40\,s & 9:50 \\
 16 & Ask us anything & \textcolor{navy}{\textbf{Everyone}} & 0 & 10\,s & 10:00 \\
+17 & How the code works & \textcolor{muted}{\textbf{Appendix}} & 5 & backup &  \\
 \bottomrule
 \end{tabular}\\[3pt]{\footnotesize\color{muted}Total 10:00. The scripts are about 1,260 words: at a calm pace (about 125 words a minute) you finish on time.}
 \end{center}
@@ -296,5 +297,20 @@ title={\bfseries Slide 16 · Ask us anything\hfill 10\,s},colbacktitle=navy!12,c
 \begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\setlength{\parskip}{4pt}\linespread{1.12}\selectfont
 Leave this slide on during questions. Each question goes to the person who owns that topic; anyone can add a sentence after.
 \end{minipage}
+\end{tcolorbox}
+\newpage
+\begin{tcolorbox}[enhanced,colback=muted,colframe=muted,arc=0pt,left=14pt,right=14pt,top=10pt,bottom=10pt]\color{white}
+{\small\bfseries BACKUP SLIDE\par}{\fontsize{22}{26}\selectfont\bfseries Appendix\par}
+{\normalsize After the Q\&A slide and not part of the 10 minutes: show it if the jury asks how the code works (Shohjahon answers). \textbf{Slide 17}, not timed.\par}
+\end{tcolorbox}
+\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=muted!40,arc=2pt,boxrule=0.6pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
+title={\bfseries Slide 17 · How the code works\hfill backup, not timed},colbacktitle=muted!12,coltitle=navy]
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\includegraphics[width=\linewidth]{img/slide-17.png}\\[2pt]
+{\footnotesize\color{muted}5 clicks}\end{minipage}\hfill
+\begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\setlength{\parskip}{4pt}\linespread{1.12}\selectfont
+If you want to see how it is built: \stage{point at the top bar} every setting lives in \textbf{one file}, config.yaml, so nothing is hidden in the code. The code runs in \textbf{five steps}. First it \textbf{downloads free data}. \clk{} Then it \textbf{builds the nine story baskets}. \clk{} It computes the \textbf{signals}: the three judges and the safety lines. \clk{} It runs the \textbf{backtest}, trading day by day and paying the costs. \clk{} Then it \textbf{tests and reports}: the blind test, the overfitting checks, the AI, and every chart. \clk{} One command, \textbf{python main.py analyze}, rebuilds every number in about two minutes. Another one runs our \textbf{paper trading}.
+\end{minipage}
+\tcbsubtitle[colback=badsoft,coltext=bad]{If asked}
+{\small The entry point is main.py, with the commands download, build, llm, analyze, paper and all. Results use a fixed data cut-off of 2 December 2026, so new downloads do not change them. The LLM step needs Ollama and takes about an hour, but its answers are cached in llm\_stance.csv. Other files: ts\_analysis.py (trend tests), metrics.py (Sharpe, drawdown), comovement.py (correlations, event study, Granger), plots.py (figures).}
 \end{tcolorbox}
 \end{document}

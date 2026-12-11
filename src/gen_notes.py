@@ -16,6 +16,7 @@ SPK = {
     "max": ("Max", "c3", "The results", "What the strategy earned, the blind test, the client's two questions, co-movement and the AI result."),
     "hamid": ("Hamid", "c4", "The advice", "Size limit, honest limitations, the live check and the recommendation."),
     "all": ("Everyone", "navy", "Questions", "Leave the map on screen; each person takes the questions on their part."),
+    "app": ("Appendix", "muted", "Backup slide", "After the Q\\&A slide and not part of the 10 minutes: show it if the jury asks how the code works (Shohjahon answers)."),
 }
 
 KEY = {
@@ -167,6 +168,7 @@ for i, m in enumerate(re.finditer(r'<section([^>]*)>(.*?)</section>', tpl, re.S)
                        script=script.strip(), asked=asked, handoff=a.get("data-handoff", ""), clicks=clicks))
 
 total = sum(s["t"] for s in slides)
+words = round(sum(len(re.sub(r"\[[^\]]+\]|\(pause\)|\*\*", "", s["script"]).split()) for s in slides if s["t"] and s["spk"] != "all"), -1)
 
 # ---------------- LaTeX ----------------
 L = []
@@ -214,20 +216,22 @@ clock = 0
 for s in slides:
     nm, col = SPK[s["spk"]][:2]
     clock += s["t"]
-    w(f"{s['n']} & {tex(s['title'])} & \\textcolor{{{col}}}{{\\textbf{{{nm}}}}} & {s['clicks']} & {s['t']}\\,s & {clock // 60}:{clock % 60:02d} \\\\\n")
+    w(f"{s['n']} & {tex(s['title'])} & \\textcolor{{{col}}}{{\\textbf{{{nm}}}}} & {s['clicks']} & " + (f"{s['t']}\\,s & {clock // 60}:{clock % 60:02d}" if s['t'] else "backup & ") + " \\\\\n")
 w(r"""\bottomrule
-\end{tabular}\\[3pt]{\footnotesize\color{muted}Total """ + f"{total // 60}:{total % 60:02d}" + r""". The scripts are about 1,260 words: at a calm pace (about 125 words a minute) you finish on time.}
+\end{tabular}\\[3pt]{\footnotesize\color{muted}Total """ + f"{total // 60}:{total % 60:02d}" + r""". The scripts are about """ + f"{words:,}" + r""" words: at a calm pace (about 125 words a minute) you finish on time.}
 \end{center}
 """)
 
-for key in ["charis", "shoh", "max", "hamid", "all"]:
+for key in ["charis", "shoh", "max", "hamid", "all", "app"]:
     nm, col, role, what = SPK[key]
     mine = [s for s in slides if s["spk"] == key]
     secs = sum(s["t"] for s in mine)
+    rng = f"Slide {mine[0]['n']}" if len(mine) == 1 else f"Slides {mine[0]['n']}--{mine[-1]['n']}"
+    timing = f", about {secs // 60}:{secs % 60:02d}." if secs else ", not timed."
     w(r"\newpage" + "\n")
     w(rf"""\begin{{tcolorbox}}[enhanced,colback={col},colframe={col},arc=0pt,left=14pt,right=14pt,top=10pt,bottom=10pt]\color{{white}}
 {{\small\bfseries {role.upper()}\par}}{{\fontsize{{22}}{{26}}\selectfont\bfseries {nm}\par}}
-{{\normalsize {what} \textbf{{Slides {mine[0]['n']}--{mine[-1]['n']}}}, about {secs // 60}:{secs % 60:02d}.\par}}
+{{\normalsize {what} \textbf{{{rng}}}{timing}\par}}
 \end{{tcolorbox}}
 """.replace("Slides 16--16", "Slide 16"))
     if key in KEY:
@@ -235,7 +239,7 @@ for key in ["charis", "shoh", "max", "hamid", "all"]:
         w(r"\begin{itemize}[leftmargin=12pt]" + "".join(f"\\item {k}\n" for k in KEY[key]) + r"\end{itemize}\end{tcolorbox}" + "\n")
     for s in mine:
         w(rf"""\begin{{tcolorbox}}[enhanced,breakable,colback=white,colframe={col}!40,arc=2pt,boxrule=0.6pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
-title={{\bfseries Slide {s['n']} · {tex(s['title'])}\hfill {s['t']}\,s}},colbacktitle={col}!12,coltitle=navy]
+title={{\bfseries Slide {s['n']} · {tex(s['title'])}\hfill {str(s['t']) + '\\,s' if s['t'] else 'backup, not timed'}}},colbacktitle={col}!12,coltitle=navy]
 \begin{{minipage}}[t]{{0.36\linewidth}}\vspace{{0pt}}\includegraphics[width=\linewidth]{{img/slide-{s['n']:02d}.png}}\\[2pt]
 {{\footnotesize\color{{muted}}{s['clicks']} click{'s' if s['clicks'] != 1 else ''}}}\end{{minipage}}\hfill
 \begin{{minipage}}[t]{{0.6\linewidth}}\vspace{{0pt}}\setlength{{\parskip}}{{4pt}}\linespread{{1.12}}\selectfont
@@ -277,7 +281,7 @@ for s in slides:
         cur = s["spk"]
         nm, _, role, what = SPK[cur]
         M.append(f"\n## {nm}: {role.lower()}\n\n{what}\n")
-    M.append(f"\n### Slide {s['n']} · {s['title']} ({s['t']} s)\n\n{md(s['script'])}\n")
+    M.append(f"\n### Slide {s['n']} · {s['title']} ({str(s['t']) + ' s' if s['t'] else 'backup, not timed'})\n\n{md(s['script'])}\n")
     if s["handoff"]:
         M.append(f"\n> Handoff: \"{s['handoff']}\"\n")
     if s["asked"]:

@@ -1,5 +1,5 @@
 # Speaker script: Narrative Trend Book
-Generated from the deck's notes (`src/gen_notes.py`). 16 slides, about 10 min 00 s of speaking. **[click]** = press the arrow key. *(pause)* = stop and look at the jury. The PDF version with slide pictures is `docs/speaker_notes.pdf`; the full study guide is `docs/study_guide.pdf`.
+Generated from the deck's notes (`src/gen_notes.py`). 17 slides, about 10 min 00 s of speaking. **[click]** = press the arrow key. *(pause)* = stop and look at the jury. The PDF version with slide pictures is `docs/speaker_notes.pdf`; the full study guide is `docs/study_guide.pdf`.
 
 ## Charis: the question
 
@@ -127,3 +127,13 @@ Leave the map on screen; each person takes the questions on their part.
 ### Slide 16 · Ask us anything (10 s)
 
 Leave this slide on during questions. Each question goes to the person who owns that topic; anyone can add a sentence after.
+
+## Appendix: backup slide
+
+After the Q\&A slide and not part of the 10 minutes: show it if the jury asks how the code works (Shohjahon answers).
+
+### Slide 17 · How the code works (backup, not timed)
+
+If you want to see how it is built: [point at the top bar] every setting lives in **one file**, config.yaml, so nothing is hidden in the code. The code runs in **five steps**. First it **downloads free data**. **[click]** Then it **builds the nine story baskets**. **[click]** It computes the **signals**: the three judges and the safety lines. **[click]** It runs the **backtest**, trading day by day and paying the costs. **[click]** Then it **tests and reports**: the blind test, the overfitting checks, the AI, and every chart. **[click]** One command, **python main.py analyze**, rebuilds every number in about two minutes. Another one runs our **paper trading**.
+
+*If asked:* The entry point is main.py, with the commands download, build, llm, analyze, paper and all. Results use a fixed data cut-off of 2 December 2026, so new downloads do not change them. The LLM step needs Ollama and takes about an hour, but its answers are cached in llm_stance.csv. Other files: ts_analysis.py (trend tests), metrics.py (Sharpe, drawdown), comovement.py (correlations, event study, Granger), plots.py (figures).

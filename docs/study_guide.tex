@@ -582,6 +582,14 @@ Our rules sold the last crypto on \textbf{16 October 2026}. Bitcoin then fell \t
 % ---------------- 12 ----------------
 \section{The code}
 The code is in the folder \texttt{narrative\_trend/} (Python). Everything is \textbf{runnable and documented}, as the brief requires.
+
+\begin{plain}[The code in five steps (appendix slide 17)]
+Every setting lives in \textbf{one file}, \texttt{config.yaml}, so nothing is hidden in the code. Then the code runs in five steps: \textbf{(1) download} the free data; \textbf{(2) build} the nine story baskets; \textbf{(3) compute the signals}: the three judges and the safety lines; \textbf{(4) backtest}: trade day by day and pay the costs; \textbf{(5) test and report}: the blind test, the overfitting checks, the AI, and every table and chart. One command, \texttt{python main.py analyze}, rebuilds every number in about two minutes.
+\end{plain}
+
+\slide{17}{0.62}
+
+The appendix slide comes \textbf{after} ``Ask us anything'' and is \textbf{not part of the 10 minutes}: show it only if the jury asks how the code works (Shohjahon answers).
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule

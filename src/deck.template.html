@@ -201,6 +201,16 @@ svg.dg text{font-family:var(--fb);fill:var(--ink)}
 .ex6x{margin-top:10px;font:500 26px/1.3 var(--fb);color:var(--ink)}
 .ex6x b{color:var(--accent);font-weight:800} .ex6x .y{color:var(--good);font-weight:800} .ex6x .n{color:var(--bad);font-weight:800} .ex6x .m{color:var(--muted)}
 .ex6t,.ex6x{transition:opacity .35s} .ex6.fade .ex6t,.ex6.fade .ex6x{opacity:0}
+.dg .cfg{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.dg .cfgt{font:700 21px var(--fm);fill:var(--accent)} .dg .cfgs{font:500 19px var(--fb);fill:var(--ink)}
+.dg .tick{stroke:var(--accent);stroke-width:2;stroke-dasharray:4 5;fill:none;opacity:.7}
+.dg .sep{stroke:var(--line);stroke-width:1.5}
+.dg .fl{font:600 16px var(--fm);fill:var(--blue)}
+.cmds{position:absolute;left:100px;right:100px;top:560px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cmd{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.cmd code{font:700 19px/1 var(--fm);color:#fff;background:var(--ink);border-radius:9px;padding:10px 12px;align-self:flex-start}
+.cmd span{font-size:21px;line-height:1.3;color:var(--ink)} .cmd b{color:var(--accent)}
+.cfacts{position:absolute;left:0;right:0;top:752px;text-align:center;font:500 19px/1.3 var(--fm);color:var(--muted);letter-spacing:.02em}
 .guard{position:absolute;left:0;right:0;top:752px;display:flex;justify-content:center;gap:14px;align-items:center}
 .guard .pill{font-size:22px}
 .guard .pill svg{width:24px;height:24px;stroke:var(--good);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -718,6 +728,37 @@ body.print .spark .zone,body.print .spark .mk,body.print .cc .pt,body.print .cc 
   <aside class="notes">Leave this slide on during questions. Each question goes to the person who owns that topic; anyone can add a sentence after.</aside>
 </section>
 
+<!-- APPENDIX · the code -->
+<section class="slide" id="sCode" data-time="0" data-speaker="app">
+  <div class="head"><div class="eyebrow">Appendix · The code</div><h2>How the code works</h2></div>
+  <svg class="dg abs" id="code" viewBox="0 0 1440 330" style="left:80px;top:190px;width:1440px;height:330px">
+    <rect class="cfg" x="20" y="8" width="1400" height="54" rx="14"/><text class="cfgt" x="44" y="43">config.yaml</text><text class="cfgs" x="214" y="43">every setting in one file: dates, coins, rules, costs, the AI</text>
+    <path class="tick" d="M140 62 V100"/>
+    <path class="tick" d="M430 62 V100"/>
+    <path class="tick" d="M720 62 V100"/>
+    <path class="tick" d="M1010 62 V100"/>
+    <path class="tick" d="M1300 62 V100"/>
+    <path class="edge" data-e="c1" d="M260 207 H310"/>
+    <path class="edge" data-e="c2" d="M550 207 H600"/>
+    <path class="edge" data-e="c3" d="M840 207 H890"/>
+    <path class="edge" data-e="c4" d="M1130 207 H1180"/>
+    <g class="node" data-n="k1"><rect class="box" x="20" y="100" width="240" height="215" rx="16"/><text class="num" x="42" y="132">1</text><text class="nt" x="140" y="170" text-anchor="middle">Download data</text><text class="ns" x="140" y="200" text-anchor="middle">free public sources</text><line class="sep" x1="50" x2="230" y1="218" y2="218"/><text class="fl" x="140" y="248" text-anchor="middle">data_crypto.py</text><text class="fl" x="140" y="272" text-anchor="middle">data_trad.py</text><text class="fl" x="140" y="296" text-anchor="middle">data_macro.py</text></g>
+    <g class="node" data-n="k2"><rect class="box" x="310" y="100" width="240" height="215" rx="16"/><text class="num" x="332" y="132">2</text><text class="nt" x="430" y="170" text-anchor="middle">Build baskets</text><text class="ns" x="430" y="200" text-anchor="middle">9 stories, 10 coins each</text><line class="sep" x1="340" x2="520" y1="218" y2="218"/><text class="fl" x="430" y="248" text-anchor="middle">narratives.py</text><text class="fl" x="430" y="272" text-anchor="middle">universe.py</text></g>
+    <g class="node" data-n="k3"><rect class="box" x="600" y="100" width="240" height="215" rx="16"/><text class="num" x="622" y="132">3</text><text class="nt" x="720" y="170" text-anchor="middle">Trend signals</text><text class="ns" x="720" y="200" text-anchor="middle">3 judges + safety lines</text><line class="sep" x1="630" x2="810" y1="218" y2="218"/><text class="fl" x="720" y="248" text-anchor="middle">signals.py</text></g>
+    <g class="node" data-n="k4"><rect class="box" x="890" y="100" width="240" height="215" rx="16"/><text class="num" x="912" y="132">4</text><text class="nt" x="1010" y="170" text-anchor="middle">Backtest</text><text class="ns" x="1010" y="200" text-anchor="middle">trade daily, pay costs</text><line class="sep" x1="920" x2="1100" y1="218" y2="218"/><text class="fl" x="1010" y="248" text-anchor="middle">backtest.py</text><text class="fl" x="1010" y="272" text-anchor="middle">costs.py</text></g>
+    <g class="node" data-n="k5"><rect class="box" x="1180" y="100" width="240" height="215" rx="16"/><text class="num" x="1202" y="132">5</text><text class="nt" x="1300" y="170" text-anchor="middle">Test &amp; report</text><text class="ns" x="1300" y="200" text-anchor="middle">blind test, AI, charts</text><line class="sep" x1="1210" x2="1390" y1="218" y2="218"/><text class="fl" x="1300" y="248" text-anchor="middle">validation.py</text><text class="fl" x="1300" y="272" text-anchor="middle">llm_macro.py</text><text class="fl" x="1300" y="296" text-anchor="middle">analysis.py</text></g>
+    <circle class="dot" id="kdot" r="11" cx="0" cy="0" style="opacity:0"/>
+  </svg>
+  <div class="cmds b" data-b="5">
+    <div class="cmd"><code>python main.py analyze</code><span>Rebuilds <b>every number and chart</b> in the report, in about 2 minutes</span></div>
+    <div class="cmd" style="--d:.12s"><code>streamlit run app.py</code><span>Opens a <b>dashboard</b> to explore the results</span></div>
+    <div class="cmd" style="--d:.24s"><code>python main.py paper</code><span><b>Paper trading:</b> today's positions, logged with a timestamp</span></div>
+  </div>
+  <div class="cfacts b" data-b="5" style="--d:.4s">Python · about 2,400 lines · free data · the cleaned data and the AI's answers are saved, so anyone can rerun it on a laptop</div>
+  <aside class="notes">If you want to see how it is built: [point at the top bar] every setting lives in **one file**, config.yaml, so nothing is hidden in the code. The code runs in **five steps**. First it **downloads free data**. [click] Then it **builds the nine story baskets**. [click] It computes the **signals**: the three judges and the safety lines. [click] It runs the **backtest**, trading day by day and paying the costs. [click] Then it **tests and reports**: the blind test, the overfitting checks, the AI, and every chart. [click] One command, **python main.py analyze**, rebuilds every number in about two minutes. Another one runs our **paper trading**.||If asked: the entry point is main.py, with the commands download, build, llm, analyze, paper and all. Results use a fixed data cut-off of 2 December 2026, so new downloads do not change them. The LLM step needs Ollama and takes about an hour, but its answers are cached in llm_stance.csv. Other files: ts_analysis.py (trend tests), metrics.py (Sharpe, drawdown), comovement.py (correlations, event study, Granger), plots.py (figures).</aside>
+</section>
+
+
 </div></div>
 <div id="prog"></div>
 <div id="notes"></div>
@@ -730,7 +771,7 @@ const NS='http://www.w3.org/2000/svg';
 const slides=$$('.slide'), N=slides.length, stage=$('#stage');
 const PRINT=/[?&]print/.test(location.search);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SPK={charis:{n:'Charis',c:'#2B5DA8'},shoh:{n:'Shohjahon',c:'#C76A0E'},max:{n:'Max',c:'#2E7D4F'},hamid:{n:'Hamid',c:'#7B3F98'},all:{n:'Everyone',c:'#F2A14A'}};
+const SPK={charis:{n:'Charis',c:'#2B5DA8'},shoh:{n:'Shohjahon',c:'#C76A0E'},max:{n:'Max',c:'#2E7D4F'},hamid:{n:'Hamid',c:'#7B3F98'},all:{n:'Everyone',c:'#F2A14A'},app:{n:'Appendix',c:'#5A647C'}};
 const GROWTH=__GROWTH__;
 const BTCLIVE=__BTCLIVE__;
 let cur=-1, step=0;
@@ -862,6 +903,16 @@ H.s6=(function(){ const ST=[
     tween(dur,e=>{ if(g!==gen) return; const pt=p.getPointAtLength(e*L); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y); },()=>{ if(g!==gen) return; dot.style.opacity=0; done(); }); }
   return { enter(){ svg=$('#loop'); dot=$('#ldot'); dot.style.opacity=0; last=-1; gen++; },
     step(s){ const g=++gen; dot.style.opacity=0; if(s===last+1 && s>0){ paint(s-1); $$('[data-e="'+ST[s].e[0]+'"]',svg).forEach(x=>x.classList.add('on')); travel(ST[s].e,g,()=>paint(s)); } else paint(s); last=s; } };
+})();
+
+/* code pipeline (appendix) */
+H.sCode=(function(){ let svg, dot, last=-1, gen=0;
+  function paint(s){ for(let i=1;i<=5;i++){ const x=$('[data-n="k'+i+'"]',svg); x.classList.toggle('on',s<5&&i===s+1); x.classList.toggle('done',s===5||i<s+1); }
+    for(let j=1;j<=4;j++){ const e=$('[data-e="c'+j+'"]',svg); e.classList.toggle('on',s<5&&j===s); e.classList.toggle('done',s===5||j<s); } }
+  function travel(j,g,done){ if(PRINT||reduce){ done(); return; } const p=$('[data-e="c'+j+'"]',svg), L=p.getTotalLength(); dot.style.opacity=1;
+    tween(500,e=>{ if(g!==gen) return; const pt=p.getPointAtLength(e*L); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y); },()=>{ if(g!==gen) return; dot.style.opacity=0; done(); }); }
+  return { enter(){ svg=$('#code'); dot=$('#kdot'); dot.style.opacity=0; last=-1; gen++; },
+    step(s){ const g=++gen; dot.style.opacity=0; if(s===last+1&&s>=1&&s<=4){ paint(s-1); travel(s,g,()=>paint(s)); } else paint(s); last=s; } };
 })();
 
 /* AI dial */
